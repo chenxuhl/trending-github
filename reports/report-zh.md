@@ -37,13 +37,13 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 
 | 项目 | 星数 | 方向 | 是什么 |
 |---|---|---|---|
-| [stock-skill](https://github.com/xiongcp/stock-skill) | 124 | 投资 | A股/港股/美股 K 线结构分析技能（中文） |
-| [stock-strategy-dashboard](https://github.com/zc6503204-collab/stock-strategy-dashboard) | 119 | 投资 | 本地多策略选股工作台（中文） |
-| [Thingary](https://github.com/CoderJackZhu/Thingary) | 86 | 投资 | 资产盘点：每月盘一次账户，算「每月存多少、何时财务自由」（中文） |
-| [job-search-bot](https://github.com/busygktrider92-lab/job-search-bot) | 210 | 求职 | Telegram 职位监控 bot：智能过滤、即时提醒、简历定制 |
-| [garimpo](https://github.com/matheusmongarde/garimpo) | 274 | 副业 | Maps 商户挖掘到预览站（葡语，思路可抄） |
-| [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 235 | 副业 | SEO/AI 可见度平台 |
-| [find-me-saas](https://github.com/Latifox/find-me-saas) | 16 | 副业 | 给你的创业想法做调研打分，不奉承 |
+| [stock-skill](https://github.com/xiongcp/stock-skill) | 124 | 投资：A股/港股/美股 K 线结构分析技能（中文） |
+| [stock-strategy-dashboard](https://github.com/zc6503204-collab/stock-strategy-dashboard) | 119 | 投资：本地多策略选股工作台（中文） |
+| [Thingary](https://github.com/CoderJackZhu/Thingary) | 86 | 投资：资产盘点：每月盘一次账户，算「每月存多少、何时财务自由」（中文） |
+| [job-search-bot](https://github.com/busygktrider92-lab/job-search-bot) | 210 | 求职：Telegram 职位监控 bot：智能过滤、即时提醒、简历定制 |
+| [garimpo](https://github.com/matheusmongarde/garimpo) | 274 | 副业：Maps 商户挖掘到预览站（葡语，思路可抄） |
+| [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 235 | 副业：SEO/AI 可见度平台 |
+| [find-me-saas](https://github.com/Latifox/find-me-saas) | 16 | 副业：给你的创业想法做调研打分，不奉承 |
 
 技术向一句话：stablyai/electron（Orca 官方的 Electron fork，零 CPU 合成器加载器）。
 
@@ -100,18 +100,18 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 | [t3code](https://github.com/pingdotgg/t3code) | 84k | +53k | 手机/电脑远程控制 Claude Code、Codex |
 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 91k | +43k | dsh 免费用 DeepSeek/Kimi 前沿模型 |
 | [security-audit-skill](https://github.com/cloudflare/security-audit-skill) | 80k | +28k | Cloudflare 多阶段安全审计技能 |
-| [impeccable](https://github.com/pbakaus/impeccable) | 119k | +25k | 设计 | agent 设计词汇表，防 AI slop |
+| [impeccable](https://github.com/pbakaus/impeccable) | 119k | +25k | 设计：agent 设计词汇表，防 AI slop |
 | [sherlock](https://github.com/sherlock-project/sherlock) | 119k | +24k | OSINT 按用户名跨平台追踪 |
 | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | 29k | +23k | 84 技能漏洞挖掘/红队包 |
 | [OpenMausBot](https://github.com/milind-soni/OpenMausBot) | 29k | +22k | 开源 Grok Bot 替代 |
-| [hallmark](https://github.com/Nutlope/hallmark) | 63k | +22k | 设计 | 反 AI 味设计技能，impeccable 轻量替代 |
+| [hallmark](https://github.com/Nutlope/hallmark) | 63k | +22k | 设计：反 AI 味设计技能，impeccable 轻量替代 |
 | [magpie](https://github.com/yetone/magpie) | 43k | +18k | 订阅模型池化共用 |
 | [anthropics/skills](https://github.com/anthropics/skills) | 202k | +18k | Anthropic 官方 Skills 仓库 |
 | [hyperframes](https://github.com/heygen-com/hyperframes) | 93k | +18k | HeyGen 开源视频编辑：HTML 出 MP4 |
 | [claude-mem](https://github.com/thedotmack/claude-mem) | 121k | +17k | agent 会话持久记忆 |
 | [DeepTutor](https://github.com/HKUDS/DeepTutor) | 64k | +15k | 终身个性化辅导 |
 | [agent-browser](https://github.com/vercel-labs/agent-browser) | 55k | +10k | Vercel 浏览器自动化 CLI |
-| [claude-seo](https://github.com/AgriciDaniel/claude-seo) | 33k | +10k | 副业 | 26 子技能全链路 SEO |
+| [claude-seo](https://github.com/AgriciDaniel/claude-seo) | 33k | +10k | 副业：26 子技能全链路 SEO |
 | [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | 10k | +6.7k | 13 个技能运营 Instagram 号 |
 
 ### 季榜（90 天新建，30 个）
@@ -120,7 +120,7 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 |---|---|---|---|
 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 91k | 09-24 | dsh 免费用前沿模型 |
 | [photocraft](https://github.com/storytold/photocraft) | 82k | 09-30 | 纯 Rust 照片编辑器 |
-| [HowToLiveBetter](https://github.com/eternity4719/HowToLiveBetter) | 78k | 09-07 | 求职/投资 | 中文人生理财指南，证据分级 |
+| [HowToLiveBetter](https://github.com/eternity4719/HowToLiveBetter) | 78k | 09-07 | 求职/投资：中文人生理财指南，证据分级 |
 | [cleanyourtv](https://github.com/Gathin23/cleanyourtv) | 62k | 10-17 | Android TV 去广告 |
 | [Strata](https://github.com/Niko1221/Strata) | 49k | 09-24 | 本地跑 Qwen3.8，OpenAI 兼容 API |
 | [craft-anything](https://github.com/storytold/craft-anything) | 46k | 10-31 | 理解任意软件原理并自己造 |
@@ -135,7 +135,7 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 | [dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) | 25k | 10-31 | DeepSeek 自主 agent 原型 |
 | [jev-ultrafast](https://github.com/browser-use/jev-ultrafast) | 25k | 09-16 | 最快最便宜的 web agent |
 | [elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | 24k | 09-13 | Google agent 设计/评审插件 |
-| [unslop](https://github.com/heydamir/unslop) | 24k | 10-29 | 设计 | 把 AI 味 UI 改造成设计过的界面 |
+| [unslop](https://github.com/heydamir/unslop) | 24k | 10-29 | 设计：把 AI 味 UI 改造成设计过的界面 |
 | [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 23k | 09-26 | 代码做片风格工具箱（中英） |
 | [DroidDeck](https://github.com/Droid-Deck/DroidDeck) | 23k | 09-24 | SteamOS 体验带到 Android |
 | [pdfcraft](https://github.com/storytold/pdfcraft) | 22k | 09-30 | 纯 Rust PDF 编辑器 |
@@ -161,11 +161,11 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 | [ponytail](https://github.com/DietrichGebert/ponytail) | 202k | 06-12 | 最懒资深开发思维（你在用） |
 | [claw-code](https://github.com/ultraworkers/claw-code) | 195k | 03-31 | agent 管理的博物馆展品 |
 | [graphify](https://github.com/Graphify-Labs/graphify) | 155k | 04-03 | 代码库变可查询知识图谱 |
-| [orca](https://github.com/stablyai/orca) | 146k | 03-17 | 副业 | 你在用的 bot 舰队工具 |
+| [orca](https://github.com/stablyai/orca) | 146k | 03-17 | 副业：你在用的 bot 舰队工具 |
 | [gstack](https://github.com/garrytan/gstack) | 143k | 03-11 | Garry Tan 的 Claude Code 配置 |
-| [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 130k | 03-31 | 设计 | 品牌设计系统 DESIGN.md 合集 |
+| [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 130k | 03-31 | 设计：品牌设计系统 DESIGN.md 合集 |
 | [caveman](https://github.com/JuliusBrussee/caveman) | 124k | 04-04 | 省词技能（你在用） |
-| [taste-skill](https://github.com/Leonxlnx/taste-skill) | 123k | 02-19 | 设计 | 给 agent 品味：参考图 + 浏览器实测 |
+| [taste-skill](https://github.com/Leonxlnx/taste-skill) | 123k | 02-19 | 设计：给 agent 品味：参考图 + 浏览器实测 |
 | [agent-skills](https://github.com/addyosmani/agent-skills) | 121k | 02-15 | 生产级工程技能 |
 | [VoiceStudio](https://github.com/debpalash/VoiceStudio) | 121k | 04-09 | 本地 ElevenLabs 替代 |
 | [paperclip](https://github.com/paperclipai/paperclip) | 118k | 03-02 | 管理工作中的 agent |
@@ -180,7 +180,7 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 | [OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 91k | 02-13 | 375 供应商统一 AI 网关 |
 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 91k | 09-24 | dsh 免费用前沿模型 |
 | [rtk](https://github.com/rtk-ai/rtk) | 88k | 01-22 | CLI 代理 token 省 60-90% |
-| [career-ops](https://github.com/career-ops-hq/career-ops) | 86k | 04-04 | 求职 | AI 找工作 agent |
+| [career-ops](https://github.com/career-ops-hq/career-ops) | 86k | 04-04 | 求职：AI 找工作 agent |
 | [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | 84k | 03-29 | 开源 agentic 视频制作系统 |
 | [t3code](https://github.com/pingdotgg/t3code) | 84k | 02-08 | 手机远程控制 Claude Code |
 

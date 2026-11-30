@@ -102,18 +102,18 @@ Direction-matched projects get one line. Monthly, quarterly and yearly tiers are
 | [t3code](https://github.com/pingdotgg/t3code) | 84k | +53k | Control Claude Code and Codex from any phone or computer |
 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 91k | +43k | Use DeepSeek/Kimi frontier models free inside dsh |
 | [security-audit-skill](https://github.com/cloudflare/security-audit-skill) | 80k | +28k | Cloudflares multi-phase security audit skill |
-| [impeccable](https://github.com/pbakaus/impeccable) | 119k | +25k | design | Design vocabulary for coding agents, anti-AI-slop |
+| [impeccable](https://github.com/pbakaus/impeccable) | 119k | +25k | design: Design vocabulary for coding agents, anti-AI-slop |
 | [sherlock](https://github.com/sherlock-project/sherlock) | 119k | +24k | OSINT: hunt accounts by username across networks |
 | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | 29k | +23k | 84-skill bug hunting and red-team bundle |
 | [OpenMausBot](https://github.com/milind-soni/OpenMausBot) | 29k | +22k | Open-source Grok Bot alternative |
-| [hallmark](https://github.com/Nutlope/hallmark) | 63k | +22k | design | Anti-AI-slop design skill, lighter alternative to impeccable |
+| [hallmark](https://github.com/Nutlope/hallmark) | 63k | +22k | design: Anti-AI-slop design skill, lighter alternative to impeccable |
 | [magpie](https://github.com/yetone/magpie) | 43k | +18k | Pool every plan you pay for |
 | [anthropics/skills](https://github.com/anthropics/skills) | 202k | +18k | Anthropics official Agent Skills repo |
 | [hyperframes](https://github.com/heygen-com/hyperframes) | 93k | +18k | HeyGens open video editor: write HTML, render MP4 |
 | [claude-mem](https://github.com/thedotmack/claude-mem) | 121k | +17k | Persistent memory across agent sessions |
 | [DeepTutor](https://github.com/HKUDS/DeepTutor) | 64k | +15k | Lifelong personalized tutoring |
 | [agent-browser](https://github.com/vercel-labs/agent-browser) | 55k | +10k | Vercels browser automation CLI |
-| [claude-seo](https://github.com/AgriciDaniel/claude-seo) | 33k | +10k | side-hustle | Full-chain SEO with 26 sub-skills |
+| [claude-seo](https://github.com/AgriciDaniel/claude-seo) | 33k | +10k | side-hustle: Full-chain SEO with 26 sub-skills |
 | [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | 10k | +6.7k | 13 skills to run an Instagram account |
 
 ### Quarterly tier (created <90d, 30)
@@ -122,7 +122,7 @@ Direction-matched projects get one line. Monthly, quarterly and yearly tiers are
 |---|---|---|---|
 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 91k | 09-24 | Free frontier models in dsh |
 | [photocraft](https://github.com/storytold/photocraft) | 82k | 09-30 | Photo editor in pure Rust |
-| [HowToLiveBetter](https://github.com/eternity4719/HowToLiveBetter) | 78k | 09-07 | job-search/investing | Chinese life and finance guide, evidence-graded |
+| [HowToLiveBetter](https://github.com/eternity4719/HowToLiveBetter) | 78k | 09-07 | job-search/investing: Chinese life and finance guide, evidence-graded |
 | [cleanyourtv](https://github.com/Gathin23/cleanyourtv) | 62k | 10-17 | Debloat Android TV |
 | [Strata](https://github.com/Niko1221/Strata) | 49k | 09-24 | Run Qwen3.8 locally, OpenAI-compatible API |
 | [craft-anything](https://github.com/storytold/craft-anything) | 46k | 10-31 | Understand how any software works, then build your own |
@@ -137,7 +137,7 @@ Direction-matched projects get one line. Monthly, quarterly and yearly tiers are
 | [dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) | 25k | 10-31 | DeepSeek autonomous agent prototype |
 | [jev-ultrafast](https://github.com/browser-use/jev-ultrafast) | 25k | 09-16 | Fastest, cheapest web agent |
 | [elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | 24k | 09-13 | Google agent plugin for designing and reviewing software |
-| [unslop](https://github.com/heydamir/unslop) | 24k | 10-29 | design | Turns AI-looking UI into designed interfaces |
+| [unslop](https://github.com/heydamir/unslop) | 24k | 10-29 | design: Turns AI-looking UI into designed interfaces |
 | [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 23k | 09-26 | Film-style toolbox for Claude Code (EN/CN) |
 | [DroidDeck](https://github.com/Droid-Deck/DroidDeck) | 23k | 09-24 | SteamOS experience on Android |
 | [pdfcraft](https://github.com/storytold/pdfcraft) | 22k | 09-30 | PDF editor in pure Rust |
@@ -163,11 +163,11 @@ Direction-matched projects get one line. Monthly, quarterly and yearly tiers are
 | [ponytail](https://github.com/DietrichGebert/ponytail) | 202k | 06-12 | Laziest-senior-dev thinking (you use it) |
 | [claw-code](https://github.com/ultraworkers/claw-code) | 195k | 03-31 | An agent-managed museum exhibit, in Rust |
 | [graphify](https://github.com/Graphify-Labs/graphify) | 155k | 04-03 | Codebases become queryable knowledge graphs |
-| [orca](https://github.com/stablyai/orca) | 146k | 03-17 | side-hustle | The bot-fleet tool you already use |
+| [orca](https://github.com/stablyai/orca) | 146k | 03-17 | side-hustle: The bot-fleet tool you already use |
 | [gstack](https://github.com/garrytan/gstack) | 143k | 03-11 | Garry Tans Claude Code setup, 23 opinionated tools |
-| [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 130k | 03-31 | design | DESIGN.md files from brand design systems |
+| [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 130k | 03-31 | design: DESIGN.md files from brand design systems |
 | [caveman](https://github.com/JuliusBrussee/caveman) | 124k | 04-04 | Fewer tokens per answer (you use it) |
-| [taste-skill](https://github.com/Leonxlnx/taste-skill) | 123k | 02-19 | design | Gives agents taste: reference images, browser check |
+| [taste-skill](https://github.com/Leonxlnx/taste-skill) | 123k | 02-19 | design: Gives agents taste: reference images, browser check |
 | [agent-skills](https://github.com/addyosmani/agent-skills) | 121k | 02-15 | Production-grade engineering skills |
 | [VoiceStudio](https://github.com/debpalash/VoiceStudio) | 121k | 04-09 | Fully local ElevenLabs alternative |
 | [paperclip](https://github.com/paperclipai/paperclip) | 118k | 03-02 | Manage the agents you use at work |
@@ -182,7 +182,7 @@ Direction-matched projects get one line. Monthly, quarterly and yearly tiers are
 | [OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 91k | 02-13 | One gateway, 375 providers, 1400+ models |
 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 91k | 09-24 | Free frontier models in dsh |
 | [rtk](https://github.com/rtk-ai/rtk) | 88k | 01-22 | CLI proxy, cuts token use 60-90% |
-| [career-ops](https://github.com/career-ops-hq/career-ops) | 86k | 04-04 | job-search | AI job-search agent |
+| [career-ops](https://github.com/career-ops-hq/career-ops) | 86k | 04-04 | job-search: AI job-search agent |
 | [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | 84k | 03-29 | Open-source agentic video production system |
 | [t3code](https://github.com/pingdotgg/t3code) | 84k | 02-08 | Control Claude Code from any device |
 

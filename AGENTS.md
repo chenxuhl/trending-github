@@ -15,8 +15,9 @@ data/                 # 状态（可删可重置）
   seen.json           #   上期榜单集合，算「本期新增」用
   history.json        #   各 repo 在榜期数（衰减计算用）
 reports/              # 产物（每期覆盖）
-  report.md           #   英文底稿（脚本直出）
-  report-zh.md        #   中文主报告（每期读的，≤100 行）
+  report.md           #   英文主报告（与中文版逐节对应）
+  report-zh.md        #   中文主报告（每期读的）
+  raw.md              #   脚本底稿（数据源，先于两份主报告生成）
   tiers-zh.md         #   月/季/年榜全量存档（低频更新）
 ```
 
@@ -25,7 +26,7 @@ reports/              # 产物（每期覆盖）
 跑完整流程（抓取 + 中文报告）用 `/trending`（流程与文风规则都在 `.claude/skills/trending/SKILL.md`）。
 
 ```bash
-node trending.mjs              # 抓取五榜+早期机会+种子信号，输出 reports/report.md
+node trending.mjs              # 抓取五榜+早期机会+种子信号，输出 reports/raw.md
 node trending.mjs --selftest   # 离线自检：解析器/打分/去重断言，HTML 改版后先跑
 ```
 

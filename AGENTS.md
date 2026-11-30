@@ -18,7 +18,6 @@ reports/              # 产物
   report.md           #   英文主报告（与中文版逐节对应）
   report-zh.md        #   中文主报告（每期读的）
   raw.md              #   脚本底稿（中间产物，不入 git）
-  tiers-zh.md         #   月/季/年榜全量存档（低频更新）
 ```
 
 ## 日常执行

@@ -44,7 +44,7 @@ Edit `STRONG` / `score()` in `trending.mjs` to retune; `--selftest` asserts the 
 ```
 trending.mjs          # fetcher + parser + classifier (zero dependencies, Node 18+)
 data/                 # state: seeds.json (your follows), seen.json (diff base), history.json (streaks)
-reports/              # output: report.md (EN base), report-zh.md (CN main), tiers-zh.md (full-tier archive)
+reports/              # output: report.md (EN) + report-zh.md (CN), same content, full tier tables inside
 .claude/skills/       # /trending skill: report workflow + style rules
 ```
 

@@ -85,17 +85,105 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 
 ## 各榜速览
 
-每个方向命中项目附一句话，不点链接也能判断作用。
+方向命中的项目附一句话。月/季/年榜全量列表如下。
 
-| 榜 | 方向命中项目 | 变化 |
-|---|---|---|
-| 日榜 | [diagram-design](https://github.com/cathrynlavery/diagram-design)（74k，设计）：52 种编辑级图表模板，自包含 HTML+SVG；[opensre](https://github.com/Tracer-Cloud/opensre)（16k，工程）：CI/CD 可靠性维护 agent；[autoclip](https://github.com/zhouxiaoka/autoclip)（17k，中文）：长视频一键剪成短视频带字幕文案 | 无新面孔 |
-| 周榜 | [sure](https://github.com/we-promise/sure)（18k，投资）：个人记账应用；[claude-trading-skills](https://github.com/tradermonty/claude-trading-skills)（8.6k，投资）：行情分析、技术图表、选股器技能包；[astryx](https://github.com/meta/astryx)（33k，设计）：Meta 开源设计系统，agent 可直接用 | 13 个在榜 38 期 |
-| 月榜 | [claude-seo](https://github.com/AgriciDaniel/claude-seo)（33k，副业）：26 子技能全链路 SEO；[impeccable](https://github.com/pbakaus/impeccable)（119k，设计）：agent 设计词汇表，防 AI slop；[hallmark](https://github.com/Nutlope/hallmark)（63k，设计）：反 AI 味设计技能，impeccable 轻量替代 | 无变化 |
-| 季榜 | [unslop](https://github.com/heydamir/unslop)（22k，设计）：把已生成的 AI 味 UI 改造成设计过的界面；[HowToLiveBetter](https://github.com/eternity4719/HowToLiveBetter)（78k，中文）：带证据等级的人生理财指南；[Compositor](https://github.com/robbietilton/Compositor)（19k，副业）：Mac 上的 Photoshop 替代品 | 全量表见存档 |
-| 年榜 | [orca](https://github.com/stablyai/orca)（141k，副业）：你正在用的 bot 舰队工具；[career-ops](https://github.com/career-ops-hq/career-ops)（85k，求职）：AI 找工作 agent，扫职位板按简历打分；[taste-skill](https://github.com/Leonxlnx/taste-skill)（122k，设计）：给 agent 品味，配参考图和浏览器实测 | 全量表见存档 |
-| 种子信号 | 明细见存档。新增 [stablyai/electron](https://github.com/stablyai/electron)：Orca 官方 Electron fork，零 CPU 合成器加载器 | stablyai/electron 新 |
+**日榜方向命中**：[diagram-design](https://github.com/cathrynlavery/diagram-design)（74k，设计）：52 种编辑级图表模板，自包含 HTML+SVG；[opensre](https://github.com/Tracer-Cloud/opensre)（16k，工程）：CI/CD 可靠性维护 agent；[autoclip](https://github.com/zhouxiaoka/autoclip)（17k，中文）：长视频一键剪成短视频带字幕文案。无新面孔。
+
+**周榜方向命中**：[sure](https://github.com/we-promise/sure)（18k，投资）：个人记账应用；[claude-trading-skills](https://github.com/tradermonty/claude-trading-skills)（9.1k，投资）：行情分析、技术图表、选股器技能包；[astryx](https://github.com/meta/astryx)（33k，设计）：Meta 开源设计系统，agent 可直接用；[open-code-review](https://github.com/alibaba/open-code-review)（57k，工程）：阿里代码评审，规则引擎 + LLM。13 个项目在榜 48 期，新进 nod（n8n 个人 agent，追发票退订阅）和 obsidian-skills（Obsidian 官方，教 agent 用 Markdown），在榜 14 期。
+
+**种子信号**：新增 [stablyai/electron](https://github.com/stablyai/electron)：Orca 官方 Electron fork，零 CPU 合成器加载器。
+
+### 月榜（16 个，去重周榜）
+
+| 项目 | 星数 | 本月 | 是什么 |
+|---|---|---|---|
+| [t3code](https://github.com/pingdotgg/t3code) | 84k | +53k | 手机/电脑远程控制 Claude Code、Codex |
+| [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 91k | +43k | dsh 免费用 DeepSeek/Kimi 前沿模型 |
+| [security-audit-skill](https://github.com/cloudflare/security-audit-skill) | 80k | +28k | Cloudflare 多阶段安全审计技能 |
+| [impeccable](https://github.com/pbakaus/impeccable) | 119k | +25k | 设计 | agent 设计词汇表，防 AI slop |
+| [sherlock](https://github.com/sherlock-project/sherlock) | 119k | +24k | OSINT 按用户名跨平台追踪 |
+| [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | 29k | +23k | 84 技能漏洞挖掘/红队包 |
+| [OpenMausBot](https://github.com/milind-soni/OpenMausBot) | 29k | +22k | 开源 Grok Bot 替代 |
+| [hallmark](https://github.com/Nutlope/hallmark) | 63k | +22k | 设计 | 反 AI 味设计技能，impeccable 轻量替代 |
+| [magpie](https://github.com/yetone/magpie) | 43k | +18k | 订阅模型池化共用 |
+| [anthropics/skills](https://github.com/anthropics/skills) | 202k | +18k | Anthropic 官方 Skills 仓库 |
+| [hyperframes](https://github.com/heygen-com/hyperframes) | 93k | +18k | HeyGen 开源视频编辑：HTML 出 MP4 |
+| [claude-mem](https://github.com/thedotmack/claude-mem) | 121k | +17k | agent 会话持久记忆 |
+| [DeepTutor](https://github.com/HKUDS/DeepTutor) | 64k | +15k | 终身个性化辅导 |
+| [agent-browser](https://github.com/vercel-labs/agent-browser) | 55k | +10k | Vercel 浏览器自动化 CLI |
+| [claude-seo](https://github.com/AgriciDaniel/claude-seo) | 33k | +10k | 副业 | 26 子技能全链路 SEO |
+| [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | 10k | +6.7k | 13 个技能运营 Instagram 号 |
+
+### 季榜（90 天新建，30 个）
+
+| 项目 | 星数 | 建于 | 是什么 |
+|---|---|---|---|
+| [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 91k | 09-24 | dsh 免费用前沿模型 |
+| [photocraft](https://github.com/storytold/photocraft) | 82k | 09-30 | 纯 Rust 照片编辑器 |
+| [HowToLiveBetter](https://github.com/eternity4719/HowToLiveBetter) | 78k | 09-07 | 求职/投资 | 中文人生理财指南，证据分级 |
+| [cleanyourtv](https://github.com/Gathin23/cleanyourtv) | 62k | 10-17 | Android TV 去广告 |
+| [Strata](https://github.com/Niko1221/Strata) | 49k | 09-24 | 本地跑 Qwen3.8，OpenAI 兼容 API |
+| [craft-anything](https://github.com/storytold/craft-anything) | 46k | 10-31 | 理解任意软件原理并自己造 |
+| [magpie](https://github.com/yetone/magpie) | 43k | 09-23 | 订阅模型池化共用 |
+| [laya](https://github.com/NandhaKishorM/laya) | 36k | 09-18 | 非自回归决策引擎，100+ 语言 |
+| [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | 35k | 10-25 | 手机跑 DeepSeek Harness，遥控电脑 |
+| [Filee](https://github.com/KnifeLemon/Filee) | 33k | 09-29 | 离线转换 263 种文件格式 |
+| [anatomy](https://github.com/wheresryan22/anatomy) | 30k | 10-08 | 交互式等距图解 SVG |
+| [DeepInfer](https://github.com/deepseek-ai/DeepInfer) | 26k | 10-16 | DeepSeek 官方推理框架 |
+| [ARTEX](https://github.com/BaaRai/ARTEX) | 26k | 10-08 | AI 自主渗透测试 |
+| [harness2](https://github.com/google-research/harness2) | 26k | 10-06 | Google（无描述） |
+| [dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) | 25k | 10-31 | DeepSeek 自主 agent 原型 |
+| [jev-ultrafast](https://github.com/browser-use/jev-ultrafast) | 25k | 09-16 | 最快最便宜的 web agent |
+| [elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | 24k | 09-13 | Google agent 设计/评审插件 |
+| [unslop](https://github.com/heydamir/unslop) | 24k | 10-29 | 设计 | 把 AI 味 UI 改造成设计过的界面 |
+| [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 23k | 09-26 | 代码做片风格工具箱（中英） |
+| [DroidDeck](https://github.com/Droid-Deck/DroidDeck) | 23k | 09-24 | SteamOS 体验带到 Android |
+| [pdfcraft](https://github.com/storytold/pdfcraft) | 22k | 09-30 | 纯 Rust PDF 编辑器 |
+| [gpu-unlock](https://github.com/Zagitta/gpu-unlock) | 22k | 10-18 | GeForce AI 提速 2 倍 |
+| [misterdownloadmanager](https://github.com/anefzaoui/misterdownloadmanager) | 20k | 10-29 | 纯 Rust 下载管理器 |
+| [filmcraft](https://github.com/storytold/filmcraft) | 19k | 09-30 | 纯 Rust 非线性视频编辑器 |
+| [solidcraft](https://github.com/tangency-labs/solidcraft) | 19k | 10-07 | 纯 Rust 参数化 3D CAD |
+| [Compositor](https://github.com/robbietilton/Compositor) | 19k | 09-16 | Mac 的 Photoshop 替代 |
+| [wordcraft](https://github.com/storytold/wordcraft) | 19k | 10-07 | 纯 Rust 字处理器 |
+| [openai/math](https://github.com/openai/math) | 19k | 10-06 | OpenAI Lean（无描述） |
+| [nxnative](https://github.com/seedds/nxnative) | 17k | 10-13 | Switch 游戏原生跑 iPhone/Mac |
+| [awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos) | 17k | 09-27 | Opus 5.5 爆款视频 + prompt 收录 |
+
+### 年榜（365 天新建，30 个）
+
+| 项目 | 星数 | 建于 | 是什么 |
+|---|---|---|---|
+| [rea](https://github.com/morluto/rea) | 484k | 04-14 | agent 逆向任意软件到二进制 |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | 336k | 02-03 | 工程师技能集 |
+| [ECC](https://github.com/affaan-m/ECC) | 313k | 01-18 | agent harness 性能优化系统 |
+| [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | 289k | 08-13 | 一切皆插件 |
+| [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | 237k | 01-27 | Karpathy 编码观察做成 CLAUDE.md |
+| [ponytail](https://github.com/DietrichGebert/ponytail) | 202k | 06-12 | 最懒资深开发思维（你在用） |
+| [claw-code](https://github.com/ultraworkers/claw-code) | 195k | 03-31 | agent 管理的博物馆展品 |
+| [graphify](https://github.com/Graphify-Labs/graphify) | 155k | 04-03 | 代码库变可查询知识图谱 |
+| [orca](https://github.com/stablyai/orca) | 146k | 03-17 | 副业 | 你在用的 bot 舰队工具 |
+| [gstack](https://github.com/garrytan/gstack) | 143k | 03-11 | Garry Tan 的 Claude Code 配置 |
+| [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 130k | 03-31 | 设计 | 品牌设计系统 DESIGN.md 合集 |
+| [caveman](https://github.com/JuliusBrussee/caveman) | 124k | 04-04 | 省词技能（你在用） |
+| [taste-skill](https://github.com/Leonxlnx/taste-skill) | 123k | 02-19 | 设计 | 给 agent 品味：参考图 + 浏览器实测 |
+| [agent-skills](https://github.com/addyosmani/agent-skills) | 121k | 02-15 | 生产级工程技能 |
+| [VoiceStudio](https://github.com/debpalash/VoiceStudio) | 121k | 04-09 | 本地 ElevenLabs 替代 |
+| [paperclip](https://github.com/paperclipai/paperclip) | 118k | 03-02 | 管理工作中的 agent |
+| [Agent-Reach](https://github.com/Panniantong/Agent-Reach) | 116k | 02-24 | agent 的全互联网眼睛（含 B 站/小红书） |
+| [open-design](https://github.com/nexu-io/open-design) | 110k | 04-28 | 协作 AI 设计工作台 |
+| [archify](https://github.com/tt-a1i/archify) | 102k | 04-15 | 想法/代码变交互式图表 |
+| [autoresearch](https://github.com/karpathy/autoresearch) | 101k | 03-06 | Karpathy 单 GPU 自动研究 |
+| [odysseus](https://github.com/odysseus-dev/odysseus) | 96k | 05-31 | 自托管 AI 工作区 |
+| [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | 95k | 03-15 | 代码变可探索知识图谱 |
+| [hyperframes](https://github.com/heygen-com/hyperframes) | 93k | 03-10 | HeyGen 开源视频编辑 |
+| [worldmonitor](https://github.com/koala73/worldmonitor) | 91k | 01-08 | 实时全球情报仪表盘 |
+| [OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 91k | 02-13 | 375 供应商统一 AI 网关 |
+| [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 91k | 09-24 | dsh 免费用前沿模型 |
+| [rtk](https://github.com/rtk-ai/rtk) | 88k | 01-22 | CLI 代理 token 省 60-90% |
+| [career-ops](https://github.com/career-ops-hq/career-ops) | 86k | 04-04 | 求职 | AI 找工作 agent |
+| [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | 84k | 03-29 | 开源 agentic 视频制作系统 |
+| [t3code](https://github.com/pingdotgg/t3code) | 84k | 02-08 | 手机远程控制 Claude Code |
 
 ---
 
-2026-11-30。底稿 `report.md`，全量存档 [tiers-zh.md](tiers-zh.md)。
+2026-11-30。底稿 `raw.md`（未入库）。

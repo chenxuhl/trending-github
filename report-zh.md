@@ -85,14 +85,16 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 
 ## 各榜速览
 
-| 榜 | 数量 | 方向命中 | 变化 |
-|---|---|---|---|
-| 日榜 | 16 | diagram-design（74k，设计）、opensre（16k，工程）、autoclip（17k，中文） | 无新面孔 |
-| 周榜 | 15 | sure（18k，投资）、claude-trading-skills（8.6k，投资）、astryx（33k，设计） | 13 个在榜 38 期 |
-| 月榜 | 16 | claude-seo（33k，副业）、impeccable（119k，设计）、hallmark（63k，设计） | 无变化 |
-| 季榜 | 30 | unslop（22k，设计）、HowToLiveBetter（78k，求职/投资）、Compositor（19k，副业） | 全量表见存档 |
-| 年榜 | 30 | orca（141k，副业）、career-ops（85k，求职）、taste-skill（122k，设计） | 全量表见存档 |
-| 种子信号 | 10 作者 + 86 topic | 明细见存档 | stablyai/electron 新 |
+每个方向命中项目附一句话，不点链接也能判断作用。
+
+| 榜 | 方向命中项目 | 变化 |
+|---|---|---|
+| 日榜 | [diagram-design](https://github.com/cathrynlavery/diagram-design)（74k，设计）：52 种编辑级图表模板，自包含 HTML+SVG；[opensre](https://github.com/Tracer-Cloud/opensre)（16k，工程）：CI/CD 可靠性维护 agent；[autoclip](https://github.com/zhouxiaoka/autoclip)（17k，中文）：长视频一键剪成短视频带字幕文案 | 无新面孔 |
+| 周榜 | [sure](https://github.com/we-promise/sure)（18k，投资）：个人记账应用；[claude-trading-skills](https://github.com/tradermonty/claude-trading-skills)（8.6k，投资）：行情分析、技术图表、选股器技能包；[astryx](https://github.com/meta/astryx)（33k，设计）：Meta 开源设计系统，agent 可直接用 | 13 个在榜 38 期 |
+| 月榜 | [claude-seo](https://github.com/AgriciDaniel/claude-seo)（33k，副业）：26 子技能全链路 SEO；[impeccable](https://github.com/pbakaus/impeccable)（119k，设计）：agent 设计词汇表，防 AI slop；[hallmark](https://github.com/Nutlope/hallmark)（63k，设计）：反 AI 味设计技能，impeccable 轻量替代 | 无变化 |
+| 季榜 | [unslop](https://github.com/heydamir/unslop)（22k，设计）：把已生成的 AI 味 UI 改造成设计过的界面；[HowToLiveBetter](https://github.com/eternity4719/HowToLiveBetter)（78k，中文）：带证据等级的人生理财指南；[Compositor](https://github.com/robbietilton/Compositor)（19k，副业）：Mac 上的 Photoshop 替代品 | 全量表见存档 |
+| 年榜 | [orca](https://github.com/stablyai/orca)（141k，副业）：你正在用的 bot 舰队工具；[career-ops](https://github.com/career-ops-hq/career-ops)（85k，求职）：AI 找工作 agent，扫职位板按简历打分；[taste-skill](https://github.com/Leonxlnx/taste-skill)（122k，设计）：给 agent 品味，配参考图和浏览器实测 | 全量表见存档 |
+| 种子信号 | 明细见存档。新增 [stablyai/electron](https://github.com/stablyai/electron)：Orca 官方 Electron fork，零 CPU 合成器加载器 | stablyai/electron 新 |
 
 ---
 

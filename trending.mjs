@@ -20,9 +20,9 @@ const args = Object.fromEntries(process.argv.slice(2).map(a => {
   return m ? [m[1], m[2]] : [a.replace(/^--/, ''), true];
 }));
 const SINCE = args.since || 'weekly';
-const OUT = join(ROOT, args.out || 'report.md');
-const HISTORY = join(ROOT, 'history.json');
-const SEEN = join(ROOT, 'seen.json');
+const OUT = join(ROOT, args.out || 'reports/report.md');
+const HISTORY = join(ROOT, 'data/history.json');
+const SEEN = join(ROOT, 'data/seen.json');
 
 function decodeEntities(s) {
   return s
@@ -208,7 +208,7 @@ async function listAuthorRepos(author) {
 async function mainAsync() {
   const today = new Date().toISOString().slice(0, 10);
   const history = existsSync(HISTORY) ? JSON.parse(readFileSync(HISTORY, 'utf8')) : {};
-  const seeds = JSON.parse(readFileSync(join(ROOT, 'seeds.json'), 'utf8'));
+  const seeds = JSON.parse(readFileSync(join(ROOT, 'data/seeds.json'), 'utf8'));
   const seedRepos = new Set(seeds.repos || []);
   const prevSeen = existsSync(SEEN) ? JSON.parse(readFileSync(SEEN, 'utf8')) : null;
   const seenBefore = prevSeen ? new Set(prevSeen.repos) : null;

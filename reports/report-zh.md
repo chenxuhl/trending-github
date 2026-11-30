@@ -1,9 +1,9 @@
-# GitHub 项目雷达（2026-11-30，第二期）
+# GitHub 项目雷达（2026-12-01）
 
 英文底稿：`report.md`。标签含义：工程 / 设计 / 副业 / 求职 / 投资。
 方向：赚钱 + 提效并重。
 
-本期新增 0。清单与上期一致。两项筛选修正生效：steam-game-idler（trading card 误中投资标签）已出清；supply-chain-shock-map 改名 Ultimater。早期机会榜首 boring-marketing-skills 连续五期第一。
+本期新增 0，当天三次运行，清单同上期。本期机制变化：3 期连击转正首次生效——t3code（工程标签，84k）和 hallmark（设计标签，63k）自动进精华尾部，不再挂「观察中」；无标签的方向不符项目（sherlock、dsh 等）留在异常对照，不被误转正。
 
 ## 工具横评：中英文选股与盘面工具（投资）
 
@@ -22,7 +22,6 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 
 | 项目 | 星数 | 增速 | 是什么 | 变现 |
 |---|---|---|---|---|
-| [steam-game-idler](https://github.com/Basil0879/steam-game-idler) | 1,301，7 天 | +134/天 | Steam 挂卡、成就管理、多账号自动化 | 不建议。灰色地带，卡市场已被职业卖家占据 |
 | [boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | 917，14 天 | +48/天 | 32 个营销技能：定位、文案、SEO、广告 | 卖服务：给本地商家做 AI 营销体检，299/次 |
 | [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 235，5 天 | +34/天 | SEO 和 AI 可见度平台，Cloudflare 自托管 | 卖服务：帮小站做「AI 搜索可见度」诊断 |
 | [garimpo](https://github.com/matheusmongarde/garimpo) | 274，6 天 | +33/天 | 从 Google Maps 找本地商户，自动生成预览站，附收款方式（葡语市场） | 思路可抄：中文市场做「大众点评商户建站推销」，一单 299 |
@@ -47,7 +46,7 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 
 技术向一句话：stablyai/electron（Orca 官方的 Electron fork，零 CPU 合成器加载器）。
 
-## 精华（脚本价值分前 18）
+## 精华（脚本价值分前 18 + 2 个连击转正）
 
 | 分 | 项目 | 用途 |
 |---|---|---|
@@ -69,16 +68,16 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 | 56 | [aurelio-finance](https://github.com/LosaLosSantos/aurelio-finance)（337，投资） | 开源个人财务 app：净资产、投资、预算，带 AI 顾问 |
 | 56 | [impeccable](https://github.com/pbakaus/impeccable)（119k，设计） | Claude Code 技能：给 agent 一套设计评审标准，写 UI 前先约束风格，产出的界面不再一股 AI 味 |
 | 55 | [trading-hub](https://github.com/ralphtradesz/trading-hub)（167，投资） | Mac 原生交易终端：footprint、DOM、回测 |
+| 52 | [hallmark](https://github.com/Nutlope/hallmark)（63k，月增 +22k，设计） | Claude Code 设计评审技能，impeccable 的轻量替代 |
+| 32 | [t3code](https://github.com/pingdotgg/t3code)（84k，月增 +53k，工程） | 手机远程控制 Claude Code 和 Codex，3 期连击自动转正 |
 
 ## 增速异常对照
 
 | 项目 | 月增量 | 落榜原因 |
 |---|---|---|
-| [t3code](https://github.com/pingdotgg/t3code)（84k） | +52,556 | 提效刚需，描述无工程强词，人工复议已两期未定，本期维持观察 |
 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model)（91k） | +43,076 | 种子信号已在跟踪 |
 | [security-audit-skill](https://github.com/cloudflare/security-audit-skill)（80k） | +27,928 | 安全审计方向低频 |
 | [sherlock](https://github.com/sherlock-project/sherlock)（119k） | +24,380 | OSINT，方向不符 |
-| [hallmark](https://github.com/Nutlope/hallmark)（63k） | +21,544 | 与 impeccable 同类，老大已进精华 |
 | [magpie](https://github.com/yetone/magpie)（43k） | +18,389 | 种子信号已在跟踪 |
 
 其余淘汰：superpowers（328k）、ECC（311k）弱词降级；周榜 13 个项目在榜 38 期，衰减处理；storytold 系列方向不符。
@@ -111,7 +110,7 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 | [claude-mem](https://github.com/thedotmack/claude-mem) | 121k | +17k | agent 会话持久记忆 |
 | [DeepTutor](https://github.com/HKUDS/DeepTutor) | 64k | +15k | 终身个性化辅导 |
 | [agent-browser](https://github.com/vercel-labs/agent-browser) | 55k | +10k | Vercel 浏览器自动化 CLI |
-| [claude-seo](https://github.com/AgriciDaniel/claude-seo) | 33k | +10k | 副业：26 子技能Claude Code 的 SEO 技能包：技术审计、关键词、外链、结构化数据一整套，给自己的站做优化不用请顾问 |
+| [claude-seo](https://github.com/AgriciDaniel/claude-seo) | 33k | +10k | 副业：Claude Code 的 SEO 技能包，给自己的站做优化不用请顾问 |
 | [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | 10k | +6.7k | 13 个技能运营 Instagram 号 |
 
 ### 季榜（90 天新建，30 个）
@@ -186,4 +185,4 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 
 ---
 
-2026-11-30。底稿 `raw.md`（未入库）。
+2026-12-01。底稿 `raw.md`（未入库）。

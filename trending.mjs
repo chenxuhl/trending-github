@@ -289,11 +289,17 @@ async function mainAsync() {
     const h = history[r.repo] = history[r.repo] || {};
     h.anomalyStreak = essenceSet.has(r.repo) ? 0 : (h.anomalyStreak || 0) + 1;
   }
-  // 连续 3 期落榜的高增速项目：强制进精华（标签漏域的自动纠正）
+  // 连续 3 期落榜的高增速项目：强制进精华——但有闸门：
+  // 只转正「有方向标签但分数不够」的（正则漏了场景），无标签的是方向不符不是漏域，继续留在异常对照
   for (const r of byDelta) {
     if ((history[r.repo].anomalyStreak || 0) >= 3 && !essenceSet.has(r.repo) && essence.length < 22) {
-      essence.push({ r, s: score(r, history) || 30, forced: true });
-      essenceSet.add(r.repo);
+      const tags = classify(r);
+      if (tags.length) {
+        essence.push({ r, s: score(r, history) || 30, forced: true });
+        essenceSet.add(r.repo);
+      } else {
+        history[r.repo].anomalyStreak = 0; // 无标签重置连击：方向不符项目不该被转正机制处理
+      }
     }
   }
   essence.sort((a, b) => b.s - a.s);

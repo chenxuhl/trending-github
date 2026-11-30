@@ -1,10 +1,9 @@
-# GitHub Project Radar (2026-11-30, second run)
+# GitHub Project Radar (2026-12-01)
 
 Chinese version: [report-zh.md](report-zh.md). Script output (raw data): [raw.md](raw.md).
 Tag meanings: engineering / design / side-hustle / job-search / investing.
 Focus: making money and working faster, equally weighted.
 
-No new entries. Two filter fixes took effect: steam-game-idler (trading card matched the investing tag) is gone; supply-chain-shock-map is now named Ultimater. boring-marketing-skills holds the early-opportunity lead for the fifth run.
 
 ## Tool cross-review: stock-picking and charting tools (investing)
 
@@ -23,7 +22,6 @@ For A-shares use stock-skill plus stock-strategy-dashboard; for US options use z
 
 | Project | Stars | Velocity | What it is | Monetization |
 |---|---|---|---|---|
-| [steam-game-idler](https://github.com/Basil0879/steam-game-idler) | 1,301, 7d | +134/day | Steam card farming, achievement management, multi-account automation | Not recommended. Gray zone; the card market is dominated by professional sellers |
 | [boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | 917, 14d | +48/day | 32 marketing skills: positioning, copy, SEO, ads | Sell a service: AI marketing audit for local businesses, 299 CNY each |
 | [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 235, 5d | +34/day | Self-hosted platform checking your visibility in Google and AI search, like a self-built Ahrefs | Sell a service: "AI search visibility" audits for small sites |
 | [garimpo](https://github.com/matheusmongarde/garimpo) | 274, 6d | +33/day | Finds local businesses on Google Maps, auto-generates a preview site, payment-ready (Portuguese market) | Copy the approach for the Chinese market: "Dianping merchant site building", 299 CNY per deal |
@@ -48,7 +46,7 @@ Rejected, recorded only: trader-skill (copy-trading, 47d, near the end of its wi
 
 One line for the technical item: stablyai/electron (Orca's official Electron fork with zero-CPU compositor loaders).
 
-## Top picks (script score, first 18)
+## Top picks (script score, first 18 + 2 auto-promoted)
 
 | Score | Project | Use |
 |---|---|---|
@@ -70,16 +68,16 @@ One line for the technical item: stablyai/electron (Orca's official Electron for
 | 56 | [aurelio-finance](https://github.com/LosaLosSantos/aurelio-finance) (337, investing) | Open personal finance app: net worth, investments, budgets, with an AI advisor |
 | 56 | [impeccable](https://github.com/pbakaus/impeccable) (119k, design) | Claude Code skill giving agents a design review standard, so produced UI stops looking AI-generated |
 | 55 | [trading-hub](https://github.com/ralphtradesz/trading-hub) (167, investing) | Native Mac trading terminal: footprint, DOM, backtesting |
+| 52 | [hallmark](https://github.com/Nutlope/hallmark) (63k, +22k/month, design) | Claude Code design-review skill, lighter alternative to impeccable |
+| 32 | [t3code](https://github.com/pingdotgg/t3code) (84k, +53k/month, engineering) | Control Claude Code and Codex from any phone; auto-promoted after 3 runs on the anomaly list |
 
 ## Velocity anomalies
 
 | Project | Monthly delta | Why it missed the top picks |
 |---|---|---|
-| [t3code](https://github.com/pingdotgg/t3code) (84k) | +52,556 | Real productivity need, but its description has no engineering strong-words; held for manual review for two runs |
 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) (91k) | +43,076 | Already tracked via seed signals |
 | [security-audit-skill](https://github.com/cloudflare/security-audit-skill) (80k) | +27,928 | Security audits are low-frequency for this user |
 | [sherlock](https://github.com/sherlock-project/sherlock) (119k) | +24,380 | OSINT, out of scope |
-| [hallmark](https://github.com/Nutlope/hallmark) (63k) | +21,544 | Same category as impeccable, which is already in the top picks |
 | [magpie](https://github.com/yetone/magpie) (43k) | +18,389 | Already tracked via seed signals |
 
 Other rejections: superpowers (328k) and ECC (311k) tagged only by weak words; the weekly board's 13 long-stayers have been on it 38 runs (decay); the storytold series is out of scope.
@@ -99,14 +97,12 @@ Direction-matched projects get one line. Monthly, quarterly and yearly tiers are
 
 | Project | Stars | Month | What it is |
 |---|---|---|---|
-| [t3code](https://github.com/pingdotgg/t3code) | 84k | +53k | Control Claude Code and Codex from any phone or computer |
 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 91k | +43k | Use DeepSeek/Kimi frontier models free inside dsh |
 | [security-audit-skill](https://github.com/cloudflare/security-audit-skill) | 80k | +28k | Cloudflares multi-phase security audit skill |
 | [impeccable](https://github.com/pbakaus/impeccable) | 119k | +25k | design: Claude Code skill giving agents a design review standard, so produced UI stops looking AI-generated |
 | [sherlock](https://github.com/sherlock-project/sherlock) | 119k | +24k | OSINT: hunt accounts by username across networks |
 | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | 29k | +23k | 84-skill bug hunting and red-team bundle |
 | [OpenMausBot](https://github.com/milind-soni/OpenMausBot) | 29k | +22k | Open-source Grok Bot alternative |
-| [hallmark](https://github.com/Nutlope/hallmark) | 63k | +22k | design: Anti-AI-slop design skill, lighter alternative to impeccable |
 | [magpie](https://github.com/yetone/magpie) | 43k | +18k | Pool every plan you pay for |
 | [anthropics/skills](https://github.com/anthropics/skills) | 202k | +18k | Anthropics official Agent Skills repo |
 | [hyperframes](https://github.com/heygen-com/hyperframes) | 93k | +18k | HeyGens open video editor: write HTML, render MP4 |
@@ -184,7 +180,6 @@ Direction-matched projects get one line. Monthly, quarterly and yearly tiers are
 | [rtk](https://github.com/rtk-ai/rtk) | 88k | 01-22 | CLI proxy, cuts token use 60-90% |
 | [career-ops](https://github.com/career-ops-hq/career-ops) | 86k | 04-04 | job-search: AI job-search agent |
 | [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | 84k | 03-29 | Open-source agentic video production system |
-| [t3code](https://github.com/pingdotgg/t3code) | 84k | 02-08 | Control Claude Code from any device |
 
 ---
 

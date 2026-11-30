@@ -1,10 +1,10 @@
-# GitHub Project Radar (2026-11-30)
+# GitHub Project Radar (2026-11-30, second run)
 
 Chinese version: [report-zh.md](report-zh.md). Script output (raw data): [raw.md](raw.md).
 Tag meanings: engineering / design / side-hustle / job-search / investing.
 Focus: making money and working faster, equally weighted.
 
-9 new entries this run, after a three-day gap. The early-opportunity lead changed: steam-game-idler at +134 stars/day, plus two new side-hustle projects (garimpo, caldrin-search).
+No new entries. Two filter fixes took effect: steam-game-idler (trading card matched the investing tag) is gone; supply-chain-shock-map is now named Ultimater. boring-marketing-skills holds the early-opportunity lead for the fifth run.
 
 ## Tool cross-review: stock-picking and charting tools (investing)
 

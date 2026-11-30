@@ -1,9 +1,9 @@
-# GitHub 项目雷达（2026-11-30）
+# GitHub 项目雷达（2026-11-30，第二期）
 
 英文底稿：`report.md`。标签含义：工程 / 设计 / 副业 / 求职 / 投资。
 方向：赚钱 + 提效并重。
 
-本期新增 9 个，三天间隔。早期机会榜首换人：steam-game-idler 日均 +134 星，另有 garimpo、caldrin-search 两个新副业项目。
+本期新增 0。清单与上期一致。两项筛选修正生效：steam-game-idler（trading card 误中投资标签）已出清；supply-chain-shock-map 改名 Ultimater。早期机会榜首 boring-marketing-skills 连续五期第一。
 
 ## 工具横评：中英文选股与盘面工具（投资）
 

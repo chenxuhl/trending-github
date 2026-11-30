@@ -10,14 +10,14 @@ README.md             # 对外说明（GitHub 首页）
 AGENTS.md             # 本文件：项目规则
 CLAUDE.md             # 单行引用 @AGENTS.md
 .claude/skills/       # /trending 技能：报告流程 + 用户偏好
-data/                 # 状态（可删可重置）
+data/                 # 状态（脚本自建，不入 git）
   seeds.json          #   种子清单：你在用的 repo、关注的作者/topic
   seen.json           #   上期榜单集合，算「本期新增」用
   history.json        #   各 repo 在榜期数（衰减计算用）
-reports/              # 产物（每期覆盖）
+reports/              # 产物
   report.md           #   英文主报告（与中文版逐节对应）
   report-zh.md        #   中文主报告（每期读的）
-  raw.md              #   脚本底稿（数据源，先于两份主报告生成）
+  raw.md              #   脚本底稿（中间产物，不入 git）
   tiers-zh.md         #   月/季/年榜全量存档（低频更新）
 ```
 

@@ -4,7 +4,7 @@ GitHub project radar for **finding money-making opportunities before they get cr
 
 ## Latest report
 
-→ **[reports/report.md](reports/report.md)** (English, script-generated) · [reports/report-zh.md](reports/report-zh.md) (中文完整版)
+→ **[reports/report.md](reports/report.md)** (English) · [reports/report-zh.md](reports/report-zh.md) (中文) — same content, both maintained. Raw script output: [reports/raw.md](reports/raw.md)
 
 ## How it works
 

@@ -55,11 +55,11 @@ function parseTrending(html) {
 const STRONG = {
   '副业': /\b(saas|side.?hustle|side.?project|indie.?(hacker|maker)s?|monetiz\w*|revenue|stripe|paywall|subscription.?(revenue|billing)|ecommerce|shopify|dropship\w*|affiliate|seo|backlinks?|product.?hunt|micro.?saas|app.?ideas?|startup.?ideas?|freelanc\w*)\b|接单|变现|副业/i,
   '求职': /\b(resume|cv.?builder|cover.?letter|job.?(search|board|appl\w*|hunt\w*)|interview.?(prep|question)s?|ats.?(friendly|optimiz\w*|resume)|career.?(ops|coach|path)|leetcode|hiring|layoffs?|unemploy\w*)\b|面试|简历|求职|裁员|失业/i,
-  '投资': /\b(trading|trade.?(bot|agent|engine|journal)|backtest\w*|quant\w*|portfolio.?(track\w*|manag\w*)|stocks?|equit\w*|options?.?(trading|terminal|chain|greeks)|futures|forex|crypto|defi|net.?worth|personal.?finance|budget\w*|brokerage|market.?(data|maker|making)|candlestick|indicators?)\b|交易|投资|理财|量化|炒股/i,
+  '投资': /\b(trading(?! card)|trade.?(bot|agent|engine|journal)|backtest\w*|quant\w*|portfolio.?(track\w*|manag\w*)|stocks?|equit\w*|options?.?(trading|terminal|chain|greeks)|futures|forex|crypto|defi|net.?worth|personal.?finance|budget\w*|brokerage|market.?(data|maker|making)|candlestick|indicators?)\b|交易|投资|理财|量化|炒股/i,
   // 提效拆两域：工程域 + 设计域（2026-11-27 hallmark 审查发现：设计类工具全部漏标，
   // design system/UI/slop 等词一个没进正则，impeccable/hallmark/unslop 全 NO TAG）
   '设计': /\b(design.?(system|vocabulary|skill|tool|intelligence)|anti.?slop|slop|ui.?ux|ui.?design|ux.?design|design.?review|visual.?design|typography|layout|design.?tokens|illustration|diagram.?design|brand.?design|logo.?design|art.?direction|ai.?looking.?ui|designed.?(interface|ui)|ui.?into)\b|设计/i,
-  '工程': /\b(code.?review|refactor\w*|debugg\w*|test.?(gen\w*|coverage)|ci.?cd|devops|linter|token.?(cost|saving|reduc\w*)|context.?(manag\w*|window)|prompt.?(optimi\w*|engineer\w*)|observability|profil(er|ing)|doc(umentation)?.?gen\w*|boilerplate|scaffold\w*|codegen)\b|自动化|提效/i,
+  '工程': /\b(code.?review|refactor\w*|debugg\w*|test.?(gen\w*|coverage)|ci.?cd|devops|linter|token.?(cost|saving|reduc\w*)|context.?(manag\w*|window)|prompt.?(optimi\w*|engineer\w*)|observability|profil(er|ing)|doc(umentation)?.?gen\w*|boilerplate|scaffold\w*|codegen|remote.?(control|access)|from.?(any|your).?(phone|mobile|computer|device)|ssh|terminal.?emulator)\b|自动化|提效/i,
 };
 // 弱词：命中只在已有强标签时加一分权重，自己不单独产生标签
 const WEAK = /\b(agents?|skills?|mcp|cli|automat\w*|llm|ai)\b/i;
@@ -241,7 +241,7 @@ async function mainAsync() {
     if (!h) { history[r.repo] = { firstSeen: today, lastSeen: today, weeks: 1, maxDelta: r.delta }; newOnes.push(r); }
     else { h.lastSeen = today; h.weeks += 1; h.maxDelta = Math.max(h.maxDelta, r.delta); }
   }
-  writeFileSync(HISTORY, JSON.stringify(history, null, 2));
+  // history 写盘延后到 anomalyStreak 更新完（否则连击计数每期丢失）
   const monthly = await fetchTrending('monthly');
   const quarter = await fetchCreatedSince(90);
   const year = await fetchCreatedSince(365);
@@ -278,11 +278,27 @@ async function mainAsync() {
     .filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 18);
 
   // 异常检测（hallmark 审查补）：增速榜（日/周/月 delta）Top 项目若不在精华，显式列出——
-  // 筛选标签漏域时这里是报警器，报告每期可见，不再依赖人肉抽查发现
+  // 筛选标签漏域时这里是报警器，报告每期可见，不再依赖人肉抽查发现。
+  // 闭环规则（2026-11-30 精进）：同一项目连续 3 期出现在异常对照即自动「转正」——
+  // 3 期都挡不住它说明正则漏了这个场景，比无限「观察中」诚实。转正 = 直接进精华尾部。
   const essenceSet = new Set(essence.map(x => x.r.repo));
   const byDelta = dedupeBy([...daily, ...weekly, ...monthly]).filter(r => r.delta > 1000 && r.delta !== r.stars)
     .sort((a, b) => b.delta - a.delta).slice(0, 10);
+  // 追踪异常项目的连续出现次数（history 里记 anomalyStreak）
+  for (const r of byDelta) {
+    const h = history[r.repo] = history[r.repo] || {};
+    h.anomalyStreak = essenceSet.has(r.repo) ? 0 : (h.anomalyStreak || 0) + 1;
+  }
+  // 连续 3 期落榜的高增速项目：强制进精华（标签漏域的自动纠正）
+  for (const r of byDelta) {
+    if ((history[r.repo].anomalyStreak || 0) >= 3 && !essenceSet.has(r.repo) && essence.length < 22) {
+      essence.push({ r, s: score(r, history) || 30, forced: true });
+      essenceSet.add(r.repo);
+    }
+  }
+  essence.sort((a, b) => b.s - a.s);
   const anomalies = byDelta.filter(r => !essenceSet.has(r.repo));
+  writeFileSync(HISTORY, JSON.stringify(history, null, 2));
 
   const fmtEarly = r => `- [${r.repo}](https://github.com/${r.repo}) ⭐${r.stars.toLocaleString()} _${r.created} 新建，日均 +${r.vel.toFixed(1)}星（${Math.round((Date.now() - new Date(r.created)) / 864e5)} 天）_ ${classify(r).join(' ')} — ${r.desc}`;
 
@@ -385,6 +401,11 @@ if (args.selftest) {
   const before = new Set(['a/a']);
   const fresh = [{ repo: 'a/a' }, { repo: 'b/b' }].filter(x => !before.has(x.repo));
   console.assert(fresh.length === 1 && fresh[0].repo === 'b/b', 'fresh diff');
+  // 2026-11-30 精进：trading card（集换卡）不再误中投资
+  console.assert(!classify({ repo: 'a/steam-idler', desc: 'Free Steam idler for trading card farming and achievement management.' }).includes('投资'), 'trading card != 投资');
+  console.assert(classify({ repo: 'a/real', desc: 'Options trading journal with backtest and portfolio tracking' }).includes('投资'), 'real trading still hits');
+  // 远程控制类是工程强词（t3code 案例补）
+  console.assert(classify({ repo: 'pingdotgg/t3code', desc: 'The best way to control Claude Code, Codex and more from any computer or phone.' }).includes('工程'), 'remote control = 工程');
   console.log('selftest ok');
   process.exit(0);
 }

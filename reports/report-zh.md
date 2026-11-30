@@ -9,12 +9,12 @@
 
 | 工具 | 星数 | 定位 |
 |---|---|---|
-| [stock-skill](https://github.com/xiongcp/stock-skill) | 124 | A股/港股/美股的确定性 K 线结构分析技能，Claude Code / Codex 直接调用 |
-| [stock-strategy-dashboard](https://github.com/zc6503204-collab/stock-strategy-dashboard) | 119 | 本地运行的多策略选股、模拟交易、风控提醒，只读不交易（中文） |
-| [wickline](https://github.com/keptaduona/wickline) | 292 | 通用 K 线：加密、股票、外汇、期货，100 个指标 |
-| [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 383 | 美股期权终端 |
-| [tradoor](https://github.com/tradingdoor/tradoor) | 434 | 浏览器加密终端：DOM、足迹、清算数据 |
-| [HFTENGINE](https://github.com/mirkovicdev/HFTENGINE) | 351 | 做市回测逐单复盘 |
+| [stock-skill](https://github.com/xiongcp/stock-skill) | 124 | Claude Code 里说一句话就能对 A股/港股/美股做 K 线形态分析（背离、突破、中枢），替代手动看盘 |
+| [stock-strategy-dashboard](https://github.com/zc6503204-collab/stock-strategy-dashboard) | 119 | 本地跑的选股工作台：按策略筛股、模拟盘验证、到价提醒，不接实盘 |
+| [wickline](https://github.com/keptaduona/wickline) | 292 | 跨市场桌面看盘软件：加密/股票/外汇/期货实时 K 线，可写 JS 指标并回测 |
+| [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 383 | 本地部署的美股期权看盘下单台：实时持仓、Greeks、盈亏和离场提醒，接 tastytrade/Alpaca |
+| [tradoor](https://github.com/tradingdoor/tradoor) | 434 | 网页版加密行情终端：看订单簿、订单流足迹、爆仓数据，适合短线盘口分析 |
+| [HFTENGINE](https://github.com/mirkovicdev/HFTENGINE) | 351 | 回测工具：用真实历史订单簿逐单回放做市策略，验证策略而不是直接交易 |
 
 A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；加密用 tradoor；策略验证统一走 HFTENGINE。
 
@@ -27,7 +27,7 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 | [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 235，5 天 | +34/天 | SEO 和 AI 可见度平台，Cloudflare 自托管 | 卖服务：帮小站做「AI 搜索可见度」诊断 |
 | [garimpo](https://github.com/matheusmongarde/garimpo) | 274，6 天 | +33/天 | 从 Google Maps 找本地商户，自动生成预览站，附收款方式（葡语市场） | 思路可抄：中文市场做「大众点评商户建站推销」，一单 299 |
 | [supply-chain-shock-map](https://github.com/zandy700/supply-chain-shock-map) | 521，25 天 | +29/天 | 新闻对 S&P500 的供应链传导预测 | 事件驱动交易的信息源 |
-| [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 505，18 天 | +27/天 | 美股交易 agent，回测防未来函数 | 交易 agent 选型起点 |
+| [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 505，18 天 | +27/天 | 美股交易 agent，回测防未来函数 | 开源美股交易 agent 框架，附公开评测榜：想知道哪个 LLM 交易策略靠谱，先看它的榜单 |
 | [AI-Cross-Border-Ecommerce-Toolkit](https://github.com/heqiangdiao-wq/AI-Cross-Border-Ecommerce-Agent-Toolkit) | 1,513，48 天 | +23/天 | 跨境电商运营 SOP（中文） | 卖服务：AI 运营代管月费 1500 |
 | [reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) | 1,233，43 天 | +21/天 | 贴链接拆解对方营销机器 | 卖服务：竞品营销拆解 499/份 |
 
@@ -37,13 +37,13 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 
 | 项目 | 星数 | 方向 | 是什么 |
 |---|---|---|---|
-| [stock-skill](https://github.com/xiongcp/stock-skill) | 124 | 投资：A股/港股/美股 K 线结构分析技能（中文） |
-| [stock-strategy-dashboard](https://github.com/zc6503204-collab/stock-strategy-dashboard) | 119 | 投资：本地多策略选股工作台（中文） |
-| [Thingary](https://github.com/CoderJackZhu/Thingary) | 86 | 投资：资产盘点：每月盘一次账户，算「每月存多少、何时财务自由」（中文） |
-| [job-search-bot](https://github.com/busygktrider92-lab/job-search-bot) | 210 | 求职：Telegram 职位监控 bot：智能过滤、即时提醒、简历定制 |
-| [garimpo](https://github.com/matheusmongarde/garimpo) | 274 | 副业：Maps 商户挖掘到预览站（葡语，思路可抄） |
-| [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 235 | 副业：SEO/AI 可见度平台 |
-| [find-me-saas](https://github.com/Latifox/find-me-saas) | 16 | 副业：给你的创业想法做调研打分，不奉承 |
+| [stock-skill](https://github.com/xiongcp/stock-skill) | 124 | Claude Code 技能：对 A股/港股/美股做 K 线形态分析，中文项目 |
+| [stock-strategy-dashboard](https://github.com/zc6503204-collab/stock-strategy-dashboard) | 119 | 本地选股工作台：策略筛选、模拟交易、风控提醒，不接实盘 |
+| [Thingary](https://github.com/CoderJackZhu/Thingary) | 86 | 桌面记账工具：每月录一次账户余额，自动算出「每月要存多少、多少年后工资不是必需」，中文项目 |
+| [job-search-bot](https://github.com/busygktrider92-lab/job-search-bot) | 210 | Telegram bot：按你的条件盯职位板，新岗位即时推送，还能按 JD 改简历 |
+| [garimpo](https://github.com/matheusmongarde/garimpo) | 274 | 从 Google Maps 抓本地商户并自动生成预览站，给商户推销建站服务用（葡语市场，思路可抄到中文市场） |
+| [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 235 | 自托管平台：检查你的站在 Google 和 AI 搜索里的可见度，类似自建版 Ahrefs |
+| [find-me-saas](https://github.com/Latifox/find-me-saas) | 16 | Claude 技能：拿你的创业想法让它做真实调研并打分，专治 AI 顺着你说「想法很好」 |
 
 技术向一句话：stablyai/electron（Orca 官方的 Electron fork，零 CPU 合成器加载器）。
 
@@ -51,24 +51,24 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 
 | 分 | 项目 | 用途 |
 |---|---|---|
-| 69 | [CoreGold 虚拟卡引擎](https://github.com/tankfnmb-droid/CoreGold---Virtual-Card-Engine-for-Indie-Hackers-Micro-SaaS-Builders)（120，中文） | 出海订阅管卡：一项目一卡、预算熔断 |
-| 66 | [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents)（505，投资） | 交易 agent 选型起点 |
+| 69 | [CoreGold 虚拟卡引擎](https://github.com/tankfnmb-droid/CoreGold---Virtual-Card-Engine-for-Indie-Hackers-Micro-SaaS-Builders)（120，中文） | 管海外订阅和 API 付费的虚拟卡系统：每个项目单独一张卡、超预算自动断，防止弃坑项目继续扣钱 |
+| 66 | [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents)（505，投资） | 开源美股交易 agent 框架，附公开评测榜：想知道哪个 LLM 交易策略靠谱，先看它的榜单 |
 | 66 | [res](https://github.com/alextnetto/res)（324，副业/设计） | 逆向 SaaS 成知识库 |
-| 66 | [claude-seo](https://github.com/AgriciDaniel/claude-seo)（33k，月增 +9.6k） | 全链路 SEO |
-| 64 | [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal)（383，投资） | 期权终端 |
-| 64 | [free-backlink-sources](https://github.com/sherotree/free-backlink-sources)（55，副业） | 上线照单提交外链 |
-| 63 | [how-to-survive-unemployment](https://github.com/AIPMAndy/how-to-survive-unemployment)（612，中文） | 裁员自救，附政策原文 |
+| 66 | [claude-seo](https://github.com/AgriciDaniel/claude-seo)（33k，月增 +9.6k） | Claude Code 的 SEO 技能包：技术审计、关键词、外链、结构化数据一整套，给自己的站做优化不用请顾问 |
+| 64 | [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal)（383，投资） | 本地美股期权终端：持仓、Greeks、离场提醒、SEC 文件，纸盘和实盘都支持 |
+| 64 | [free-backlink-sources](https://github.com/sherotree/free-backlink-sources)（55，副业） | 产品上线时照着提交的免费渠道清单：目录站、launcher、社区，每条带权重和流量数据 |
+| 63 | [how-to-survive-unemployment](https://github.com/AIPMAndy/how-to-survive-unemployment)（612，中文） | 中国裁员应对手册：N+1 怎么算、失业金怎么领、社保公积金怎么办，每条附政策原文，裁员当天就能用 |
 | 62 | [stock-skill](https://github.com/xiongcp/stock-skill)（124，投资，中文） | A股 K 线结构分析 |
-| 62 | [app-ideas-from-reddit](https://github.com/theomarsoliman/app-ideas-from-reddit)（61，副业） | 614 个真实需求点子 |
-| 61 | [wickline](https://github.com/keptaduona/wickline)（292，投资） | 看盘自托管 |
-| 60 | [open-net-worth](https://github.com/open-net-worth-ai/open-net-worth)（741，投资） | 个人财务 agent |
-| 59 | [HFTENGINE](https://github.com/mirkovicdev/HFTENGINE)（351，投资） | 做市回测 |
-| 58 | [saas-growth-agents](https://github.com/Pluviobyte/saas-growth-agents)（562，副业） | SaaS 增长自动化 |
-| 57 | [tradoor](https://github.com/tradoor-terminal/tradoor)（434，投资） | 加密订单流终端 |
-| 56 | [alpha-harness](https://github.com/residual-lab/alpha-harness)（140，投资） | 量化研究工作区 |
-| 56 | [aurelio-finance](https://github.com/LosaLosSantos/aurelio-finance)（337，投资） | 个人财务 app |
-| 56 | [impeccable](https://github.com/pbakaus/impeccable)（119k，设计） | 写新代码防 AI slop |
-| 55 | [trading-hub](https://github.com/ralphtradesz/trading-hub)（167，投资） | Mac 交易终端 |
+| 62 | [app-ideas-from-reddit](https://github.com/theomarsoliman/app-ideas-from-reddit)（61，副业） | 从 Reddit 真实求助帖里整理的 614 个软件点子，每条带原帖链接，找副业方向直接翻 |
+| 61 | [wickline](https://github.com/keptaduona/wickline)（292，投资） | 自托管看盘软件，替代 TradingView 免费版的限制 |
+| 60 | [open-net-worth](https://github.com/open-net-worth-ai/open-net-worth)（741，投资） | 自托管个人财务助手：管预算、算净资产、能代下单，替代把账目交给云端 SaaS |
+| 59 | [HFTENGINE](https://github.com/mirkovicdev/HFTENGINE)（351，投资） | 做市策略回测工具，用真实订单簿数据逐单验证 |
+| 58 | [saas-growth-agents](https://github.com/Pluviobyte/saas-growth-agents)（562，副业） | 给独立开发者的增长外包：agent 盯新词、找外链、提交目录、分析抖音评论 |
+| 57 | [tradoor](https://github.com/tradoor-terminal/tradoor)（434，投资） | 网页加密终端：订单流、市场轮廓、爆仓数据，15 家交易所 |
+| 56 | [alpha-harness](https://github.com/residual-lab/alpha-harness)（140，投资） | 量化策略研究工作台：数据接入、回测、管理一站式 |
+| 56 | [aurelio-finance](https://github.com/LosaLosSantos/aurelio-finance)（337，投资） | 开源个人财务 app：净资产、投资、预算，带 AI 顾问 |
+| 56 | [impeccable](https://github.com/pbakaus/impeccable)（119k，设计） | Claude Code 技能：给 agent 一套设计评审标准，写 UI 前先约束风格，产出的界面不再一股 AI 味 |
+| 55 | [trading-hub](https://github.com/ralphtradesz/trading-hub)（167，投资） | Mac 原生交易终端：footprint、DOM、回测 |
 
 ## 增速异常对照
 
@@ -111,7 +111,7 @@ A股为主选 stock-skill 加 stock-strategy-dashboard；美股期权用 zeus；
 | [claude-mem](https://github.com/thedotmack/claude-mem) | 121k | +17k | agent 会话持久记忆 |
 | [DeepTutor](https://github.com/HKUDS/DeepTutor) | 64k | +15k | 终身个性化辅导 |
 | [agent-browser](https://github.com/vercel-labs/agent-browser) | 55k | +10k | Vercel 浏览器自动化 CLI |
-| [claude-seo](https://github.com/AgriciDaniel/claude-seo) | 33k | +10k | 副业：26 子技能全链路 SEO |
+| [claude-seo](https://github.com/AgriciDaniel/claude-seo) | 33k | +10k | 副业：26 子技能Claude Code 的 SEO 技能包：技术审计、关键词、外链、结构化数据一整套，给自己的站做优化不用请顾问 |
 | [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | 10k | +6.7k | 13 个技能运营 Instagram 号 |
 
 ### 季榜（90 天新建，30 个）

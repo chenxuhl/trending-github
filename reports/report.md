@@ -10,12 +10,12 @@ No new entries. Two filter fixes took effect: steam-game-idler (trading card mat
 
 | Tool | Stars | What it does |
 |---|---|---|
-| [stock-skill](https://github.com/xiongcp/stock-skill) | 124 | Deterministic K-line structure analysis for A-shares, HK and US stocks; callable from Claude Code / Codex |
-| [stock-strategy-dashboard](https://github.com/zc6503204-collab/stock-strategy-dashboard) | 119 | Local-first multi-strategy stock picker, paper trading, risk alerts; read-only, no live orders (Chinese) |
-| [wickline](https://github.com/keptaduona/wickline) | 292 | General charting: crypto, stocks, forex, futures; 100 indicators |
-| [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 383 | US options terminal: positions, Greeks, P/L, exit alerts |
-| [tradoor](https://github.com/tradoor-terminal/tradoor) | 434 | Browser crypto terminal: DOM, footprint, liquidation data |
-| [HFTENGINE](https://github.com/mirkovicdev/HFTENGINE) | 351 | Market-making backtest replay, order by order |
+| [stock-skill](https://github.com/xiongcp/stock-skill) | 124 | Ask Claude Code to analyze K-line patterns (divergence, breakout) on A-shares, HK and US stocks, instead of reading charts by hand |
+| [stock-strategy-dashboard](https://github.com/zc6503204-collab/stock-strategy-dashboard) | 119 | Local stock-picking workbench: screen by strategy, paper trade, get price alerts; never places live orders |
+| [wickline](https://github.com/keptaduona/wickline) | 292 | Desktop charting app for crypto, stocks, forex and futures; write JS indicators and backtest them |
+| [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 383 | Self-hosted US options terminal: live positions, Greeks, P/L and exit alerts, connects to tastytrade/Alpaca |
+| [tradoor](https://github.com/tradoor-terminal/tradoor) | 434 | Web-based crypto terminal: order book, footprint and liquidation data for short-term tape reading |
+| [HFTENGINE](https://github.com/mirkovicdev/HFTENGINE) | 351 | Backtester that replays market-making strategies order by order on real recorded order books |
 
 For A-shares use stock-skill plus stock-strategy-dashboard; for US options use zeus; for crypto use tradoor; validate all strategies with HFTENGINE.
 
@@ -25,10 +25,10 @@ For A-shares use stock-skill plus stock-strategy-dashboard; for US options use z
 |---|---|---|---|---|
 | [steam-game-idler](https://github.com/Basil0879/steam-game-idler) | 1,301, 7d | +134/day | Steam card farming, achievement management, multi-account automation | Not recommended. Gray zone; the card market is dominated by professional sellers |
 | [boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | 917, 14d | +48/day | 32 marketing skills: positioning, copy, SEO, ads | Sell a service: AI marketing audit for local businesses, 299 CNY each |
-| [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 235, 5d | +34/day | SEO and AI-visibility platform, self-hosted on Cloudflare | Sell a service: "AI search visibility" audits for small sites |
+| [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 235, 5d | +34/day | Self-hosted platform checking your visibility in Google and AI search, like a self-built Ahrefs | Sell a service: "AI search visibility" audits for small sites |
 | [garimpo](https://github.com/matheusmongarde/garimpo) | 274, 6d | +33/day | Finds local businesses on Google Maps, auto-generates a preview site, payment-ready (Portuguese market) | Copy the approach for the Chinese market: "Dianping merchant site building", 299 CNY per deal |
 | [supply-chain-shock-map](https://github.com/zandy700/supply-chain-shock-map) | 521, 25d | +29/day | Predicts how news-driven supply-chain shocks ripple across S&P 500 stocks | Signal source for event-driven trading |
-| [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 505, 18d | +27/day | US-stock trading agents with look-ahead-free news backtesting | Starting point for choosing a trading agent |
+| [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 505, 18d | +27/day | US-stock trading agents with look-ahead-free news backtesting | Open-source US-stock trading agent framework with a public leaderboard: check which LLM strategy actually holds up before trusting any bot |
 | [AI-Cross-Border-Ecommerce-Toolkit](https://github.com/heqiangdiao-wq/AI-Cross-Border-Ecommerce-Agent-Toolkit) | 1,513, 48d | +23/day | Cross-border e-commerce operating SOPs (Chinese) | Sell a service: AI operations management, 1,500 CNY/month |
 | [reverse-engineering-marketing](https://github.com/dansugc/reverse-engineer-marketing) | 1,233, 43d | +21/day | Paste a link, get the competitor's whole marketing machine | Sell a service: competitor marketing teardown, 499 CNY each |
 
@@ -38,13 +38,13 @@ Rejected, recorded only: trader-skill (copy-trading, 47d, near the end of its wi
 
 | Project | Stars | Direction | What it is |
 |---|---|---|---|
-| [stock-skill](https://github.com/xiongcp/stock-skill) | 124 | Investing | K-line structure analysis skill for A-shares, HK and US stocks (Chinese) |
-| [stock-strategy-dashboard](https://github.com/zc6503204-collab/stock-strategy-dashboard) | 119 | Investing | Local multi-strategy stock-picking workbench (Chinese) |
-| [Thingary](https://github.com/CoderJackZhu/Thingary) | 86 | Investing | Asset inventory: check accounts monthly, answers "how much to save, when can I stop depending on salary" (Chinese) |
-| [job-search-bot](https://github.com/busygktrider92-lab/job-search-bot) | 210 | Job-search | Telegram job-monitoring bot: smart filters, instant alerts, resume tailoring |
+| [stock-skill](https://github.com/xiongcp/stock-skill) | 124 | Investing | Claude Code skill analyzing K-line patterns on A-shares, HK and US stocks, Chinese-language project |
+| [stock-strategy-dashboard](https://github.com/zc6503204-collab/stock-strategy-dashboard) | 119 | Investing | Local stock-picking workbench: strategy screening, paper trading, risk alerts, no live orders |
+| [Thingary](https://github.com/CoderJackZhu/Thingary) | 86 | Investing | Desktop tool: log account balances monthly, it computes how much to save and when salary becomes optional, Chinese-language |
+| [job-search-bot](https://github.com/busygktrider92-lab/job-search-bot) | 210 | Job-search | Telegram bot watching job boards: pushes new matching roles instantly and tailors your resume to each JD |
 | [garimpo](https://github.com/matheusmongarde/garimpo) | 274 | Side-hustle | Maps merchant mining to preview sites (Portuguese; the approach is copyable) |
 | [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 235 | Side-hustle | SEO / AI-visibility platform |
-| [find-me-saas](https://github.com/Latifox/find-me-saas) | 16 | Side-hustle | Researches and scores your startup idea instead of flattering it |
+| [find-me-saas](https://github.com/Latifox/find-me-saas) | 16 | Side-hustle | Claude skill that researches your startup idea for real and scores it, against the AI habit of saying every idea is brilliant |
 
 One line for the technical item: stablyai/electron (Orca's official Electron fork with zero-CPU compositor loaders).
 
@@ -52,24 +52,24 @@ One line for the technical item: stablyai/electron (Orca's official Electron for
 
 | Score | Project | Use |
 |---|---|---|
-| 69 | [CoreGold virtual card engine](https://github.com/tankfnmb-droid/CoreGold---Virtual-Card-Engine-for-Indie-Hackers-Micro-SaaS-Builders) (120, Chinese) | Card management for overseas subscriptions: one card per project, budget circuit-breaker |
-| 66 | [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) (505, investing) | Starting point for choosing a trading agent |
-| 66 | [res](https://github.com/alextnetto/res) (324, side-hustle/design) | Reverse-engineer a SaaS into a knowledge base |
-| 66 | [claude-seo](https://github.com/AgriciDaniel/claude-seo) (33k, +9.6k/month) | Full-chain SEO |
-| 64 | [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) (383, investing) | Options terminal |
-| 64 | [free-backlink-sources](https://github.com/sherotree/free-backlink-sources) (55, side-hustle) | Submit your launch to every listed free backlink source |
-| 63 | [how-to-survive-unemployment](https://github.com/AIPMAndy/how-to-survive-unemployment) (612, Chinese) | Layoff survival handbook with policy citations |
+| 69 | [CoreGold virtual card engine](https://github.com/tankfnmb-droid/CoreGold---Virtual-Card-Engine-for-Indie-Hackers-Micro-SaaS-Builders) (120, Chinese) | Virtual-card system for overseas subscriptions and API spend: one card per project, auto-cut at budget, dead projects stop billing |
+| 66 | [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) (505, investing) | Open-source US-stock trading agent framework with a public leaderboard: check which LLM strategy actually holds up before trusting any bot |
+| 66 | [res](https://github.com/alextnetto/res) (324, side-hustle/design) | Claude skill that browses a competitor site and extracts screens, rules and data models into a rebuild-ready knowledge base |
+| 66 | [claude-seo](https://github.com/AgriciDaniel/claude-seo) (33k, +9.6k/month) | SEO skill pack for Claude Code: technical audit, keywords, backlinks, schema, so you optimize your own site without hiring a consultant |
+| 64 | [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) (383, investing) | Self-hosted US options terminal: positions, Greeks, exit alerts, SEC filings, paper and live |
+| 64 | [free-backlink-sources](https://github.com/sherotree/free-backlink-sources) (55, side-hustle) | A curated list of free launch channels: directories, launchers, communities, each with authority and traffic data |
+| 63 | [how-to-survive-unemployment](https://github.com/AIPMAndy/how-to-survive-unemployment) (612, Chinese) | China layoff survival handbook: how to compute N+1, claim unemployment insurance, handle social security, each item citing the actual policy |
 | 62 | [stock-skill](https://github.com/xiongcp/stock-skill) (124, investing, Chinese) | K-line structure analysis for A-shares |
-| 62 | [app-ideas-from-reddit](https://github.com/theomarsoliman/app-ideas-from-reddit) (61, side-hustle) | 614 ideas from real Reddit requests |
-| 61 | [wickline](https://github.com/keptaduona/wickline) (292, investing) | Self-hosted charting |
-| 60 | [open-net-worth](https://github.com/open-net-worth-ai/open-net-worth) (741, investing) | Personal finance agent |
-| 59 | [HFTENGINE](https://github.com/mirkovicdev/HFTENGINE) (351, investing) | Market-making backtests |
-| 58 | [saas-growth-agents](https://github.com/Pluviobyte/saas-growth-agents) (562, side-hustle) | SaaS growth chores automated |
-| 57 | [tradoor](https://github.com/tradoor-terminal/tradoor) (434, investing) | Crypto order-flow terminal |
-| 56 | [alpha-harness](https://github.com/residual-lab/alpha-harness) (140, investing) | Quant research workspace |
-| 56 | [aurelio-finance](https://github.com/LosaLosSantos/aurelio-finance) (337, investing) | Personal finance app |
-| 56 | [impeccable](https://github.com/pbakaus/impeccable) (119k, design) | Design vocabulary for coding agents, anti-AI-slop |
-| 55 | [trading-hub](https://github.com/ralphtradesz/trading-hub) (167, investing) | Mac trading terminal |
+| 62 | [app-ideas-from-reddit](https://github.com/theomarsoliman/app-ideas-from-reddit) (61, side-hustle) | 614 software ideas collected from real Reddit help requests, each linking to the original thread, for picking a side-hustle direction |
+| 61 | [wickline](https://github.com/keptaduona/wickline) (292, investing) | Self-hosted charting app, replacing the free TradingView limits |
+| 60 | [open-net-worth](https://github.com/open-net-worth-ai/open-net-worth) (741, investing) | Self-hosted personal finance agent: budgets, net worth, can place trades, instead of handing accounts to a cloud SaaS |
+| 59 | [HFTENGINE](https://github.com/mirkovicdev/HFTENGINE) (351, investing) | Market-making strategy backtester on real order-book data |
+| 58 | [saas-growth-agents](https://github.com/Pluviobyte/saas-growth-agents) (562, side-hustle) | Growth outsourcing for indie devs: agents watch new keywords, chase backlinks, submit to directories, analyze Douyin comments |
+| 57 | [tradoor](https://github.com/tradoor-terminal/tradoor) (434, investing) | Web crypto terminal: order flow, market profile, liquidations, 15 exchanges |
+| 56 | [alpha-harness](https://github.com/residual-lab/alpha-harness) (140, investing) | Quant research workbench: data ingestion, backtesting, management in one place |
+| 56 | [aurelio-finance](https://github.com/LosaLosSantos/aurelio-finance) (337, investing) | Open personal finance app: net worth, investments, budgets, with an AI advisor |
+| 56 | [impeccable](https://github.com/pbakaus/impeccable) (119k, design) | Claude Code skill giving agents a design review standard, so produced UI stops looking AI-generated |
+| 55 | [trading-hub](https://github.com/ralphtradesz/trading-hub) (167, investing) | Native Mac trading terminal: footprint, DOM, backtesting |
 
 ## Velocity anomalies
 
@@ -102,7 +102,7 @@ Direction-matched projects get one line. Monthly, quarterly and yearly tiers are
 | [t3code](https://github.com/pingdotgg/t3code) | 84k | +53k | Control Claude Code and Codex from any phone or computer |
 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 91k | +43k | Use DeepSeek/Kimi frontier models free inside dsh |
 | [security-audit-skill](https://github.com/cloudflare/security-audit-skill) | 80k | +28k | Cloudflares multi-phase security audit skill |
-| [impeccable](https://github.com/pbakaus/impeccable) | 119k | +25k | design: Design vocabulary for coding agents, anti-AI-slop |
+| [impeccable](https://github.com/pbakaus/impeccable) | 119k | +25k | design: Claude Code skill giving agents a design review standard, so produced UI stops looking AI-generated |
 | [sherlock](https://github.com/sherlock-project/sherlock) | 119k | +24k | OSINT: hunt accounts by username across networks |
 | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | 29k | +23k | 84-skill bug hunting and red-team bundle |
 | [OpenMausBot](https://github.com/milind-soni/OpenMausBot) | 29k | +22k | Open-source Grok Bot alternative |
@@ -113,7 +113,7 @@ Direction-matched projects get one line. Monthly, quarterly and yearly tiers are
 | [claude-mem](https://github.com/thedotmack/claude-mem) | 121k | +17k | Persistent memory across agent sessions |
 | [DeepTutor](https://github.com/HKUDS/DeepTutor) | 64k | +15k | Lifelong personalized tutoring |
 | [agent-browser](https://github.com/vercel-labs/agent-browser) | 55k | +10k | Vercels browser automation CLI |
-| [claude-seo](https://github.com/AgriciDaniel/claude-seo) | 33k | +10k | side-hustle: Full-chain SEO with 26 sub-skills |
+| [claude-seo](https://github.com/AgriciDaniel/claude-seo) | 33k | +10k | side-hustle: SEO skill pack for Claude Code: technical audit, keywords, backlinks, schema, so you optimize your own site without hiring a consultant with 26 sub-skills |
 | [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | 10k | +6.7k | 13 skills to run an Instagram account |
 
 ### Quarterly tier (created <90d, 30)

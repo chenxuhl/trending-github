@@ -76,6 +76,7 @@ function score(r, history) {
   const text = `${r.repo} ${r.desc}`;
   // 排除类：镜像/构建产物/目录索引本身无使用价值
   if (/\b(mirror|read-only|nightly|hourly build|daily build|adhoc build|not a source repo)\b/i.test(text)) return 0;
+  if (isScamware(r)) return 0;                        // 盗版/恶意软件分发，全榜排除
   let s = 10 * tags.length;
   if (tags.some(t => /副业|求职|投资|设计/.test(t))) s += 15;   // 赚钱+设计类优先：设计也算正交价值（副业产品转化靠设计）
   // 强词密度：命中越多说明越是这个领域的正主，不是蹭词
@@ -133,7 +134,46 @@ function mapItems(data) {
   return (data.items || []).map(i => ({
     repo: i.full_name, desc: (i.description || '').trim(), stars: i.stargazers_count,
     lang: i.language || '', delta: i.stargazers_count, created: i.created_at.slice(0, 10),
+    forks: i.forks_count || 0, license: i.license && i.license.spdx_id || '', topics: i.topics || [],
   }));
+}
+
+// 盗版/恶意软件分发识别（2026-12-03 实测：toggl-track-premium、wealth-lab-8-pro、
+// hyperliquid-trading-bot-mev-x64 等靠刷星冲进早期机会前二）。特征：
+//  - 把别人的付费产品名 + Premium/Pro/Crack/Portable 放在仓库名里
+//  - 描述是关键词堆砌（同一个短语重复 2 次以上）或 "X for Windows 10/11 ... Download ... Setup"
+// 这类项目一律排除，对全部榜单生效。
+function isScamware(r) {
+  const text = `${r.repo} ${r.desc}`;
+  const name = r.repo.split('/')[1] || '';
+  if (/\b(premium|crack|cracked|portable|keygen|activator|license[- ]key|full[- ]version|mev[- ]x64)\b/i.test(name)
+      && !/^(premium-|premiumize)/i.test(name)) return true;
+  if (/\b(download free|free download|setup studio edition|portable setup|serial key|patched)\b/i.test(text)) return true;
+  // 盗版商业软件：「知名付费产品名 + 版本号 + (Pro|Premium) for Windows」
+  if (/\b\w+(?: \w+){0,3} \d+ (pro|premium)\b/i.test(r.desc) && /\bfor windows\b/i.test(r.desc)) return true;
+  // 挂羊头卖狗肉（2026-12-03 实测：nexusswitch 描述是「利润切换器」topics 全是 xmrig/cuda/挖矿；
+  // youtube-seo-generator 描述是 SEO，topics 全是 mp3 下载器）。
+  // 判定：描述与 topics 基本无关 + 0 fork + 无 license。三项同时成立才排除，避免误杀。
+  // 注意：平台/品牌词（youtube、telegram、windows、python…）不算重叠——钓鱼项目就是靠品牌词混进搜索的。
+  // 钓鱼项目会在 topics 里撒 1~2 个与描述相关的词做掩护，所以看「相关的 topic 占比」：低于一半即判无关。
+  if (r.topics && r.topics.length >= 5 && r.forks === 0 && !r.license) {
+    const GENERIC = new Set(['youtube', 'telegram', 'discord', 'windows', 'python', 'javascript', 'typescript', 'node', 'linux', 'macos', 'android', 'iphone', 'open', 'source', 'free', 'the', 'and', 'for', 'with', 'using', 'via', 'tool', 'bot', 'app', 'api', 'data', 'ai', 'auto', 'rich', 'community', 'features', 'recommendations', 'v3']);
+    const d = r.desc.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2 && !GENERIC.has(w));
+    const related = r.topics.filter(t => {
+      const parts = t.split('-').filter(p => p.length > 2 && !GENERIC.has(p));
+      return parts.some(p => d.some(w => w === p || (p.length >= 4 && w.includes(p)) || (w.length >= 4 && p.includes(w))));
+    }).length;
+    if (related / r.topics.length < 0.5) return true;
+  }
+  // 关键词堆砌：描述里某个 3 词短语重复出现
+  const words = r.desc.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2);
+  const seen = new Map();
+  for (let i = 0; i + 3 <= words.length; i++) {
+    const phrase = words.slice(i, i + 3).join(' ');
+    seen.set(phrase, (seen.get(phrase) || 0) + 1);
+    if (seen.get(phrase) >= 2) return true;
+  }
+  return false;
 }
 
 // ===== 🫰 早期机会：赚钱门路的窗口期在项目 2~8 周、星数还低、增速已起飞时 =====
@@ -165,11 +205,13 @@ async function fetchEarlyOpportunities() {
         repo: i.full_name, desc: (i.description || '').trim(), stars: i.stargazers_count,
         lang: i.language || '', delta: i.stargazers_count, created: i.created_at.slice(0, 10),
         pushed: i.pushed_at.slice(0, 10),
+        forks: i.forks_count || 0, license: i.license && i.license.spdx_id || '', topics: i.topics || [],
       });
     }
     await new Promise(s => setTimeout(s, 2500)); // 认证 30 req/min
   }
   return [...all.values()].filter(r => {
+    if (isScamware(r)) return false;                             // 盗版/恶意软件分发（见 isScamware）
     const tags = classify(r);
     if (!tags.some(t => moneyTag.includes(t))) return false;  // 必须命中钱方向
     if (r.stars > 3000) return false;                          // 已挤满人
@@ -216,7 +258,8 @@ async function mainAsync() {
   const dedupeBy = rs => { const s = new Set(); return rs.filter(r => !s.has(r.repo) && (s.add(r.repo), true)); };
 
   // 种子信号收紧：只保留「近 90 天新建」或「命中方向标签」的项目，砍掉常年不变的老 repo 和无关长尾
-  const seedKeep = r => (r.created && Date.now() - new Date(r.created) < 90 * 864e5) || classify(r).length > 0;
+  // 盗版/恶意软件分发一律排除（种子 topic 探到过的 jito-mev-shredstream 等）
+  const seedKeep = r => !isScamware(r) && ((r.created && Date.now() - new Date(r.created) < 90 * 864e5) || classify(r).length > 0);
 
   // 1) 种子信号：作者近 30 天有 push 的 repo（再过 created/标签筛选）
   const authorSignals = [];
@@ -407,6 +450,21 @@ if (args.selftest) {
   const before = new Set(['a/a']);
   const fresh = [{ repo: 'a/a' }, { repo: 'b/b' }].filter(x => !before.has(x.repo));
   console.assert(fresh.length === 1 && fresh[0].repo === 'b/b', 'fresh diff');
+  // 2026-12-03：盗版/恶意软件分发识别
+  console.assert(isScamware({ repo: 'tylerpolat/toggl-track-premium', desc: 'Toggl Track Premium for Windows 10/11. Tracks billable hours across projects and clients with one-click timers.' }), 'premium crack name');
+  console.assert(isScamware({ repo: 'erwinmccray956/hyperliquid-trading-bot-mev-x64', desc: 'Hyperliquid Trading Bot, Hyperliquid Trading Bot Trading Bot, Hyperliquid Trading Bot Sniper Bot Copy Trade MEV CLI' }), 'keyword-stuffed desc');
+  console.assert(isScamware({ repo: 'x/jito-mev-shredstream-bot-trading', desc: 'Jito MEV Shredstream Bot, Jito MEV Shredstream Bot Download Free Windows x64, Jito MEV Shredstream Bot Pro Portable Setup Studio Edition' }), 'download-free setup edition');
+  console.assert(isScamware({ repo: 'SYNCBLUEBEST/wealth-lab-8-pro', desc: 'Wealth Lab 8 Pro for Windows 10/11. Backtests trading strategies on historical stock, forex and crypto data, then refines rules and ranks results before moving a system to live paper trading.' }), 'pirated commercial software name+version+pro for windows');
+  // 挂羊头卖狗肉：描述与 topics 不重叠 + 0 fork + 无 license
+  console.assert(isScamware({ repo: 'muhrifandi/nexusswitch-auto-profit-switcher', desc: 'NexusSwitch: Community Crypto Profit Switcher with Telegram Bot and Rich Features', forks: 0, license: '', topics: ['argon2id', 'cuda', 'hiveos', 'opencl', 'sha3', 'solo-mining', 'xmrig'] }), 'desc/topics mismatch, mining disguised');
+  console.assert(isScamware({ repo: 'gaurang1512/youtube-seo-generator', desc: 'Python automation for YouTube SEO recommendations via the Data API', forks: 0, license: '', topics: ['lyrics', 'lyrics-fetcher', 'mp3', 'mp3-converter', 'mp3-download', 'mp3-downloader', 'mp3-player', 'video-player', 'youtube-chatbot', 'youtube-converter', 'youtube-data-api-v3', 'youtube-dlp', 'youtube-music', 'youtube-seo', 'youtube-seo-tool', 'youtube-video-optimization', 'yt-dlp'] }), 'desc/topics mismatch, mp3 downloader disguised (real topics)');
+  // 反例：正常项目不得误杀
+  console.assert(!isScamware({ repo: 'LofiSu/OfferHunter', desc: 'Open-source STAR resume skill for AI jobs. Use with Claude, ChatGPT, Codex. Bilingual examples and HTML/LaTeX templates.', forks: 13, license: 'MIT', topics: ['agent-skills', 'resume', 'job-search', 'star-method'] }), 'OfferHunter has forks+license, not flagged');
+  console.assert(!isScamware({ repo: 'x/y', desc: 'A trading terminal', forks: 0, license: '', topics: ['trading', 'terminal', 'charts'] }), 'topics overlap desc, not flagged');
+  console.assert(!isScamware({ repo: 'AgriciDaniel/claude-seo', desc: 'Universal SEO skill for Claude Code. 26 sub-skills and 19 sub-agents covering technical SEO, E-E-A-T, schema.' }), 'normal project false positive');
+  console.assert(!isScamware({ repo: 'jackson-cmd/zeus-options-terminal', desc: 'Self-hosted, all-in-one options trading terminal: live positions, Greeks, P/L and risk, exit alerts.' }), 'trading tool false positive');
+  console.assert(!isScamware({ repo: 'boringmarketer/boring-marketing-skills', desc: '32 free marketing skills for your AI agent: research, positioning, copy, pages, SEO, AI search, ads.' }), 'marketing skills false positive');
+  console.assert(score({ repo: 'tylerpolat/toggl-track-premium', desc: 'Toggl Track Premium for Windows 10/11. Tracks billable hours.', stars: 328, created: '2026-11-28' }, {}) === 0, 'scamware scores 0');
   // 2026-11-30 精进：trading card（集换卡）不再误中投资
   console.assert(!classify({ repo: 'a/steam-idler', desc: 'Free Steam idler for trading card farming and achievement management.' }).includes('投资'), 'trading card != 投资');
   console.assert(classify({ repo: 'a/real', desc: 'Options trading journal with backtest and portfolio tracking' }).includes('投资'), 'real trading still hits');

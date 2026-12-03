@@ -1,10 +1,20 @@
 # trending-github
 
-GitHub project radar for **finding money-making opportunities before they get crowded**. GitHub's three official trending tiers (daily, weekly, monthly), reproduced exactly, plus seed signals and an **early-opportunity list**: repos created <60d with 30–3000 stars, money-keyword match, quality-gated, ranked by **stars-per-day velocity** — the window is when growth is taking off but attention is still low. Built so you never learn about the next [Orca](https://github.com/stablyai/orca) months late.
+GitHub project radar for **finding money-making opportunities before they get crowded**. Each report has five sections: recommendations picked for two interests (making money, working faster), then the GitHub daily, weekly, quarterly and yearly tiers. Built so you never learn about the next [Orca](https://github.com/stablyai/orca) months late.
 
 ## Latest report
 
 → **[reports/report.md](reports/report.md)** (English) · [reports/report-zh.md](reports/report-zh.md) (中文) — same content, both maintained.
+
+## Report sections
+
+| Section | Source |
+|---|---|
+| 1. Recommendations | Hand-picked per run from the data below, for side-hustle / investing / productivity. Every repo is opened and checked to contain code and a license before it is listed |
+| 2. Daily tier | GitHub Trending page (`since=daily`), every row in GitHub's own order, with rank |
+| 3. Weekly tier | GitHub Trending page (`since=weekly`), every row in GitHub's own order, with rank |
+| 4. Quarterly tier | **Not a GitHub ranking.** GitHub has no quarterly trending page, so this is a Search API query for the 30 most-starred repos created in the last 90 days |
+| 5. Yearly tier | **Not a GitHub ranking.** The 30 most-starred repos created in the last 365 days, same method |
 
 ## How it works
 
@@ -13,19 +23,27 @@ node trending.mjs             # fetch all tiers + seed signals, diff vs last run
 node trending.mjs --selftest  # offline parser/diff/scoring self-check
 ```
 
-Each run produces `reports/raw.md` (intermediate, not committed), which is then turned into the two reports above:
+Each run produces `reports/raw.md` (intermediate, not committed). It holds the tier data plus four working lists used to build the recommendations:
 
-| Section | Source |
+| Working list | Source |
 |---|---|
 | Early opportunities | created <60d, 30–3000 stars, money-keyword match, quality-gated, ranked by stars/day velocity |
-| Top picks | scored and ranked by `score()` — see below |
+| Top picks | scored by `score()` — see below |
 | New this run | auto-diff vs `data/seen.json` (last run's repo set) |
-| Velocity anomalies | high-momentum repos missing from top picks — a per-run alarm for tag-domain gaps |
 | Seed signals | `data/seeds.json`: new repos from followed authors + topic projects (<90d, interest-tagged) |
-| Daily / Weekly / Monthly | GitHub Trending pages, listed in full in GitHub's own order — never filtered or re-sorted |
-| Self-built lists (90d / 365d) | **Not a GitHub ranking.** GitHub has no quarterly or yearly trending page, so these are Search API queries for the most-starred repos created in the window (authenticated via `gh auth token`, 30 req/min) |
 
-Filtering, deduplication and scoring only affect the self-built sections above. They are never applied to the three official tiers.
+GitHub publishes daily, weekly and monthly tiers only. Filtering, deduplication and scoring are applied to the working lists and never to the official tiers. The monthly tier is fetched for the new-this-run diff but is not shown in the report.
+
+## Junk filtering
+
+Repos that inflate their stars to climb the lists are excluded by `isScamware()`, with self-test cases for each rule:
+
+- Pirated software: a paid product name plus Premium/Pro/Crack/Portable in the repo name, or "Download Free" / "Portable Setup" in the description.
+- Keyword stuffing: the description repeats one phrase.
+- Bait-and-switch: the description and topics are unrelated, with 0 forks and no license (a "profit switcher" whose topics were all mining software).
+- README-only promos: no language, 10KB or less, 0 forks. One such repo held the top recommendation spot for several runs before it was checked and found to be a single README with a referral link.
+
+The README-only rule needs the repository size field, which the Search API returns and the trending page does not, so it does not apply to the daily and weekly tiers.
 
 ## Scoring
 

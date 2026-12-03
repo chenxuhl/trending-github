@@ -1,6 +1,6 @@
 # trending-github
 
-GitHub 项目雷达：找出赚钱门路的窗口期项目（早期机会榜）+ 五榜 trending + 种子信号，按「赚钱 + 提效」方向筛选，产出中英文对应报告。
+GitHub 项目雷达：找出赚钱门路的窗口期项目（早期机会）+ GitHub 官方三榜（日/周/月，原序照登）+ 自建长周期清单 + 种子信号，按「赚钱 + 提效」方向筛选，产出中英文对应报告。
 
 ## 目录结构
 
@@ -25,7 +25,7 @@ reports/              # 产物
 跑完整流程（抓取 + 中文报告）用 `/trending`（流程与文风规则都在 `.claude/skills/trending/SKILL.md`）。
 
 ```bash
-node trending.mjs              # 抓取五榜+早期机会+种子信号，输出 reports/raw.md
+node trending.mjs              # 抓取三榜+早期机会+种子信号+自建清单，输出 reports/raw.md
 node trending.mjs --selftest   # 离线自检：解析器/打分/去重断言，HTML 改版后先跑
 ```
 

@@ -134,7 +134,7 @@ function mapItems(data) {
   return (data.items || []).map(i => ({
     repo: i.full_name, desc: (i.description || '').trim(), stars: i.stargazers_count,
     lang: i.language || '', delta: i.stargazers_count, created: i.created_at.slice(0, 10),
-    forks: i.forks_count || 0, license: i.license && i.license.spdx_id || '', topics: i.topics || [],
+    forks: i.forks_count || 0, license: i.license && i.license.spdx_id || '', topics: i.topics || [], size: i.size,
   }));
 }
 
@@ -146,6 +146,12 @@ function mapItems(data) {
 function isScamware(r) {
   const text = `${r.repo} ${r.desc}`;
   const name = r.repo.split('/')[1] || '';
+  // 空壳推广仓库（2026-12-03 核实：「CoreGold 虚拟卡引擎」连续多期占精华榜首，实际整个仓库只有一个 README，
+  // 无代码，README 里是带推荐码的注册链接）。判定：没有语言 + 体积 <= 10KB + 0 fork。
+  // GitHub 搜索 API 的 size 单位是 KB；trending 页不提供该字段，所以只对 Search API 来源生效。
+  if (r.size !== undefined && r.size <= 10 && !r.lang && r.forks === 0) return true;
+  // 仓库名本身是某产品的推广文案后缀，且无 fork 无 license
+  if (/-(pass|promo|coupon|deal)s?$/i.test(name) && r.forks === 0 && !r.license) return true;
   if (/\b(premium|crack|cracked|portable|keygen|activator|license[- ]key|full[- ]version|mev[- ]x64)\b/i.test(name)
       && !/^(premium-|premiumize)/i.test(name)) return true;
   if (/\b(download free|free download|setup studio edition|portable setup|serial key|patched)\b/i.test(text)) return true;
@@ -205,7 +211,7 @@ async function fetchEarlyOpportunities() {
         repo: i.full_name, desc: (i.description || '').trim(), stars: i.stargazers_count,
         lang: i.language || '', delta: i.stargazers_count, created: i.created_at.slice(0, 10),
         pushed: i.pushed_at.slice(0, 10),
-        forks: i.forks_count || 0, license: i.license && i.license.spdx_id || '', topics: i.topics || [],
+        forks: i.forks_count || 0, license: i.license && i.license.spdx_id || '', topics: i.topics || [], size: i.size,
       });
     }
     await new Promise(s => setTimeout(s, 2500)); // 认证 30 req/min
@@ -296,28 +302,28 @@ async function mainAsync() {
     return `- [${r.repo}](https://github.com/${r.repo}) ⭐${r.stars.toLocaleString()}${r.delta !== r.stars ? ` (+${r.delta.toLocaleString()})` : ''}${r.lang ? ` \`${r.lang}\`` : ''}${tags.length ? ` ${tags.join(' ')}` : ''}${extra}${isNew} — ${r.desc || '(no description)'}`;
   };
   const fmtScored = r => `${fmt(r)} _[${score(r, history)}分]_`;
-  // 各榜独立去重：只去掉与更短窗口重复的（日→周→月→季→年），长窗口重复保留
-  const weekSet = new Set(weekly.map(r => r.repo));
-  const minusWeek = rs => rs.filter(r => !weekSet.has(r.repo));
+  // 注意：日/周/月榜是 GitHub 官方排行，报告里原序全量照登，不删不排（用户 2026-12-03 要求）。
+  // 下面的筛选、去重、打分只作用于「本期新增 / 精华 / 异常对照」这几个自建节，不回写三榜。
+  // 季/年没有官方榜（GitHub trending 只支持 daily/weekly/monthly），对应的是 Search API 自建清单，不是排行榜。
 
   // 早期机会：60 天内 + 星 30~3000 + 钱方向命中，按日均涨星排序
   const early = await fetchEarlyOpportunities();
 
-  // 本期新增判定：和上期 seen.json 比，跨榜统一标 🆕，报告只需读新增项
-  const allNow = [...dedupeBy(authorSignals), ...dedupeBy(topicSignals), ...early, ...daily, ...weekly,
-    ...minusWeek(monthly), ...minusWeek(quarter), ...minusWeek(year)];
+  // 本期新增判定：和上期 seen.json 比跨榜统一标出。所有来源原样入池，由 dedupeBy 统一去重——
+  // 不再按「与周榜重复」剔除，否则月榜新面孔若恰在周榜就不会被标为新项目。
+  const allNow = dedupeBy([...authorSignals, ...topicSignals, ...early, ...daily, ...weekly, ...monthly, ...quarter, ...year]);
   const freshList = seenBefore ? allNow.filter(r => !seenBefore.has(r.repo)) : [];
   writeFileSync(SEEN, JSON.stringify({ date: today, repos: [...new Set(allNow.map(r => r.repo))] }, null, 2));
 
   // 精华候选：按价值分排序（非星数），只取有强方向标签的。分数逻辑见 score()。
-  // 数据源公平化：所有榜单进精华池前，统一从「带 created 字段的源」（季/年榜、种子、早期机会）回填 created——
-  // 否则同一项目从早期机会榜进来 +20 早期分、从周榜进来没有，排序被数据源而非价值决定。
+  // 数据源公平化：所有项目进精华池前，统一从「带 created 字段的来源」回填 created——
+  // 否则同一项目从早期机会进来 +20 早期分、从周榜进来没有，排序被数据源而非价值决定。
   const createdAt = new Map();
-  for (const r of [...dedupeBy(authorSignals), ...dedupeBy(topicSignals), ...early, ...minusWeek(quarter), ...minusWeek(year)]) {
+  for (const r of allNow) {
     if (r.created && !createdAt.has(r.repo)) createdAt.set(r.repo, r.created);
   }
   const backfill = r => { if (!r.created && createdAt.has(r.repo)) r.created = createdAt.get(r.repo); return r; };
-  const essence = dedupeBy(allNow).map(backfill).map(r => ({ r, s: score(r, history) }))
+  const essence = allNow.map(backfill).map(r => ({ r, s: score(r, history) }))
     .filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 18);
 
   // 异常检测（hallmark 审查补）：增速榜（日/周/月 delta）Top 项目若不在精华，显式列出——
@@ -379,23 +385,23 @@ async function mainAsync() {
     `### 种子 topic 近 90 天新项目（${dedupeBy(topicSignals).length}）`,
     ...dedupeBy(topicSignals).sort((a, b) => b.stars - a.stars).map(fmt),
     ``,
-    `## 日榜（trending daily，${daily.length}）`,
-    ...daily.sort((a, b) => b.delta - a.delta).map(fmt),
+    `## 日榜（GitHub Trending 原序，${daily.length} 个）`,
+    ...daily.map(fmt),
     ``,
-    `## 周榜（trending weekly，${weekly.length}）`,
-    ...weekly.sort((a, b) => b.delta - a.delta).map(fmt),
+    `## 周榜（GitHub Trending 原序，${weekly.length} 个）`,
+    ...weekly.map(fmt),
     ``,
     `## 持续在榜 ≥4 期（${longBurn.length}）`,
     ...longBurn.map(r => `${fmt(r)} _在榜 ${history[r.repo].weeks} 期_`),
     ``,
-    `## 月榜（trending monthly，去重周榜后 ${minusWeek(monthly).length}）`,
-    ...minusWeek(monthly).sort((a, b) => b.delta - a.delta).map(fmt),
+    `## 月榜（GitHub Trending 原序，${monthly.length} 个）`,
+    ...monthly.map(fmt),
     ``,
-    `## 季榜（近 90 天新建 + star 排序，top ${minusWeek(quarter).length}）`,
-    ...minusWeek(quarter).map(fmt),
+    `## 自建清单：近 90 天新建、star 最多的 30 个（非 GitHub 排行榜）`,
+    ...quarter.map(fmt),
     ``,
-    `## 年榜（近 365 天新建 + star 排序，top ${minusWeek(year).length}）`,
-    ...minusWeek(year).map(fmt),
+    `## 自建清单：近 365 天新建、star 最多的 30 个（非 GitHub 排行榜）`,
+    ...year.map(fmt),
     ``,
   ].join('\n');
   writeFileSync(OUT, report);
@@ -450,6 +456,14 @@ if (args.selftest) {
   const before = new Set(['a/a']);
   const fresh = [{ repo: 'a/a' }, { repo: 'b/b' }].filter(x => !before.has(x.repo));
   console.assert(fresh.length === 1 && fresh[0].repo === 'b/b', 'fresh diff');
+  // 2026-12-03：官方三榜必须原序全量，不被下游排序/去重污染。
+  // 用两段 HTML 模拟「GitHub 原序 A 在前、但 B 增量更大」，解析后必须仍是 A 在前。
+  const row = (name, stars, d) => `<article class="Box-row"><h2 class="h3"><a href="/${name}"></a></h2><p class="col-9 color-fg-muted my-1 pr-4">x</p><a href="/${name}/stargazers" class="Link--muted"><svg width="16"></svg> ${stars}</a><span class="d-inline-block float-sm-right">${d} stars this week</span></article>`;
+  const tier = parseTrending(row('o/aaa', '500', '100') + row('o/zzz', '9000', '8000'));
+  console.assert(tier.length === 2 && tier[0].repo === 'o/aaa' && tier[1].repo === 'o/zzz', 'trending tier keeps GitHub order, all rows');
+  // 排序要拿副本，不能原地改官方榜
+  const sortedCopy = [...tier].sort((a, b) => b.delta - a.delta);
+  console.assert(sortedCopy[0].repo === 'o/zzz' && tier[0].repo === 'o/aaa', 'sorting a copy leaves the official tier untouched');
   // 2026-12-03：盗版/恶意软件分发识别
   console.assert(isScamware({ repo: 'tylerpolat/toggl-track-premium', desc: 'Toggl Track Premium for Windows 10/11. Tracks billable hours across projects and clients with one-click timers.' }), 'premium crack name');
   console.assert(isScamware({ repo: 'erwinmccray956/hyperliquid-trading-bot-mev-x64', desc: 'Hyperliquid Trading Bot, Hyperliquid Trading Bot Trading Bot, Hyperliquid Trading Bot Sniper Bot Copy Trade MEV CLI' }), 'keyword-stuffed desc');
@@ -458,6 +472,12 @@ if (args.selftest) {
   // 挂羊头卖狗肉：描述与 topics 不重叠 + 0 fork + 无 license
   console.assert(isScamware({ repo: 'muhrifandi/nexusswitch-auto-profit-switcher', desc: 'NexusSwitch: Community Crypto Profit Switcher with Telegram Bot and Rich Features', forks: 0, license: '', topics: ['argon2id', 'cuda', 'hiveos', 'opencl', 'sha3', 'solo-mining', 'xmrig'] }), 'desc/topics mismatch, mining disguised');
   console.assert(isScamware({ repo: 'gaurang1512/youtube-seo-generator', desc: 'Python automation for YouTube SEO recommendations via the Data API', forks: 0, license: '', topics: ['lyrics', 'lyrics-fetcher', 'mp3', 'mp3-converter', 'mp3-download', 'mp3-downloader', 'mp3-player', 'video-player', 'youtube-chatbot', 'youtube-converter', 'youtube-data-api-v3', 'youtube-dlp', 'youtube-music', 'youtube-seo', 'youtube-seo-tool', 'youtube-video-optimization', 'yt-dlp'] }), 'desc/topics mismatch, mp3 downloader disguised (real topics)');
+  // 2026-12-03：空壳推广仓库——只有 README、无代码、带推荐码链接
+  console.assert(isScamware({ repo: 'tankfnmb-droid/CoreGold---Virtual-Card-Engine', desc: '专为独立开发者打造的虚拟信用卡管理中枢。', lang: null, size: 5, forks: 0, license: null, topics: ['coregold', 'saas', 'vcc'] }), 'README-only promo repo');
+  console.assert(isScamware({ repo: 'dsolobalani-bot/-coregold-saas-pass', desc: '玩转海外 SaaS 试用：用 CoreGold 虚拟卡卡死所有流氓扣费', lang: null, size: 3, forks: 0, license: null, topics: ['ai', 'canva', 'coregold', 'saas'] }), 'promo suffix repo');
+  // 反例：真项目有代码体积，不误杀
+  console.assert(!isScamware({ repo: 'simonro/edge-scanner', desc: 'Real-time intraday stock scanner for US equities with a browser dashboard', lang: 'Python', size: 3975, forks: 65, license: 'MIT', topics: ['alpaca', 'day-trading', 'finance'] }), 'real repo with code not flagged');
+  console.assert(!isScamware({ repo: 'sherotree/free-backlink-sources', desc: 'Free backlink sources for SEO', lang: 'TypeScript', size: 40, forks: 0, license: null, topics: ['seo', 'backlinks'] }), 'small repo with a language not flagged');
   // 反例：正常项目不得误杀
   console.assert(!isScamware({ repo: 'LofiSu/OfferHunter', desc: 'Open-source STAR resume skill for AI jobs. Use with Claude, ChatGPT, Codex. Bilingual examples and HTML/LaTeX templates.', forks: 13, license: 'MIT', topics: ['agent-skills', 'resume', 'job-search', 'star-method'] }), 'OfferHunter has forks+license, not flagged');
   console.assert(!isScamware({ repo: 'x/y', desc: 'A trading terminal', forks: 0, license: '', topics: ['trading', 'terminal', 'charts'] }), 'topics overlap desc, not flagged');

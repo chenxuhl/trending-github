@@ -1,10 +1,10 @@
 # trending-github
 
-GitHub project radar for **finding money-making opportunities before they get crowded**. Five-tier trending plus seed signals plus an **early-opportunity tier**: repos created <60d with 30–3000 stars, money-keyword match, quality-gated, ranked by **stars-per-day velocity** — the window is when growth is taking off but attention is still low. Built so you never learn about the next [Orca](https://github.com/stablyai/orca) months late.
+GitHub project radar for **finding money-making opportunities before they get crowded**. GitHub's three official trending tiers (daily, weekly, monthly), reproduced exactly, plus seed signals and an **early-opportunity list**: repos created <60d with 30–3000 stars, money-keyword match, quality-gated, ranked by **stars-per-day velocity** — the window is when growth is taking off but attention is still low. Built so you never learn about the next [Orca](https://github.com/stablyai/orca) months late.
 
 ## Latest report
 
-→ **[reports/report.md](reports/report.md)** (English) · [reports/report-zh.md](reports/report-zh.md) (中文) — same content, both maintained. Raw script output: [reports/raw.md](reports/raw.md)
+→ **[reports/report.md](reports/report.md)** (English) · [reports/report-zh.md](reports/report-zh.md) (中文) — same content, both maintained.
 
 ## How it works
 
@@ -13,7 +13,7 @@ node trending.mjs             # fetch all tiers + seed signals, diff vs last run
 node trending.mjs --selftest  # offline parser/diff/scoring self-check
 ```
 
-Each run produces `reports/report.md`:
+Each run produces `reports/raw.md` (intermediate, not committed), which is then turned into the two reports above:
 
 | Section | Source |
 |---|---|
@@ -22,8 +22,10 @@ Each run produces `reports/report.md`:
 | New this run | auto-diff vs `data/seen.json` (last run's repo set) |
 | Velocity anomalies | high-momentum repos missing from top picks — a per-run alarm for tag-domain gaps |
 | Seed signals | `data/seeds.json`: new repos from followed authors + topic projects (<90d, interest-tagged) |
-| Daily / Weekly / Monthly | GitHub Trending pages |
-| Quarterly / Yearly | Search API: created-in-window + top by stars (authenticated via `gh auth token`, 30 req/min) |
+| Daily / Weekly / Monthly | GitHub Trending pages, listed in full in GitHub's own order — never filtered or re-sorted |
+| Self-built lists (90d / 365d) | **Not a GitHub ranking.** GitHub has no quarterly or yearly trending page, so these are Search API queries for the most-starred repos created in the window (authenticated via `gh auth token`, 30 req/min) |
+
+Filtering, deduplication and scoring only affect the self-built sections above. They are never applied to the three official tiers.
 
 ## Scoring
 

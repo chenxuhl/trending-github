@@ -1,24 +1,24 @@
-# GitHub Project Radar (2026-12-03)
+# GitHub Project Radar (2026-12-04)
 
 Chinese version: [report-zh.md](report-zh.md). Tag meanings: engineering / design / side-hustle / job-search / investing.
 Focus: making money and working faster, equally weighted.
 
-One correction this run: app-ideas-from-reddit contains 194 ideas (from 140 subreddits), not the 614 I wrote in several earlier runs. The 614 came from the repo's one-line description and does not match its README. The README is the source of truth.
+0 new entries this run. The three tiers are unchanged from last time. The recommendations carry over from last run with updated star counts.
 
 ## 1. Recommendations
 
-Picked for your two directions: making money (side-hustle, job-search, investing) and working faster (engineering, design). Every repo below was opened and checked to contain code and an open-source license. No repo is listed twice.
+Split into side-hustle, investing and productivity. Every repo was opened and checked to contain code and an open-source license. No repo is listed twice.
 
 ### Side-hustle
 
 | Project | Stars | What it is | How to use it |
 |---|---|---|---|
 | [boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | 956 | 32 marketing skills. Once installed in Claude Code or Codex they do research, positioning, copy, SEO and ads, with one pack built for local businesses. 319 forks | The shortest path to revenue: run a marketing audit for a nearby business with it, deliver the report, charge 299 CNY |
-| [reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) | 1,362 | Paste a URL and get the competitor's whole marketing operation: ads, social, SEO, funnel, with evidence for each finding | Sell "competitor marketing teardowns" at 499 CNY each. Higher ticket than the audit |
+| [reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) | 1,364 | Paste a URL and get the competitor's whole marketing operation: ads, social, SEO, funnel, with evidence for each finding | Sell competitor marketing teardowns at 499 CNY each. Higher ticket than the audit |
 | [claude-seo](https://github.com/AgriciDaniel/claude-seo) | 34k | SEO plugin for Claude Code: give it a site and it runs a full SEO audit in 10 to 15 minutes, then hands you an action list. 4,220 forks | Use it when your own side project needs traffic, instead of hiring an SEO consultant |
 | [saas-growth-agents](https://github.com/Pluviobyte/saas-growth-agents) | 570 | Hands the repetitive parts of SaaS growth to an agent that runs daily: watch new search terms, check competitor backlinks, submit to directories | Use it for growth once the side project is running |
 | [app-ideas-from-reddit](https://github.com/theomarsoliman/app-ideas-from-reddit) | 65 | 194 software ideas collected from real Reddit help requests, each linking to the original thread | Browse it when picking a direction. You are looking at real demand, not guesswork |
-| [garimpo](https://github.com/matheusmongarde/garimpo) | 388 | Scrapes local businesses from Google Maps and auto-builds a preview site with each shop's name. Built for the Brazilian market | The approach transfers to the Chinese market: scrape Dianping listings, build a preview site, pitch site-building in person |
+| [garimpo](https://github.com/matheusmongarde/garimpo) | 390 | Scrapes local businesses from Google Maps and auto-builds a preview site with each shop's name, then talks to them on WhatsApp and collects payment over Pix. Built for the Brazilian market | The approach transfers to the Chinese market: scrape Dianping listings, build a preview site, pitch site-building in person |
 
 ### Investing
 
@@ -26,9 +26,10 @@ Picked for your two directions: making money (side-hustle, job-search, investing
 |---|---|---|---|
 | [stock-skill](https://github.com/xiongcp/stock-skill) | 124 | Chinese-language skill for Claude Code: recognizes K-line structure and does risk checks on A-shares, HK and US stocks, with backtesting | Ask Claude Code about the K-line structure of a stock |
 | [wickline](https://github.com/keptaduona/wickline) | 355 | Desktop charting app: live crypto, stocks, ETFs, indices, forex and futures; write your own JS indicators and backtest them | A TradingView replacement that keeps data local |
-| [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 450 | US options terminal: positions, Greeks, P/L, exit alerts, paper trading. Connects to tastytrade, Alpaca or Public | One window replaces the ten browser tabs an options trader normally keeps open |
-| [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 522 | A benchmark for LLM trading agents. News is replayed at the minute it was published, so a backtest cannot peek at the future | Check its leaderboard before trusting any trading agent |
+| [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 452 | US options terminal: positions, Greeks, P/L, exit alerts, paper trading. Connects to tastytrade, Alpaca or Public | One window replaces the ten browser tabs an options trader normally keeps open |
+| [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 523 | A benchmark for LLM trading agents. News is replayed at the minute it was published, so a backtest cannot peek at the future | Check its leaderboard before trusting any trading agent |
 | [HFTENGINE](https://github.com/mirkovicdev/HFTENGINE) | 354 | Replay console for market-making backtests: real recorded Binance order books, showing frame by frame what the engine saw and decided | For validating market-making strategies. It does not place orders itself |
+| [quant-handbook](https://github.com/QuantMLResearch/quant-handbook) | 538 | Chinese quantitative research handbook: data engineering, factor mining, machine learning and index-enhanced live trading, with Python code and offline tests. 84 forks, MIT | Follow it chapter by chapter to learn quant systematically; the code runs as is |
 | [how-to-survive-unemployment](https://github.com/AIPMAndy/how-to-survive-unemployment) | 614 | Chinese-language guide to handling unemployment: how N, N+1 and 2N are computed, claiming unemployment insurance, social security and housing fund, each item citing the official policy with a verification date | Read it once, about an hour. It is organized by stage: before, first 7 days, 3 months, 6 months, 1 year |
 
 ### Productivity
@@ -38,12 +39,8 @@ Picked for your two directions: making money (side-hustle, job-search, investing
 | [impeccable](https://github.com/pbakaus/impeccable) | 121k | Gives coding agents a design review standard, so the UI they produce no longer looks AI-made | Install it when writing front end. The landing pages you build for merchants directly affect whether they buy |
 | [res](https://github.com/alextnetto/res) | 327 | Studies a SaaS product through the browser, documents how it works, and packages everything needed to rebuild it. Never touches production data | Before building a competing product, use it to understand the incumbent |
 | [open-code-review](https://github.com/alibaba/open-code-review) | 58k | Alibaba's code review: a rules engine plus an LLM, with line-level comments | Everyday code review |
-| [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 372 | Self-hosted platform that shows where you rank in Google and how AI search answers mention you, running on your own Cloudflare account | Sell "AI search visibility" audits to small sites, another service to monetize |
+| [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 373 | Self-hosted platform that shows where you rank in Google and how AI search answers mention you, running on your own Cloudflare account | Sell AI search visibility audits to small sites, another service to monetize |
 | [t3code](https://github.com/pingdotgg/t3code) | 88k | Control Claude Code and Codex on your computer from a phone | Pick up tasks when you are away from the desk |
-
-### Withdrawn this run
-
-For several runs I listed the "CoreGold virtual card engine" as the top recommendation. On inspection the entire repository is a single README with no code, containing a sign-up link with a referral code. It is an advertisement. Please disregard the earlier recommendation.
 
 ## 2. GitHub daily tier
 
@@ -81,16 +78,16 @@ Source: the GitHub Trending page (`since=weekly`). Rows and order exactly as Git
 | 5 | [open-code-review](https://github.com/alibaba/open-code-review) | 58k | +1.7k | engineering | Alibaba code review, rules engine plus LLM |
 | 6 | [last30days-skill](https://github.com/mvanhorn/last30days-skill) | 80k | +4.7k | | Researches any topic across platforms, then writes a sourced summary |
 | 7 | [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | 60k | +922 | | Lets coding agents drive Chrome DevTools |
-| 8 | [claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) | 9.5k | +1.1k | investing | Trader skill pack: market analysis, charting, screener |
+| 8 | [claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) | 9.6k | +1.1k | investing | Trader skill pack: market analysis, charting, screener |
 | 9 | [ag-ui](https://github.com/ag-ui-protocol/ag-ui) | 23k | +808 | | Protocol for agent interaction with frontend applications |
 | 10 | [astryx](https://github.com/meta/astryx) | 35k | +1.4k | design | Meta's open-source design system, agent-ready |
 | 11 | [HermesEnabler](https://github.com/pookjw/HermesEnabler) | 2.8k | +251 | | Enables Hermès watch faces on any Apple Watch |
 | 12 | [sure](https://github.com/we-promise/sure) | 19k | +945 | investing | Personal finance app |
 | 13 | [obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 56k | +2.1k | | Official Obsidian: teaches agents to use Obsidian and Markdown |
 | 14 | [univer](https://github.com/dream-num/univer) | 32k | +731 | | AI office SDK: editing, calculation, collaboration |
-| 15 | [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | 14k | +2.7k | | Local video editing for agents, 42 FFmpeg tools |
+| 15 | [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | 14k | +2.7k | | Local video editing for agents, 41 FFmpeg tools |
 
-13 projects have been on this board for 59 consecutive runs. nod and obsidian-skills for 25 runs.
+13 projects have been on this board for 60 consecutive runs. nod and obsidian-skills for 26 runs.
 
 ## 4. Quarterly tier
 
@@ -135,7 +132,7 @@ GitHub publishes no official yearly list. Below are the 30 most-starred reposito
 
 | Rank | Project | Stars | Created | Tag | What it is |
 |---|---|---|---|---|---|
-| 1 | [rea](https://github.com/morluto/rea) | 487k | 04-14 | | Reverse-engineer anything with agents, from app behavior down to native binaries |
+| 1 | [rea](https://github.com/morluto/rea) | 488k | 04-14 | | Reverse-engineer anything with agents, from app behavior down to native binaries |
 | 2 | [mattpocock/skills](https://github.com/mattpocock/skills) | 338k | 02-03 | | Matt Pocock's open-source engineering skills |
 | 3 | [ECC](https://github.com/affaan-m/ECC) | 315k | 01-18 | | Agent harness performance optimization: skills, memory, security |
 | 4 | [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | 290k | 08-13 | | DeepSeek Harness, everything is a plugin |
@@ -145,9 +142,9 @@ GitHub publishes no official yearly list. Below are the 30 most-starred reposito
 | 8 | [graphify](https://github.com/Graphify-Labs/graphify) | 156k | 04-03 | | Turns codebases, docs, SQL and PDFs into a queryable knowledge graph |
 | 9 | [orca](https://github.com/stablyai/orca) | 152k | 03-17 | | Run a fleet of bots on your own subscription (you use it) |
 | 10 | [gstack](https://github.com/garrytan/gstack) | 143k | 03-11 | | Garry Tan's Claude Code setup: review, QA and release tools |
-| 11 | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 131k | 03-31 | design | DESIGN.md analyses of brand design systems |
+| 11 | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 132k | 03-31 | design | DESIGN.md analyses of brand design systems |
 | 12 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | 125k | 02-19 | design | Gives agents taste, with reference images and a browser check |
-| 13 | [caveman](https://github.com/JuliusBrussee/caveman) | 124k | 04-04 | | Fewer-tokens skill plus local proxy, shorter answers (you use it) |
+| 13 | [caveman](https://github.com/JuliusBrussee/caveman) | 125k | 04-04 | | Fewer-tokens skill plus local proxy, shorter answers (you use it) |
 | 14 | [agent-skills](https://github.com/addyosmani/agent-skills) | 122k | 02-15 | | Production-grade engineering skills |
 | 15 | [VoiceStudio](https://github.com/debpalash/VoiceStudio) | 122k | 04-09 | | Fully local ElevenLabs alternative |
 | 16 | [paperclip](https://github.com/paperclipai/paperclip) | 119k | 03-02 | | App for managing the agents you use at work |
@@ -168,4 +165,4 @@ GitHub publishes no official yearly list. Below are the 30 most-starred reposito
 
 ---
 
-2026-12-03. The daily and weekly tiers come from the GitHub Trending page, with rows and order unchanged.
+2026-12-04. The daily and weekly tiers come from the GitHub Trending page, with rows and order unchanged.

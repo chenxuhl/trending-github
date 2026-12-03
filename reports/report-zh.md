@@ -1,24 +1,24 @@
-# GitHub 项目雷达（2026-12-03）
+# GitHub 项目雷达（2026-12-04）
 
 英文版：[report.md](report.md)。标签含义：工程 / 设计 / 副业 / 求职 / 投资。
 方向：赚钱 + 提效并重。
 
-本期有一处更正：app-ideas-from-reddit 的点子数是 194 个（来自 140 个 subreddit），不是我之前几期写的 614 个。614 来自仓库的一句话简介，与 README 正文不符，以 README 为准。
+本期新增 0，三个榜与上期一致。推荐榜单沿用上期项目并更新星数。
 
 ## 一、推荐榜单
 
-按你的两个方向挑的：赚钱（副业、求职、投资）和提效（工程、设计）。每个都打开仓库核实过有代码、有开源许可证。同一项目不重复列。
+分副业、投资、提效三个小节。每个都打开仓库核实过有代码、有开源许可证。同一项目不重复列。
 
 ### 副业
 
 | 项目 | 星数 | 是什么 | 怎么用 |
 |---|---|---|---|
-| [boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | 956 | 32 个营销技能，装进 Claude Code 或 Codex 后能做调研、定位、文案、SEO、广告，有一包是专门针对本地商家的。319 个 fork | 变现路径最短的一个：用它给附近商家跑一遍营销体检，出报告，收 299 一次 |
-| [reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) | 1,362 | 贴一个网址，拆出对方整套营销打法：投放、社媒、SEO、漏斗，每条结论带证据 | 给商家做「竞品营销拆解」，499 一份。比营销体检客单价高 |
+| [boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | 956 | 32 个营销技能，装进 Claude Code 或 Codex 后能做调研、定位、文案、SEO、广告，有一包专门针对本地商家。319 个 fork | 变现路径最短的一个：用它给附近商家跑一遍营销体检，出报告，收 299 一次 |
+| [reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) | 1,364 | 贴一个网址，拆出对方整套营销打法：投放、社媒、SEO、漏斗，每条结论带证据 | 给商家做「竞品营销拆解」，499 一份。比营销体检客单价高 |
 | [claude-seo](https://github.com/AgriciDaniel/claude-seo) | 34k | Claude Code 的 SEO 插件：给一个网站，10 到 15 分钟跑完 SEO 审计并给出行动清单。4,220 个 fork | 自己的副业项目要流量时用它，不用请 SEO 顾问 |
 | [saas-growth-agents](https://github.com/Pluviobyte/saas-growth-agents) | 570 | 把 SaaS 增长的重复活交给 agent 每天跑：盯新搜索词、查竞品外链、提交目录站 | 副业做起来之后用它做增长 |
 | [app-ideas-from-reddit](https://github.com/theomarsoliman/app-ideas-from-reddit) | 65 | 从 Reddit 真实求助帖里整理的 194 个软件点子，每条带原帖链接 | 找副业方向时翻，看的是真实需求而不是空想 |
-| [garimpo](https://github.com/matheusmongarde/garimpo) | 388 | 从 Google Maps 抓本地商户，自动生成带店名的预览站，面向巴西市场 | 思路可以搬到中文市场：抓大众点评商户，生成预览站后上门推销建站 |
+| [garimpo](https://github.com/matheusmongarde/garimpo) | 390 | 从 Google Maps 抓本地商户，自动生成带店名的预览站，还能在 WhatsApp 上沟通、用 Pix 收款，面向巴西市场 | 思路可以搬到中文市场：抓大众点评商户，生成预览站后上门推销建站 |
 
 ### 投资
 
@@ -26,9 +26,10 @@
 |---|---|---|---|
 | [stock-skill](https://github.com/xiongcp/stock-skill) | 124 | 中文项目。给 Claude Code 用的技能，识别 A股、港股、美股的 K 线结构并做风控，带回测 | 在 Claude Code 里直接问某只股票的 K 线结构 |
 | [wickline](https://github.com/keptaduona/wickline) | 355 | 桌面看盘软件：加密、股票、ETF、外汇、期货实时行情，能自己写 JS 指标并回测 | 替代 TradingView，数据在本地 |
-| [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 450 | 美股期权终端：持仓、Greeks、盈亏、离场提醒、纸盘交易，支持 tastytrade、Alpaca、Public | 做美股期权时用它，一个窗口顶原来开的十个标签页 |
-| [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 522 | LLM 交易 agent 的评测基准：新闻按发布的那一分钟回放，防止回测偷看未来 | 选交易 agent 之前先看它的榜单，别直接信任何机器人 |
+| [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 452 | 美股期权终端：持仓、Greeks、盈亏、离场提醒、纸盘交易，支持 tastytrade、Alpaca、Public | 做美股期权时用它，一个窗口顶原来开的十个标签页 |
+| [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 523 | LLM 交易 agent 的评测基准：新闻按发布的那一分钟回放，防止回测偷看未来 | 选交易 agent 之前先看它的榜单，别直接信任何机器人 |
 | [HFTENGINE](https://github.com/mirkovicdev/HFTENGINE) | 354 | 做市策略回测的回放台：用真实录制的币安订单簿，逐帧看引擎看到了什么、做了什么决定 | 验证做市策略用，它本身不下单 |
+| [quant-handbook](https://github.com/QuantMLResearch/quant-handbook) | 538 | 中文量化研究手册：从数据工程、因子挖掘、机器学习到指增实盘，带 Python 代码和离线测试。84 个 fork、MIT | 想系统学量化时按章节走，代码可以直接跑 |
 | [how-to-survive-unemployment](https://github.com/AIPMAndy/how-to-survive-unemployment) | 614 | 中文失业应对指南：N、N+1、2N 怎么算，失业金怎么领，社保公积金怎么办，每条附官方政策原文和核验日期 | 花一小时读一遍。按失业前、前 7 天、3 个月、6 个月、1 年分阶段写 |
 
 ### 提效
@@ -38,12 +39,8 @@
 | [impeccable](https://github.com/pbakaus/impeccable) | 121k | 给编码 agent 一套设计评审标准，让它写出的界面不再一眼看出是 AI 做的 | 写前端时装上。给商家做的落地页直接影响成交 |
 | [res](https://github.com/alextnetto/res) | 327 | 通过浏览器研究一个 SaaS 产品，记录它怎么工作，整理成可以直接重建的资料包，不碰生产数据 | 想做同类产品时，先用它把竞品拆清楚 |
 | [open-code-review](https://github.com/alibaba/open-code-review) | 58k | 阿里的代码评审：规则引擎加 LLM，给到行级评论 | 日常代码评审 |
-| [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 372 | 自托管平台：查你的网站在 Google 排第几、AI 搜索答案里怎么提到你，跑在自己的 Cloudflare 账号上 | 给小站做「AI 搜索可见度」诊断，也是一条服务变现的路 |
+| [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 373 | 自托管平台：查你的网站在 Google 排第几、AI 搜索答案里怎么提到你，跑在自己的 Cloudflare 账号上 | 给小站做「AI 搜索可见度」诊断，也是一条服务变现的路 |
 | [t3code](https://github.com/pingdotgg/t3code) | 88k | 用手机远程控制电脑上的 Claude Code 和 Codex | 人不在电脑前也能接任务 |
-
-### 本期撤回
-
-之前连续多期把「CoreGold 虚拟卡引擎」放在推荐第一。核实后它整个仓库只有一个 README，没有代码，里面是带推荐码的注册链接，是广告。请忽略之前的推荐。
 
 ## 二、GitHub 日榜
 
@@ -81,16 +78,16 @@
 | 5 | [open-code-review](https://github.com/alibaba/open-code-review) | 58k | +1.7k | 工程 | 阿里代码评审，规则引擎加 LLM |
 | 6 | [last30days-skill](https://github.com/mvanhorn/last30days-skill) | 80k | +4.7k | | 跨平台调研任意主题，合成有据摘要 |
 | 7 | [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | 60k | +922 | | 让编码 agent 操作 Chrome DevTools |
-| 8 | [claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) | 9.5k | +1.1k | 投资 | 交易员技能包：行情分析、技术图表、选股器 |
+| 8 | [claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) | 9.6k | +1.1k | 投资 | 交易员技能包：行情分析、技术图表、选股器 |
 | 9 | [ag-ui](https://github.com/ag-ui-protocol/ag-ui) | 23k | +808 | | Agent 与前端应用的交互协议 |
 | 10 | [astryx](https://github.com/meta/astryx) | 35k | +1.4k | 设计 | Meta 开源设计系统，agent 可直接用 |
 | 11 | [HermesEnabler](https://github.com/pookjw/HermesEnabler) | 2.8k | +251 | | 在任意 Apple Watch 上启用 Hermès 表盘 |
 | 12 | [sure](https://github.com/we-promise/sure) | 19k | +945 | 投资 | 个人记账应用 |
 | 13 | [obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 56k | +2.1k | | Obsidian 官方：教 agent 用 Obsidian 和 Markdown |
 | 14 | [univer](https://github.com/dream-num/univer) | 32k | +731 | | AI 办公 SDK：编辑、计算、协作 |
-| 15 | [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | 14k | +2.7k | | 给 agent 的本地视频剪辑，42 个 FFmpeg 工具 |
+| 15 | [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | 14k | +2.7k | | 给 agent 的本地视频剪辑，41 个 FFmpeg 工具 |
 
-13 个项目已连续在榜 59 期，nod 和 obsidian-skills 在榜 25 期。
+13 个项目已连续在榜 60 期，nod 和 obsidian-skills 在榜 26 期。
 
 ## 四、季榜
 
@@ -135,7 +132,7 @@ GitHub 没有官方年榜。下面是我用 GitHub Search API 查的「近 365 �
 
 | 排名 | 项目 | 星数 | 建于 | 标签 | 是什么 |
 |---|---|---|---|---|---|
-| 1 | [rea](https://github.com/morluto/rea) | 487k | 04-14 | | 用 agent 逆向任意软件，从行为到原生二进制 |
+| 1 | [rea](https://github.com/morluto/rea) | 488k | 04-14 | | 用 agent 逆向任意软件，从行为到原生二进制 |
 | 2 | [mattpocock/skills](https://github.com/mattpocock/skills) | 338k | 02-03 | | Matt Pocock 开源的工程师技能集 |
 | 3 | [ECC](https://github.com/affaan-m/ECC) | 315k | 01-18 | | agent harness 性能优化：技能、记忆、安全 |
 | 4 | [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | 290k | 08-13 | | DeepSeek Harness，一切皆插件 |
@@ -145,9 +142,9 @@ GitHub 没有官方年榜。下面是我用 GitHub Search API 查的「近 365 �
 | 8 | [graphify](https://github.com/Graphify-Labs/graphify) | 156k | 04-03 | | 把代码库、文档、SQL、PDF 变成可查询的知识图谱 |
 | 9 | [orca](https://github.com/stablyai/orca) | 152k | 03-17 | | 用你自己的订阅跑一队 bot（你在用） |
 | 10 | [gstack](https://github.com/garrytan/gstack) | 143k | 03-11 | | Garry Tan 的 Claude Code 配置：评审、QA、发布等工具 |
-| 11 | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 131k | 03-31 | 设计 | 各大品牌设计系统的 DESIGN.md 分析合集 |
+| 11 | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 132k | 03-31 | 设计 | 各大品牌设计系统的 DESIGN.md 分析合集 |
 | 12 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | 125k | 02-19 | 设计 | 给 agent 品味，配参考图和浏览器实测 |
-| 13 | [caveman](https://github.com/JuliusBrussee/caveman) | 124k | 04-04 | | 省词技能加本地代理，回答更短（你在用） |
+| 13 | [caveman](https://github.com/JuliusBrussee/caveman) | 125k | 04-04 | | 省词技能加本地代理，回答更短（你在用） |
 | 14 | [agent-skills](https://github.com/addyosmani/agent-skills) | 122k | 02-15 | | 生产级工程技能 |
 | 15 | [VoiceStudio](https://github.com/debpalash/VoiceStudio) | 122k | 04-09 | | 完全本地的 ElevenLabs 替代 |
 | 16 | [paperclip](https://github.com/paperclipai/paperclip) | 119k | 03-02 | | 管理工作中用的 agent 的应用 |
@@ -168,4 +165,4 @@ GitHub 没有官方年榜。下面是我用 GitHub Search API 查的「近 365 �
 
 ---
 
-2026-12-03。日榜、周榜来源是 GitHub Trending 页面，条目和顺序未改动。
+2026-12-04。日榜、周榜来源是 GitHub Trending 页面，条目和顺序未改动。

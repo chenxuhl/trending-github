@@ -43,7 +43,7 @@ function parseTrending(html) {
     const starLink = b.match(/href="\/[\w.-]+\/[\w.-]+\/stargazers"[\s\S]*?<\/svg>\s*([\d,]+)\s*<\/a>/);
     const stars = starLink ? parseInt(starLink[1].replace(/,/g, ''), 10) : 0;
     const lang = (b.match(/itemprop="programmingLanguage">([^<]+)</) || [])[1] || '';
-    const delta = parseInt((((b.match(/([\d,]+)\s+stars?\s+this\s+(?:week|day|month)/) || [])[1]) || '0').replace(/,/g, ''), 10);
+    const delta = parseInt((((b.match(/([\d,]+)\s+stars?\s+(?:today|this\s+(?:week|day|month))/) || [])[1]) || '0').replace(/,/g, ''), 10);
     repos.push({ repo: full, desc, stars, lang, delta });
   }
   return repos;
@@ -423,6 +423,7 @@ if (args.selftest) {
   console.assert(r[0].stars === 12345, `stars got ${r[0].stars}`);
   console.assert(r[0].lang === 'Rust', 'lang');
   console.assert(r[0].delta === 2300, 'delta');
+  console.assert(parseTrending(html.replace('this week', 'today'))[0].delta === 2300, 'daily delta: stars today');
   console.assert(classify(r[0]).includes('投资'), 'classify trading');
   // 弱词不再单独产标签：纯 agent/skill 项目不该有 ⚡
   console.assert(classify({ repo: 'x/y', desc: 'An agent skill framework with MCP' }).length === 0, 'weak words make no tag');

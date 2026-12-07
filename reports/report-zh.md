@@ -1,172 +1,143 @@
-# GitHub 项目雷达（2026-12-04）
+# GitHub 项目雷达（2026-12-07 晚间更新）
 
-英文版：[report.md](report.md)。标签含义：工程 / 设计 / 副业 / 求职 / 投资。
-方向：赚钱 + 提效并重。
-
-本期新增 5 个：fast-anything、artex-global、FreeHand、CV-Tailor、china-multi-asset-quant。新面孔已逐个核实：都有代码和开源许可证，无盗版或广告空壳。
+[English edition](report.md)。相对今晨上一期，两榜阵容未变，变化在数字：日榜第 8 的 icm-architect 单日涨 2,723 星；周榜增量第一仍是 Orca（+15,240）。自建增速数据里，t3code 本月新增 42,374 星、hallmark 本月新增 18,721 星，两者均已核实进本期推荐。标签是编辑标注：副业、投资、求职是使用场景，工程、设计是提效方向。星数为抓取快照。
 
 ## 一、推荐榜单
-
-分副业、投资、提效三个小节。每个都打开仓库核实过有代码、有开源许可证。同一项目不重复列。
 
 ### 副业
 
 | 项目 | 星数 | 是什么 | 怎么用 |
-|---|---|---|---|
-| [boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | 961 | 32 个营销技能，装进 Claude Code 或 Codex 后能做调研、定位、文案、SEO、广告，有一包专门针对本地商家。319 个 fork | 变现路径最短的一个：用它给附近商家跑一遍营销体检，出报告，收 299 一次 |
-| [reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) | 1,391 | 贴一个网址，拆出对方整套营销打法：投放、社媒、SEO、漏斗，每条结论带证据 | 给商家做「竞品营销拆解」，499 一份。比营销体检客单价高 |
-| [claude-seo](https://github.com/AgriciDaniel/claude-seo) | 34k | Claude Code 的 SEO 插件：给一个网站，10 到 15 分钟跑完 SEO 审计并给出行动清单。4,220 个 fork | 自己的副业项目要流量时用它，不用请 SEO 顾问 |
-| [saas-growth-agents](https://github.com/Pluviobyte/saas-growth-agents) | 576 | 把 SaaS 增长的重复活交给 agent 每天跑：盯新搜索词、查竞品外链、提交目录站 | 副业做起来之后用它做增长 |
-| [app-ideas-from-reddit](https://github.com/theomarsoliman/app-ideas-from-reddit) | 66 | 从 Reddit 真实求助帖里整理的 194 个软件点子，每条带原帖链接 | 找副业方向时翻，看的是真实需求而不是空想 |
-| [garimpo](https://github.com/matheusmongarde/garimpo) | 409 | 从 Google Maps 抓本地商户，自动生成带店名的预览站，还能在 WhatsApp 上沟通、用 Pix 收款，面向巴西市场 | 思路可以搬到中文市场：抓大众点评商户，生成预览站后上门推销建站 |
+|---|---:|---|---|
+| [contentskills](https://github.com/blotato/contentskills) | 525 | 装进编码助手的短视频生产流水线：agent 写分镜、发网页预览链接，你批注确认后本机渲染成竖屏视频；自带素材库（主题、特效、转场、音效）、口播配音和排期发布技能，全程本地运行、素材不上传。 | 对 agent 说 `setup https://github.com/blotato/contentskills`，装完开 `http://localhost:3000`；需 Node 22+ 和 FFmpeg，完整版约 2.5GB（lite 约 1GB）。变现：给本地商家按条做抖音/Reels 短视频，试报 50–100 元/条含一次修改；或按 README 说的白标部署给代理公司按月收费，MIT 许可证允许商用。 |
+| [reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) | 1,466 | 命令行工具加 MCP 服务：粘贴一个公司链接，自动收集它的广告库投放、埋点像素、SEO 和 sitemap、Wayback 上的定位演变、应用商店与 HN 记录，输出每条结论带证据链接的竞品营销报告。 | `npx reverse-engineer-marketing demo` 零配置看示例；`npx reverse-engineer-marketing linear.app` 不用 key 跑基础版，报告落在 `rem-reports/` 目录。变现：给中小公司出竞品打法拆解报告，试报 500–800 元/份；广告库等深度数据要 ScrapeCreators key（每次约 25–50 credits）。注意 README 夹带作者自家 UGC 服务广告（5 美元/条起），工具本身与该服务无关。 |
+| [garimpo](https://github.com/matheusmongarde/garimpo) | 458 | 巴西市场的获客到收款流水线：Google Maps 找商家、自动生成带对方名字的预览网站、WhatsApp 接话谈单，客户用 Pix、Mercado Pago 或 Stripe 付款后自动交付；Next.js 应用，本地、VPS 或 Vercel 都能跑。 | clone 后 `npm install && npm run setup`（选数据库、生成 .env、装 WhatsApp 通道），需 Node 20.19+。变现：面向巴西本地商家卖「预览网站加代谈单」服务。注意：README 有「过路费」清单（关注作者 X、给指定项目加星），属涨星引流，不做也不影响使用；WhatsApp 非官方接口有封号风险，先用小号小规模试。 |
 
 ### 投资
 
 | 项目 | 星数 | 是什么 | 怎么用 |
-|---|---|---|---|
-| [trader-skill](https://github.com/Jakeschincariol/trader-skill) | 2,312 | 11 个 Claude 技能，模仿你信任的投资人：从 13F 持仓文件逆向出对方打法，盯持仓股的突发新闻和国会议员交易，按你的资金定仓位，下单前必须你点头。纯 Python 读公开数据（SEC EDGAR、众议院书记官、新闻源），MIT | 装进 Claude Code 后说一个想抄的投资人名字，它从最新 13F 生成对应技能；每笔建议带理由，你确认才执行 |
-| [china-multi-asset-quant](https://github.com/DRiaton/china-multi-asset-quant) | 117 | 中文。「固收+」股债多资产量化投研平台：A股多因子选股、中债收益率曲线与久期轮动、Black-Litterman 配置加 Brinson 归因，2018 到 2026 全开源数据可复现。MIT | 克隆后按 notebook 顺序跑；想学「固收+」组合的工程化搭建，照它的模块拆开看 |
-| [stock-skill](https://github.com/xiongcp/stock-skill) | 124 | 中文项目。给 Claude Code 用的技能，识别 A股、港股、美股的 K 线结构并做风控，带回测 | 在 Claude Code 里直接问某只股票的 K 线结构 |
-| [wickline](https://github.com/keptaduona/wickline) | 364 | 桌面看盘软件：加密、股票、ETF、外汇、期货实时行情，能自己写 JS 指标并回测 | 替代 TradingView，数据在本地 |
-| [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 472 | 美股期权终端：持仓、Greeks、盈亏、离场提醒、纸盘交易，支持 tastytrade、Alpaca、Public | 做美股期权时用它，一个窗口顶原来开的十个标签页 |
-| [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 525 | LLM 交易 agent 的评测基准：新闻按发布的那一分钟回放，防止回测偷看未来 | 选交易 agent 之前先看它的榜单，别直接信任何机器人 |
-| [HFTENGINE](https://github.com/mirkovicdev/HFTENGINE) | 355 | 做市策略回测的回放台：用真实录制的币安订单簿，逐帧看引擎看到了什么、做了什么决定 | 验证做市策略用，它本身不下单 |
-| [quant-handbook](https://github.com/QuantMLResearch/quant-handbook) | 538 | 中文量化研究手册：从数据工程、因子挖掘、机器学习到指增实盘，带 Python 代码和离线测试。84 个 fork、MIT | 想系统学量化时按章节走，代码可以直接跑 |
-| [how-to-survive-unemployment](https://github.com/AIPMAndy/how-to-survive-unemployment) | 617 | 中文失业应对指南：N、N+1、2N 怎么算，失业金怎么领，社保公积金怎么办，每条附官方政策原文和核验日期 | 花一小时读一遍。按失业前、前 7 天、3 个月、6 个月、1 年分阶段写 |
+|---|---:|---|---|
+| [daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | 76,519 | 把自选股的行情、新闻和公告汇成每日观察报告，省去逐个网站查消息。 | 在 GitHub Actions 中配置 `STOCK_LIST`、模型和通知渠道。先选三只熟悉的股票，核对报告中的价格、公告日期和原文，再决定是否保留推送。免费数据源可能限流。 |
+| [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 540 | 按新闻实际发布时间回放市场的美股回测工具，能检查策略是否把盘后消息当成盘中已知信息；带公开 LLM 交易 agent 榜单和冻结的历史市场数据。 | 用 `riskaware backtest --compare buy_and_hold,ema_bounce` 比较持有和均线策略，再抽查一笔交易的新闻时间与下一次开盘成交时间。部分新闻需另行授权。 |
 
 ### 提效
 
 | 项目 | 星数 | 是什么 | 怎么用 |
-|---|---|---|---|
-| [impeccable](https://github.com/pbakaus/impeccable) | 121k | 给编码 agent 一套设计评审标准，让它写出的界面不再一眼看出是 AI 做的 | 写前端时装上。给商家做的落地页直接影响成交 |
-| [fast-anything](https://github.com/EL4CTEO/fast-anything) | 5,840 | 别整个重写成 Rust：profile 出最慢的 5% 函数，让编码 agent 只移植这部分，并证明行为和原来一致。支持 Python、JS/TS、Go、Java 等 10 种语言。Apache-2.0，456 fork | 对慢的应用跑它的 profile，把热点函数清单交给 Claude Code 或 Codex 移植，再用它的对比测试验证 |
-| [res](https://github.com/alextnetto/res) | 327 | 通过浏览器研究一个 SaaS 产品，记录它怎么工作，整理成可以直接重建的资料包，不碰生产数据 | 想做同类产品时，先用它把竞品拆清楚 |
-| [open-code-review](https://github.com/alibaba/open-code-review) | 58k | 阿里的代码评审：规则引擎加 LLM，给到行级评论 | 日常代码评审 |
-| [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 406 | 自托管平台：查你的网站在 Google 排第几、AI 搜索答案里怎么提到你，跑在自己的 Cloudflare 账号上 | 给小站做「AI 搜索可见度」诊断，也是一条服务变现的路 |
-| [t3code](https://github.com/pingdotgg/t3code) | 88k | 用手机远程控制电脑上的 Claude Code 和 Codex | 人不在电脑前也能接任务 |
+|---|---:|---|---|
+| [t3code](https://github.com/pingdotgg/t3code) | 91,638 | 编码 agent 的统一控制台：桌面、网页、手机看同一线程列表，驱动你已登录的 Claude Code、Codex、OpenCode 等 ACP agent；手机上批准命令、中途换模型、把任务从 Claude 转给 Codex；每个线程可用独立 worktree，评审 diff 后一键提交开 PR。MIT。 | `brew install --cask t3-code`（Windows 用 `winget install T3Tools.T3Code`），或 `curl -fsSL https://t3.codes/install.sh | sh` 装命令行版，运行 `t3` 起服务，手机装 App 接同一服务。长任务挂机上跑、路上手机审批；它不转售 token，用的是你自己的订阅。 |
+| [hallmark](https://github.com/Nutlope/hallmark) | 67,989 | 反 AI 味的前端设计技能：50 个「材质」主题加 755 张开放授权照片，按页面目的组织布局（预订页就要能订）；生成后在真实浏览器里跑分层检查，对比度、焦点、手机布局这类硬伤必拦，模型套路（标题上眉毛行、大写字母标签、彩色单词）默认拦、说明理由可豁免。Together AI 出品。 | 装进 Claude Code、Cursor 或 Codex 后让 agent 建页自动套用；已有页面用 `/hallmark redesign <路径>` 保留内容和逻辑重做样式，`/hallmark audit <路径>` 只出问题清单不改代码。 |
+| [icm-architect](https://github.com/RinDig/icm-architect) | 7,744 | 把流程、想法或问题整理成「文件夹即 agent 架构」的技能（ICM 方法论，配套 arXiv 论文）：编号文件夹管顺序、markdown 文件管状态、AGENTS.md 做入口，一个 agent 按需读文件完成原本要多 agent 框架的活；建完用无记忆 walk test 验证。MIT。 | 把 `icm-architect/` 文件夹放进 `~/.claude/skills/` 或 `~/.agents/skills/`，对 agent 说「ICM this」即可；已有目录用 restructure 模式先审计分类再提迁移方案。 |
 
 ## 二、GitHub 日榜
 
-来源：GitHub Trending 页面（`since=daily`）。条目和顺序照 GitHub 原样，带排名。标签是我加的方向标注，不影响排名。
+[GitHub Trending 日榜](https://github.com/trending?since=daily)原序全量。今日新增来自页面的 `stars today`；标签是编辑标注，不影响排名。
 
-| 排名 | 项目 | 星数 | 标签 | 是什么 |
-|---|---|---|---|---|
-| 1 | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | 34k | | 85 个漏洞挖掘和红队技能包 |
-| 2 | [superpowers](https://github.com/obra/superpowers) | 332k | | agent 技能框架加软件开发方法论 |
-| 3 | [CLI-Anything](https://github.com/HKUDS/CLI-Anything) | 70k | | 把所有软件变成 agent 能调用的命令行 |
-| 4 | [minimind](https://github.com/jingyaogong/minimind) | 75k | | 两小时从零训练一个 64M 参数的小模型 |
-| 5 | [cursor/plugins](https://github.com/cursor/plugins) | 21k | | Cursor 插件规范和官方插件 |
-| 6 | [firecrawl](https://github.com/firecrawl/firecrawl) | 216k | | 让 agent 能搜索和抓取网页的基础设施 |
-| 7 | [nginx](https://github.com/nginx/nginx) | 34k | | NGINX 官方仓库 |
-| 8 | [openvino](https://github.com/openvinotoolkit/openvino) | 14k | | Intel 的 AI 推理优化和部署工具包 |
-| 9 | [diagram-design](https://github.com/cathrynlavery/diagram-design) | 78k | 设计 | 54 种编辑级图表模板，agent 生成自包含的 HTML 加 SVG |
-| 10 | [last30days-skill](https://github.com/mvanhorn/last30days-skill) | 80k | | 跨 Reddit、X、YouTube、HN 调研任意主题，合成有据可查的摘要 |
-| 11 | [stitch-skills](https://github.com/google-labs-code/stitch-skills) | 16k | | Google 官方 Agent Skills 库，配合 Stitch MCP 使用 |
-| 12 | [app-store-compliance](https://github.com/mjmirza/app-store-compliance) | 11k | | 避免 App Store 和 Google Play 拒审的手册，128 种拒审模式和修复 |
-| 13 | [opensre](https://github.com/Tracer-Cloud/opensre) | 18k | 工程 | CI/CD 可靠性维护 agent，流水线挂了自己排查 |
-| 14 | [AFFiNE](https://github.com/toeverything/AFFiNE) | 82k | | 知识库，Notion 加 Miro 的替代 |
-| 15 | [Ghost-Downloader-3](https://github.com/XiaoYouChR/Ghost-Downloader-3) | 24k | | 下载器，中文项目 |
-| 16 | [autoclip](https://github.com/zhouxiaoka/autoclip) | 21k | | 开源 OpusClip 替代，长视频一键剪成带字幕的短视频 |
+| 排名 | 项目 | 星数 | 今日新增 | 标签（编辑） | 是什么 |
+|---:|---|---:|---:|---|---|
+| 1 | [Strata](https://github.com/Niko1221/Strata) | 55,085 | +1,170 | 工程 | 在个人电脑上运行模型，供桌面聊天或编码工具调用。 |
+| 2 | [bitcoin](https://github.com/bitcoin/bitcoin) | 91,901 | +276 | 工程 | Bitcoin Core 的开发仓库，维护运行和验证比特币节点的软件。 |
+| 3 | [openworker](https://github.com/andrewyng/openworker) | 21,692 | +427 | 工程 | 在指定权限下整理本地文件、处理桌面任务的助手。 |
+| 4 | [oMLX](https://github.com/jundot/omlx) | 24,863 | +306 | 工程 | 用 Apple Silicon 设备提供模型推理服务，用批处理和 SSD 缓存处理请求。 |
+| 5 | [basalt](https://github.com/jesdga95/basalt) | 3,671 | +304 | 工程 | 针对 NVIDIA Blackwell 显卡优化的本地推理引擎。 |
+| 6 | [Infisical](https://github.com/Infisical/infisical) | 32,780 | +702 | 工程 | 集中管理应用密钥、证书和访问权限，避免各服务各存一份凭据。 |
+| 7 | [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | 61,532 | +405 | 工程 | 让编码助手通过 Chrome DevTools 查看浏览器里实际发生了什么。 |
+| 8 | [icm-architect](https://github.com/RinDig/icm-architect) | 7,744 | +2,723 | 工程 | 把工作流程整理成助手可使用的文件夹结构，也能重整已有目录。 |
+| 9 | [Unsloth](https://github.com/unslothai/unsloth) | 81,842 | +476 | 工程 | 用本地图形界面运行或训练语言模型和图像模型。 |
+| 10 | [OpenUI](https://github.com/thesysdev/openui) | 19,825 | +1,056 | 设计 | 将模型的流式回答显示为应用预定义的界面组件。 |
+| 11 | [wacrm](https://github.com/ArnasDon/wacrm) | 3,738 | +357 | 副业 | 可自托管的 WhatsApp 客户管理模板，用于整理客户沟通。 |
+| 12 | [Decepticon](https://github.com/BitterSecurity/Decepticon) | 8,109 | +73 | 工程 | 面向红队评估的安全研究项目。此处仅记录排行。 |
 
 ## 三、GitHub 周榜
 
-来源：GitHub Trending 页面（`since=weekly`）。条目和顺序照 GitHub 原样，带排名。
+[GitHub Trending 周榜](https://github.com/trending?since=weekly)原序全量。期数表示本地累计多少次采样见到该项目上周榜，不是连续周数。标签是编辑标注，不影响排名。
 
-| 排名 | 项目 | 星数 | 本周 | 标签 | 是什么 |
-|---|---|---|---|---|---|
-| 1 | [plannotator](https://github.com/backnotprop/plannotator) | 16k | +1.2k | | agent 工作台：规划、标注、评审代码，反馈一键发回 agent |
-| 2 | [stitch-skills](https://github.com/google-labs-code/stitch-skills) | 16k | +2.9k | | Google 官方 Agent Skills 库 |
-| 3 | [modern-web-guidance-src](https://github.com/GoogleChrome/modern-web-guidance-src) | 13k | +1.3k | | 让编码 agent 用上最新的 Web 最佳实践 |
-| 4 | [nod](https://github.com/n8n-io/nod) | 6.6k | +2.7k | | n8n 出品的个人 agent，自带一台电脑：追发票、取消试用订阅 |
-| 5 | [open-code-review](https://github.com/alibaba/open-code-review) | 58k | +1.5k | 工程 | 阿里代码评审，规则引擎加 LLM |
-| 6 | [last30days-skill](https://github.com/mvanhorn/last30days-skill) | 80k | +4.6k | | 跨平台调研任意主题，合成有据摘要 |
-| 7 | [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | 60k | +933 | | 让编码 agent 操作 Chrome DevTools |
-| 8 | [claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) | 9.7k | +1.1k | 投资 | 交易员技能包：行情分析、技术图表、选股器 |
-| 9 | [ag-ui](https://github.com/ag-ui-protocol/ag-ui) | 23k | +753 | | Agent 与前端应用的交互协议 |
-| 10 | [astryx](https://github.com/meta/astryx) | 35k | +1.4k | 设计 | Meta 开源设计系统，agent 可直接用 |
-| 11 | [HermesEnabler](https://github.com/pookjw/HermesEnabler) | 2.8k | +248 | | 在任意 Apple Watch 上启用 Hermès 表盘 |
-| 12 | [sure](https://github.com/we-promise/sure) | 19k | +929 | 投资 | 个人记账应用 |
-| 13 | [obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | 56k | +2.2k | | Obsidian 官方：教 agent 用 Obsidian 和 Markdown |
-| 14 | [univer](https://github.com/dream-num/univer) | 33k | +675 | | AI 办公 SDK：编辑、计算、协作 |
-| 15 | [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | 14k | +2.6k | | 给 agent 的本地视频剪辑，41 个 FFmpeg 工具 |
-| 16 | [artex-global](https://github.com/jiwoochris/artex-global) | 5.8k | +658 | | LLM 多智能体渗透测试框架的全球版，四语可切，仅限授权防御用途 |
-
-artex-global 本期新进周榜，已核实：Go、AGPL-3.0、4,322 个 fork，topics 全是防御检测方向。13 个项目已连续在榜 62 期，nod 和 obsidian-skills 在榜 28 期。
+| 排名 | 项目 | 星数 | 本周新增 | 标签（编辑） | 是什么 |
+|---:|---|---:|---:|---|---|
+| 1 | [formal-math](https://github.com/anthropics/formal-math) | 2,173 | +949 | 工程 | 一组可按项目核验的 Lean 4 数学证明，不是通用解题器。 |
+| 2 | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 136,239 | +5,939 | 设计 | 把品牌设计系统整理成 DESIGN.md，供制作界面时参考。 |
+| 3 | [heretic](https://github.com/p-e-w/heretic) | 46,153 | +2,057 | 工程 | 无需再训练即可研究语言模型回答行为变化的工具。 |
+| 4 | [last30days-skill](https://github.com/mvanhorn/last30days-skill) | 81,626 | +4,233 | 工程 | 跨多个平台整理近期公开讨论，生成可回查来源的调研摘要。累计在榜 64 期。 |
+| 5 | [autoclip](https://github.com/zhouxiaoka/autoclip) | 22,841 | +4,162 | 设计 | 把长视频剪成带字幕的短片，供作者挑选、发布。 |
+| 6 | [Orca](https://github.com/stablyai/orca) | 161,671 | +15,240 | 工程 | 用自己的编码助手并行处理任务，在工作区中查看结果、介入或评审。 |
+| 7 | [OpenUI](https://github.com/thesysdev/openui) | 19,827 | +3,232 | 设计 | 在对话界面中直接展示结果组件，而不是只输出文字。 |
+| 8 | [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | 36,071 | +7,983 | 工程 | 面向软件安全研究的技能集合。此处仅记录排行。 |
+| 9 | [CrossDesk](https://github.com/kunkundi/crossdesk) | 12,223 | +2,822 | 工程 | 跨平台远程桌面软件，也可通过浏览器访问自己的电脑。 |
+| 10 | [diagram-design](https://github.com/cathrynlavery/diagram-design) | 80,086 | +4,658 | 设计 | 把说明材料做成可单独打开的 HTML 和 SVG 图解。 |
+| 11 | [superpowers](https://github.com/obra/superpowers) | 334,127 | +5,642 | 工程 | 给编码助手一套开发流程，把任务分成计划、实施和检查。 |
+| 12 | [qm](https://github.com/yc-software/qm) | 16,461 | +405 | 工程 | 让团队成员在同一工作环境里使用和协作管理助手。 |
+| 13 | [plugins](https://github.com/cursor/plugins) | 22,194 | +1,798 | 工程 | Cursor 插件规范与示例，供开发者打包编辑器扩展。 |
+| 14 | [bitcoin](https://github.com/bitcoin/bitcoin) | 91,901 | +724 | 工程 | Bitcoin Core 节点软件的开发仓库。 |
+| 15 | [stitch-skills](https://github.com/google-labs-code/stitch-skills) | 17,066 | +2,853 | 设计 | 让助手配合 Stitch 处理界面设计任务的技能库。累计在榜 64 期。 |
 
 ## 四、季榜
 
-GitHub 没有官方季榜。下面是我用 GitHub Search API 查的「近 90 天内新建、star 最多的 30 个仓库」，按 star 数排序，带排名。
+GitHub 没有官方季榜。以下是用 GitHub Search API 查得的近 90 天内新建、star 最多的 30 个仓库，按总星数排序，不是按季内新增星数排序。各来源独立抓取，同一项目星数可能略有差别。
 
-| 排名 | 项目 | 星数 | 建于 | 标签 | 是什么 |
-|---|---|---|---|---|---|
-| 1 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 93k | 09-24 | | dsh 插件，免登录免 API key 用 DeepSeek、Kimi 前沿模型 |
-| 2 | [photocraft](https://github.com/storytold/photocraft) | 83k | 09-30 | | 纯 Rust 写的照片编辑器 |
-| 3 | [HowToLiveBetter](https://github.com/eternity4719/HowToLiveBetter) | 78k | 09-07 | 求职/投资 | 中文人生理财指南，每条带证据等级和出处 |
-| 4 | [cleanyourtv](https://github.com/Gathin23/cleanyourtv) | 63k | 10-17 | | 给 Android TV 去预装软件，换成 Apple TV 风格桌面 |
-| 5 | [Strata](https://github.com/Niko1221/Strata) | 50k | 09-24 | | 消费级显卡一键本地跑 Qwen3.8，提供 OpenAI 兼容 API |
-| 6 | [craft-anything](https://github.com/storytold/craft-anything) | 48k | 10-31 | | 教你理解任意软件的原理并自己造一个 |
-| 7 | [magpie](https://github.com/yetone/magpie) | 45k | 09-23 | | 把你付过费的多个模型订阅池化共用 |
-| 8 | [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | 37k | 10-25 | | 手机本机跑 DeepSeek Harness，也能遥控电脑 |
-| 9 | [laya](https://github.com/NandhaKishorM/laya) | 36k | 09-18 | | 单次前向做选择、打分、是非判断的决策引擎 |
-| 10 | [Filee](https://github.com/KnifeLemon/Filee) | 33k | 09-29 | | 离线转换 263 种文件格式，拖拽即用 |
-| 11 | [ARTEX](https://github.com/BaaRai/ARTEX) | 31k | 10-08 | | AI 自主渗透测试，自托管，不绑定模型 |
-| 12 | [anatomy](https://github.com/wheresryan22/anatomy) | 30k | 10-08 | | agent 技能：生成机器和复杂系统的交互式等距图解 |
-| 13 | [DeepInfer](https://github.com/deepseek-ai/DeepInfer) | 28k | 10-16 | | DeepSeek 官方大规模推理框架 |
-| 14 | [harness2](https://github.com/google-research/harness2) | 27k | 10-06 | | Google 项目，无描述 |
-| 15 | [unslop](https://github.com/heydamir/unslop) | 25k | 10-29 | 设计 | 把已生成的 AI 味界面改造成设计过的样子 |
-| 16 | [dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) | 25k | 10-31 | | DeepSeek 自主 agent 系统原型 |
-| 17 | [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 25k | 09-26 | | Claude Code 代码做片的风格工具箱，99 种现成风格 |
-| 18 | [jev-ultrafast](https://github.com/browser-use/jev-ultrafast) | 25k | 09-16 | | 主打最快最便宜的网页 agent |
-| 19 | [elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | 25k | 09-13 | | Google 开源插件，用 agent 设计和评审软件 |
-| 20 | [DroidDeck](https://github.com/Droid-Deck/DroidDeck) | 23k | 09-24 | | 把 SteamOS 的体验带到 Android |
-| 21 | [pdfcraft](https://github.com/storytold/pdfcraft) | 22k | 09-30 | | 纯 Rust 写的 PDF 阅读器和编辑器 |
-| 22 | [gpu-unlock](https://github.com/Zagitta/gpu-unlock) | 22k | 10-18 | | 解锁 GeForce 20、30、40 系的 AI 算力，最高翻倍 |
-| 23 | [misterdownloadmanager](https://github.com/anefzaoui/misterdownloadmanager) | 21k | 10-29 | | 纯 Rust 写的下载管理器 |
-| 24 | [solidcraft](https://github.com/tangency-labs/solidcraft) | 20k | 10-07 | | 纯 Rust 参数化 3D CAD，支持 MCP 自动化 |
-| 25 | [filmcraft](https://github.com/storytold/filmcraft) | 19k | 09-30 | | 纯 Rust 写的非线性视频编辑器 |
-| 26 | [Compositor](https://github.com/robbietilton/Compositor) | 19k | 09-16 | | Mac 上的 Photoshop 替代 |
-| 27 | [wordcraft](https://github.com/storytold/wordcraft) | 19k | 10-07 | | 纯 Rust 写的字处理器 |
-| 28 | [math](https://github.com/openai/math) | 19k | 10-06 | | OpenAI 的 Lean 项目，无描述 |
-| 29 | [nxnative](https://github.com/seedds/nxnative) | 17k | 10-13 | | 让 Switch 游戏原生跑在 iPhone、iPad、Mac 上 |
-| 30 | [awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos) | 17k | 09-27 | | Claude Opus 5.5 做的爆款视频合集，附 prompt |
+| 排名 | 项目 | 星数 | 创建日期 | 标签（编辑） | 是什么 |
+|---:|---|---:|---|---|---|
+| 1 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 95,476 | 2026-09-24 | 工程 | 在 dsh 中调用第三方模型的插件；本报告未核验服务授权或额度。 |
+| 2 | [photocraft](https://github.com/storytold/photocraft) | 83,420 | 2026-09-30 | 设计 | 用 Rust 编写的照片编辑器，可直接修图。 |
+| 3 | [cleanyourtv](https://github.com/Gathin23/cleanyourtv) | 63,611 | 2026-10-17 | 工程 | 通过 Wi-Fi 整理 Android TV 预装应用和主屏。 |
+| 4 | [Strata](https://github.com/Niko1221/Strata) | 55,089 | 2026-09-24 | 工程 | 把个人电脑变成可供聊天或编码工具调用的本地模型服务。 |
+| 5 | [craft-anything](https://github.com/storytold/craft-anything) | 49,769 | 2026-10-31 | 工程 | 帮开发者理解软件如何工作，并尝试编写自己的实现。 |
+| 6 | [magpie](https://github.com/yetone/magpie) | 46,439 | 2026-09-23 | 工程 | 将已有的多个模型订阅接到同一个调用入口。 |
+| 7 | [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | 39,874 | 2026-10-25 | 工程 | 在手机上使用 DeepSeek Harness 或连接电脑上的会话。 |
+| 8 | [laya](https://github.com/NandhaKishorM/laya) | 36,220 | 2026-09-18 | 工程 | 把文本判断转成选项、分数或是非值，而不是生成一段自由文本。 |
+| 9 | [Filee](https://github.com/KnifeLemon/Filee) | 34,450 | 2026-09-29 | 工程 | 拖入文件即可在本机转换格式，不用上传到转换网站。 |
+| 10 | [ARTEX](https://github.com/BaaRai/ARTEX) | 33,690 | 2026-10-08 | 工程 | 面向安全评估的研究平台。此处仅记录排行。 |
+| 11 | [anatomy](https://github.com/wheresryan22/anatomy) | 30,689 | 2026-10-08 | 设计 | 把机器或复杂系统画成可交互的等距示意图。 |
+| 12 | [DeepInfer](https://github.com/deepseek-ai/DeepInfer) | 27,857 | 2026-10-16 | 工程 | 为大规模部署 DeepSeek 模型提供推理框架。 |
+| 13 | [harness2](https://github.com/google-research/harness2) | 27,346 | 2026-10-06 | 工程 | 不改模型权重，通过任务反馈调整助手的提示、工具与执行方式。 |
+| 14 | [unslop](https://github.com/heydamir/unslop) | 27,103 | 2026-10-29 | 设计 | 针对已生成的界面做视觉修改，减少千篇一律的布局。 |
+| 15 | [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 26,525 | 2026-09-26 | 设计 | 用风格提示和样片指导编码助手制作短片。 |
+| 16 | [elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | 25,633 | 2026-09-13 | 工程 | 让助手参与软件设计并评审方案的插件。 |
+| 17 | [dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) | 25,249 | 2026-10-31 | 工程 | 用于研究助手如何自主完成多步任务的原型系统。 |
+| 18 | [jev-ultrafast](https://github.com/browser-use/jev-ultrafast) | 24,884 | 2026-09-16 | 工程 | 让助手操作网页、处理浏览器任务。 |
+| 19 | [DroidDeck](https://github.com/Droid-Deck/DroidDeck) | 23,751 | 2026-09-24 | 设计 | 在 Android 设备上提供类似 SteamOS 的游戏界面。 |
+| 20 | [pdfcraft](https://github.com/storytold/pdfcraft) | 22,687 | 2026-09-30 | 工程 | 读取和编辑 PDF 文件的 Rust 应用。 |
+| 21 | [gpu-unlock](https://github.com/Zagitta/gpu-unlock) | 22,094 | 2026-10-18 | 工程 | 为部分 GeForce 显卡调整张量运算限制的底层工具；未实测性能。 |
+| 22 | [misterdownloadmanager](https://github.com/anefzaoui/misterdownloadmanager) | 22,033 | 2026-10-29 | 工程 | 在 Windows、macOS 和 Linux 上管理文件下载。 |
+| 23 | [solidcraft](https://github.com/tangency-labs/solidcraft) | 20,234 | 2026-10-07 | 工程 | 纯 Rust 编写的参数化三维 CAD 应用，支持桌面、网页和 MCP 自动化。 |
+| 24 | [filmcraft](https://github.com/storytold/filmcraft) | 19,591 | 2026-09-30 | 设计 | 纯 Rust 编写的非线性视频编辑器。 |
+| 25 | [Compositor](https://github.com/robbietilton/Compositor) | 19,062 | 2026-09-16 | 设计 | macOS 上的图像编辑应用，定位为 Photoshop 替代品。 |
+| 26 | [wordcraft](https://github.com/storytold/wordcraft) | 19,051 | 2026-10-07 | 工程 | 纯 Rust 编写的文字处理软件。 |
+| 27 | [math](https://github.com/openai/math) | 19,024 | 2026-10-06 | 工程 | OpenAI 的数学相关公开仓库，暂无描述。 |
+| 28 | [agent_skills](https://github.com/janestreet/agent_skills) | 17,404 | 2026-11-03 | 工程 | Jane Street 公开的助手技能集，按任务拆分使用。 |
+| 29 | [nxnative](https://github.com/seedds/nxnative) | 17,381 | 2026-10-13 | 工程 | 探索 Switch 游戏在苹果设备上原生运行的兼容项目。 |
+| 30 | [awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos) | 17,288 | 2026-09-27 | 设计 | 把生成的视频与对应提示词配对，供创作者对照学习。 |
 
 ## 五、年榜
 
-GitHub 没有官方年榜。下面是我用 GitHub Search API 查的「近 365 天内新建、star 最多的 30 个仓库」，按 star 数排序，带排名。
+GitHub 没有官方年榜。以下是用 GitHub Search API 查得的近 365 天内新建、star 最多的 30 个仓库，按总星数排序，不是按年内新增星数排序。
 
-| 排名 | 项目 | 星数 | 建于 | 标签 | 是什么 |
-|---|---|---|---|---|---|
-| 1 | [rea](https://github.com/morluto/rea) | 488k | 04-14 | | 用 agent 逆向任意软件，从行为到原生二进制 |
-| 2 | [mattpocock/skills](https://github.com/mattpocock/skills) | 338k | 02-03 | | Matt Pocock 开源的工程师技能集 |
-| 3 | [ECC](https://github.com/affaan-m/ECC) | 315k | 01-18 | | agent harness 性能优化：技能、记忆、安全 |
-| 4 | [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | 290k | 08-13 | | DeepSeek Harness，一切皆插件 |
-| 5 | [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | 238k | 01-27 | | 把 Karpathy 对 LLM 编码缺陷的观察做成一份 CLAUDE.md |
-| 6 | [ponytail](https://github.com/DietrichGebert/ponytail) | 204k | 06-12 | | 让 agent 像最懒的资深开发那样思考（你在用） |
-| 7 | [claw-code](https://github.com/ultraworkers/claw-code) | 195k | 03-31 | | agent 自己管理的 Rust 博物馆展品 |
-| 8 | [graphify](https://github.com/Graphify-Labs/graphify) | 156k | 04-03 | | 把代码库、文档、SQL、PDF 变成可查询的知识图谱 |
-| 9 | [orca](https://github.com/stablyai/orca) | 152k | 03-17 | | 用你自己的订阅跑一队 bot（你在用） |
-| 10 | [gstack](https://github.com/garrytan/gstack) | 143k | 03-11 | | Garry Tan 的 Claude Code 配置：评审、QA、发布等工具 |
-| 11 | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 132k | 03-31 | 设计 | 各大品牌设计系统的 DESIGN.md 分析合集 |
-| 12 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | 125k | 02-19 | 设计 | 给 agent 品味，配参考图和浏览器实测 |
-| 13 | [caveman](https://github.com/JuliusBrussee/caveman) | 125k | 04-04 | | 省词技能加本地代理，回答更短（你在用） |
-| 14 | [agent-skills](https://github.com/addyosmani/agent-skills) | 122k | 02-15 | | 生产级工程技能 |
-| 15 | [VoiceStudio](https://github.com/debpalash/VoiceStudio) | 122k | 04-09 | | 完全本地的 ElevenLabs 替代 |
-| 16 | [paperclip](https://github.com/paperclipai/paperclip) | 119k | 03-02 | | 管理工作中用的 agent 的应用 |
-| 17 | [Agent-Reach](https://github.com/Panniantong/Agent-Reach) | 117k | 02-24 | | 让 agent 读到全互联网，含 B 站和小红书 |
-| 18 | [open-design](https://github.com/nexu-io/open-design) | 111k | 04-28 | 设计 | 本地优先的协作 AI 设计工作台 |
-| 19 | [archify](https://github.com/tt-a1i/archify) | 103k | 04-15 | | 把想法、计划、代码库变成交互式图表 |
-| 20 | [autoresearch](https://github.com/karpathy/autoresearch) | 101k | 03-06 | | Karpathy：agent 在单 GPU 上自动跑 nanochat 训练研究 |
-| 21 | [odysseus](https://github.com/odysseus-dev/odysseus) | 96k | 05-31 | | 自托管 AI 工作区 |
-| 22 | [hyperframes](https://github.com/heygen-com/hyperframes) | 95k | 03-10 | | HeyGen 开源视频编辑 |
-| 23 | [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | 95k | 03-15 | | 把代码变成可探索的交互式知识图谱 |
-| 24 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 93k | 09-24 | | dsh 插件，免登录用前沿模型 |
-| 25 | [OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 92k | 02-13 | | 免费 AI 网关：一个端点接 375 家供应商 |
-| 26 | [worldmonitor](https://github.com/koala73/worldmonitor) | 91k | 01-08 | | 开源实时全球情报仪表盘 |
-| 27 | [rtk](https://github.com/rtk-ai/rtk) | 89k | 01-22 | | 命令行代理，常见开发命令省 60% 到 90% token |
-| 28 | [t3code](https://github.com/pingdotgg/t3code) | 88k | 02-08 | 工程 | 手机远程控制 Claude Code |
-| 29 | [career-ops](https://github.com/career-ops-hq/career-ops) | 86k | 04-04 | 求职 | AI 求职 agent：扫职位板、按简历给岗位打分 |
-| 30 | [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | 85k | 03-29 | | 开源 agentic 视频制作系统 |
-
----
-
-2026-12-04。日榜、周榜来源是 GitHub Trending 页面，条目和顺序未改动。
+| 排名 | 项目 | 星数 | 创建日期 | 标签（编辑） | 是什么 |
+|---:|---|---:|---|---|---|
+| 1 | [rea](https://github.com/morluto/rea) | 491,858 | 2026-04-14 | 工程 | 从应用行为到原生二进制的逆向分析工具。 |
+| 2 | [skills](https://github.com/mattpocock/skills) | 341,559 | 2026-02-03 | 工程 | 把日常软件工程任务打包成可复用的编码助手技能。 |
+| 3 | [ECC](https://github.com/affaan-m/ECC) | 317,900 | 2026-01-18 | 工程 | 为编码助手配置习惯、记忆与检查机制，避免每个项目重复设置。 |
+| 4 | [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | 291,750 | 2026-08-13 | 工程 | DeepSeek 的助手运行时，通过插件组装能力。 |
+| 5 | [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | 239,068 | 2026-01-27 | 工程 | 一份 CLAUDE.md，把常见编码误区转成助手指令。 |
+| 6 | [ponytail](https://github.com/DietrichGebert/ponytail) | 206,207 | 2026-06-12 | 工程 | 让编码助手找最小可用改动、少写不必要的代码。 |
+| 7 | [claw-code](https://github.com/ultraworkers/claw-code) | 194,629 | 2026-03-31 | 工程 | Rust 编写的命令行助手运行时公开实现。 |
+| 8 | [Orca](https://github.com/stablyai/orca) | 161,671 | 2026-03-17 | 工程 | 管理多个编码助手的工作区，查看与评审各自的产出。 |
+| 9 | [graphify](https://github.com/Graphify-Labs/graphify) | 157,960 | 2026-04-03 | 工程 | 把代码、文档和数据库模式转成可查询的知识图谱。 |
+| 10 | [gstack](https://github.com/garrytan/gstack) | 142,760 | 2026-03-11 | 工程 | 给编码助手的交付流程加上评审、QA 和变更证据。 |
+| 11 | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 136,239 | 2026-03-31 | 设计 | 把品牌设计系统整理成项目可参考的 DESIGN.md 集合。 |
+| 12 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | 126,545 | 2026-02-19 | 设计 | 用参考图和浏览器检查引导助手的网页设计决策。 |
+| 13 | [caveman](https://github.com/JuliusBrussee/caveman) | 125,322 | 2026-04-04 | 工程 | 缩短助手回复和工具输出，同时保留原文可恢复。 |
+| 14 | [agent-skills](https://github.com/addyosmani/agent-skills) | 123,158 | 2026-02-15 | 工程 | 把软件开发实践打包成可复用的编码助手技能。 |
+| 15 | [paperclip](https://github.com/paperclipai/paperclip) | 120,082 | 2026-03-02 | 工程 | 管理多个助手及其工作分配的应用。 |
+| 16 | [Agent-Reach](https://github.com/Panniantong/Agent-Reach) | 117,734 | 2026-02-24 | 工程 | 给助手一套跨平台读取和搜索公开内容的连接器。 |
+| 17 | [open-design](https://github.com/nexu-io/open-design) | 111,362 | 2026-04-28 | 设计 | 本地优先的协作设计工作区，覆盖原型、网页和演示。 |
+| 18 | [archify](https://github.com/tt-a1i/archify) | 104,769 | 2026-04-15 | 设计 | 把计划或代码结构转成交互式图解，用于讲解设计。 |
+| 19 | [autoresearch](https://github.com/karpathy/autoresearch) | 101,544 | 2026-03-06 | 工程 | 用助手在单 GPU 上自动跑 nanochat 训练实验。 |
+| 20 | [hyperframes](https://github.com/heygen-com/hyperframes) | 96,849 | 2026-03-10 | 设计 | 用 HTML 组织素材并渲染成 MP4 的视频编辑方式。 |
+| 21 | [odysseus](https://github.com/odysseus-dev/odysseus) | 96,176 | 2026-05-31 | 工程 | 自托管的 AI 工作区，集中放入常用工具。 |
+| 22 | [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | 95,709 | 2026-03-15 | 工程 | 把代码关系转成可探索、可提问的交互式知识图谱。 |
+| 23 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 95,476 | 2026-09-24 | 工程 | 在 dsh 中调用第三方模型的插件；服务条款与额度未核验。 |
+| 24 | [OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 92,690 | 2026-02-13 | 工程 | 经一个 OpenAI 兼容端点路由模型请求，按额度切换供应商。 |
+| 25 | [t3code](https://github.com/pingdotgg/t3code) | 91,638 | 2026-02-08 | 工程 | 从手机或另一台电脑监控和控制编码助手会话。 |
+| 26 | [worldmonitor](https://github.com/koala73/worldmonitor) | 91,573 | 2026-01-08 | 工程 | 把全球实时事件汇成一个仪表盘，并提供 API 供应用调用。 |
+| 27 | [rtk](https://github.com/rtk-ai/rtk) | 88,997 | 2026-01-22 | 工程 | 压缩常见开发命令输出，让助手读更少的文本。 |
+| 28 | [career-ops](https://github.com/career-ops-hq/career-ops) | 87,003 | 2026-04-04 | 求职 | 投递前把职位与简历逐条比对打分，再定制投递材料。 |
+| 29 | [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | 86,019 | 2026-03-29 | 设计 | 让助手组织素材和制作步骤，形成完整视频项目。 |
+| 30 | [photocraft](https://github.com/storytold/photocraft) | 83,420 | 2026-09-30 | 设计 | Rust 编写的照片编辑器，可直接修图。 |

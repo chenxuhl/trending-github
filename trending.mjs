@@ -149,7 +149,8 @@ function isScamware(r) {
   // 空壳推广仓库（2026-12-03 核实：「CoreGold 虚拟卡引擎」连续多期占精华榜首，实际整个仓库只有一个 README，
   // 无代码，README 里是带推荐码的注册链接）。判定：没有语言 + 体积 <= 10KB + 0 fork。
   // GitHub 搜索 API 的 size 单位是 KB；trending 页不提供该字段，所以只对 Search API 来源生效。
-  if (r.size !== undefined && r.size <= 10 && !r.lang && r.forks === 0) return true;
+  // 2026-12-08：同一广告换新仓库名再来，带 1 个 fork 漏网；fork 可以刷，所以放宽到 <=1。
+  if (r.size !== undefined && r.size <= 10 && !r.lang && r.forks <= 1) return true;
   // 仓库名本身是某产品的推广文案后缀，且无 fork 无 license
   if (/-(pass|promo|coupon|deal)s?$/i.test(name) && r.forks === 0 && !r.license) return true;
   if (/\b(premium|crack|cracked|portable|keygen|activator|license[- ]key|full[- ]version|mev[- ]x64)\b/i.test(name)
@@ -476,6 +477,7 @@ if (args.selftest) {
   // 2026-12-03：空壳推广仓库——只有 README、无代码、带推荐码链接
   console.assert(isScamware({ repo: 'tankfnmb-droid/CoreGold---Virtual-Card-Engine', desc: '专为独立开发者打造的虚拟信用卡管理中枢。', lang: null, size: 5, forks: 0, license: null, topics: ['coregold', 'saas', 'vcc'] }), 'README-only promo repo');
   console.assert(isScamware({ repo: 'dsolobalani-bot/-coregold-saas-pass', desc: '玩转海外 SaaS 试用：用 CoreGold 虚拟卡卡死所有流氓扣费', lang: null, size: 3, forks: 0, license: null, topics: ['ai', 'canva', 'coregold', 'saas'] }), 'promo suffix repo');
+  console.assert(isScamware({ repo: 'MarchelloBruckman875170/virtual-card-usdt-cross-border-ai-ecommerce-saas-applepay', desc: '面向 2026 跨境电商独立站与 AI 自动化选品/客服/广告投放团队，剖析 Shopify/Stripe 海外生态多店铺与多 AI 工具矩阵的支付防关联痛点，提供 CoreGold 商业虚拟卡（VCC）+ Apple Pay 硬件级防关联方案。', lang: null, size: 4, forks: 1, license: null, topics: ['applepay', 'coregold', 'saas', 'ustd'] }), 'README-only promo repo with 1 farmed fork');
   // 反例：真项目有代码体积，不误杀
   console.assert(!isScamware({ repo: 'simonro/edge-scanner', desc: 'Real-time intraday stock scanner for US equities with a browser dashboard', lang: 'Python', size: 3975, forks: 65, license: 'MIT', topics: ['alpaca', 'day-trading', 'finance'] }), 'real repo with code not flagged');
   console.assert(!isScamware({ repo: 'sherotree/free-backlink-sources', desc: 'Free backlink sources for SEO', lang: 'TypeScript', size: 40, forks: 0, license: null, topics: ['seo', 'backlinks'] }), 'small repo with a language not flagged');

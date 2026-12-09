@@ -9,7 +9,8 @@ trending.mjs          # 抓取 + 解析 + 打分（无依赖，Node 18+）
 README.md             # 对外说明（GitHub 首页）
 AGENTS.md             # 本文件：项目规则
 CLAUDE.md             # 单行引用 @AGENTS.md
-.claude/skills/       # /trending 技能：报告流程 + 用户偏好
+.agents/skills/       # /trending 技能源文件（Agent Skills 标准位置，报告流程 + 用户偏好）
+.claude/skills/       # 指向 .agents/skills/trending 的 symlink（Claude Code 只认 .claude/skills/）
 data/                 # 状态（脚本自建，不入 git）
   seeds.json          #   种子清单：你在用的 repo、关注的作者/topic
   seen.json           #   上期榜单集合，算「本期新增」用
@@ -22,7 +23,9 @@ reports/              # 产物
 
 ## 日常执行
 
-跑完整流程（抓取 + 中文报告）用 `/trending`（流程与文风规则都在 `.claude/skills/trending/SKILL.md`）。
+跑完整流程（抓取 + 中文报告）用 `/trending`（Claude Code）或 `/skill:trending`（pi）。
+
+skill 是项目级、跨 harness 的：源文件在 Agent Skills 标准位置 `.agents/skills/trending/SKILL.md`，pi 与其他遵循该标准的 harness 原生发现；`.claude/skills/trending` 是指向它的 symlink（Claude Code 只认 `.claude/skills/`）。改动 skill 只改源文件，两边同时生效。不支持 skill 机制的 harness（如 Codex）读本文件获知流程，按 SKILL.md 执行即可。
 
 ```bash
 node trending.mjs              # 抓取三榜+早期机会+种子信号+自建清单，输出 reports/raw.md
@@ -31,6 +34,7 @@ node trending.mjs --selftest   # 离线自检：解析器/打分/去重断言，
 
 ## 排查
 
+- `fetch failed` / github.com 直连超时 → 走本机代理：`scutil --proxy` 查端口（2026-12 为 8118），`NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://127.0.0.1:<port> HTTP_PROXY=… NO_PROXY=api.github.com node trending.mjs`（api.github.com 可直连，走代理更慢）
 - star 数异常 → GitHub 改 HTML：跑 `--selftest`，修 `parseTrending` 正则
 - 种子信号为空 → `gh auth token` 失效（认证限流 30 req/min）
 - 早期机会为空 → 检查 `data/seeds.json` 的 topic 词是否还有效

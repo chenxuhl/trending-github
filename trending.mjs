@@ -151,6 +151,12 @@ function isScamware(r) {
   // GitHub 搜索 API 的 size 单位是 KB；trending 页不提供该字段，所以只对 Search API 来源生效。
   // 2026-12-08：同一广告换新仓库名再来，带 1 个 fork 漏网；fork 可以刷，所以放宽到 <=1。
   if (r.size !== undefined && r.size <= 10 && !r.lang && r.forks <= 1) return true;
+  // 刷星工场克隆（2026-12-10 实测：三个 12-05 同日新建的 Windows 加密货币应用（ai-crypto-signals、
+  // crypto-grid-bot、crypto-portfolio-tracker），forks 全是 87，体积 ~100KB，无语言，README 徽章指向
+  // 别人的仓库（nordbyte/...）。判定：无语言 + 体积 <= 200KB + 新建 <= 14 天 + fork >= 5——
+  // 空壳仓库两周内被 fork 5 次以上只能靠互刷。
+  if (r.size !== undefined && r.size <= 200 && !r.lang && r.forks >= 5
+      && r.created && Date.now() - new Date(r.created) < 14 * 864e5) return true;
   // 仓库名本身是某产品的推广文案后缀，且无 fork 无 license
   if (/-(pass|promo|coupon|deal)s?$/i.test(name) && r.forks === 0 && !r.license) return true;
   if (/\b(premium|crack|cracked|portable|keygen|activator|license[- ]key|full[- ]version|mev[- ]x64)\b/i.test(name)
@@ -478,6 +484,11 @@ if (args.selftest) {
   console.assert(isScamware({ repo: 'tankfnmb-droid/CoreGold---Virtual-Card-Engine', desc: '专为独立开发者打造的虚拟信用卡管理中枢。', lang: null, size: 5, forks: 0, license: null, topics: ['coregold', 'saas', 'vcc'] }), 'README-only promo repo');
   console.assert(isScamware({ repo: 'dsolobalani-bot/-coregold-saas-pass', desc: '玩转海外 SaaS 试用：用 CoreGold 虚拟卡卡死所有流氓扣费', lang: null, size: 3, forks: 0, license: null, topics: ['ai', 'canva', 'coregold', 'saas'] }), 'promo suffix repo');
   console.assert(isScamware({ repo: 'MarchelloBruckman875170/virtual-card-usdt-cross-border-ai-ecommerce-saas-applepay', desc: '面向 2026 跨境电商独立站与 AI 自动化选品/客服/广告投放团队，剖析 Shopify/Stripe 海外生态多店铺与多 AI 工具矩阵的支付防关联痛点，提供 CoreGold 商业虚拟卡（VCC）+ Apple Pay 硬件级防关联方案。', lang: null, size: 4, forks: 1, license: null, topics: ['applepay', 'coregold', 'saas', 'ustd'] }), 'README-only promo repo with 1 farmed fork');
+  // 刷星工场克隆（2026-12-10）：三仓库同日创建、forks 全 87、体积 ~100KB、无语言，字段取自真实 API 返回
+  console.assert(isScamware({ repo: 'Oiltheexemplify/ai-crypto-signals', desc: 'AI crypto signal bot for Windows. Real time entries, take profit and stop loss for BTC, ETH and top altcoins. Works as a desktop app or Telegram bot.', lang: '', size: 103, forks: 87, license: 'MIT', created: new Date(Date.now() - 5 * 864e5).toISOString() }), 'farm-cluster clone: tiny shell, no lang, 87 same-day forks');
+  console.assert(isScamware({ repo: 'ObsidianPacker/crypto-grid-bot', desc: 'Free grid trading bot for Binance, Bybit and OKX. Simple Windows app with backtesting, auto compounding and Telegram alerts. No subscription.', lang: '', size: 119, forks: 87, license: 'MIT', created: new Date(Date.now() - 5 * 864e5).toISOString() }), 'farm-cluster clone #2');
+  console.assert(!isScamware({ repo: 'alice/tiny-new-script', desc: 'A small utility that renames photo files by date.', lang: 'Python', size: 45, forks: 6, license: 'MIT', created: new Date(Date.now() - 5 * 864e5).toISOString() }), 'small new script with a language is not scamware');
+  console.assert(!isScamware({ repo: 'bob/growing-tool', desc: 'CLI that converts CSV invoices into ledger entries.', lang: 'Go', size: 180, forks: 9, license: 'Apache-2.0', created: new Date(Date.now() - 3 * 864e5).toISOString() }), 'small but coded and lang-declared is not scamware');
   // 反例：真项目有代码体积，不误杀
   console.assert(!isScamware({ repo: 'simonro/edge-scanner', desc: 'Real-time intraday stock scanner for US equities with a browser dashboard', lang: 'Python', size: 3975, forks: 65, license: 'MIT', topics: ['alpaca', 'day-trading', 'finance'] }), 'real repo with code not flagged');
   console.assert(!isScamware({ repo: 'sherotree/free-backlink-sources', desc: 'Free backlink sources for SEO', lang: 'TypeScript', size: 40, forks: 0, license: null, topics: ['seo', 'backlinks'] }), 'small repo with a language not flagged');

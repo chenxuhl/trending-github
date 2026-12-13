@@ -21,7 +21,7 @@
 
 | 项目 | 星数 | 新增 | 是什么 | 怎么用 |
 |---|---:|---|---|---|
-| [quant-trading-math](https://github.com/51bodila/quant-trading-math) | 3,680 | 新增 | 量化数学教程：10 级 50 公式配可导入 Python 函数与测试，附面试题（MIT）；4 天 3,680 星增速异常，测试未逐个验证。 | 先跑 pytest 确认通过再读；按级别过公式，求职方向刷面试题。只当学习材料，不当策略来源。 |
+| [quant-trading-math](https://github.com/51bodila/quant-trading-math) | 3,680 | 新增 | 量化数学教程：10 级 50 公式配 Python 函数与测试（MIT）；4 天 3,680 星增速异常，测试未逐个验证。 | 先跑 pytest 确认通过再读；按级别过公式，求职方向刷面试题。只当学习材料，不当策略来源。 |
 | [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 552 |  | 按新闻真实发布时间回测美股，防前视偏差，带 LLM 交易员榜单与冻结历史数据。 | `riskaware backtest` 对比持有与均线策略；抽查一笔交易的新闻时间戳；部分新闻源需另授权。 |
 | [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 633 | 新增 | 本地部署期权终端：持仓 Greeks、风险提醒、模拟盘、新闻与 SEC 文件，中文界面可选（PolyForm 非商用）。 | `./start.sh` 启动，先用样例组合过全部页面；模拟盘跑两周再接实盘；仅自用，不能做成收费服务。 |
 | [tradoor-terminal/tradoor](https://github.com/tradoor-terminal/tradoor) | 535 | 新增 | 浏览器加密交易终端：26 所行情、订单簿热力图、DOM、自写指标与回测（Rust/WASM，AGPL）。 | 官网直接用或自托管；先只读行情，要下单时 API key 用只读权限分步放开。 |

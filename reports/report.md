@@ -1,150 +1,161 @@
-# GitHub Project Radar (2026-12-10)
+# GitHub Project Radar (2026-12-13)
 
-[Chinese edition](report-zh.md)。Verification this period uncovered a star-farm clone cluster: three Windows crypto apps created on the same day (ai-crypto-signals, crypto-grid-bot, crypto-portfolio-tracker) with an identical fork count (87), roughly 100KB in size, no language, and a README badge pointing at someone else's repository. The pattern is now encoded in the script's `isScamware()` with selftest assertions, and this period's data excludes them automatically. A quantitative platform calling itself "TradingView DNA", jastxmarket (2 forks, mostly marketing prose), was not recommended. Six of the daily chart's 12 entries are new; hindsight (agent memory) and context-mode (context slimming) both matter for daily agent work and made the recommendations. Tags are editorial: side business, investing and job search describe use cases; engineering and design describe efficiency directions. Star counts are a crawl snapshot.
+[Chinese edition](report-zh.md). Tags are editorial: side business, investing, and job search describe use cases; engineering and design describe efficiency directions. Star counts are a crawl snapshot.
+
+This round's verification added two new star-farming patterns to the script's exclusion rules: set-and-forget funnel repos (two Ryze-AI-Adgent repositories created within two minutes of each other on the same day, never pushed again, 0 forks, README is a templated funnel header pointing to the owner's paid service) and a zero-fork HTML installer shell (job-search-bot, an off-site one-click install button plus decorative badges); both patterns got selftest assertions per convention. jastxmarket, verified last period as a marketing shell (2 forks), still ranks high among essence candidates this period and remains unrecommended.
 
 ## I. Recommendations
 
-**New** marks first-time recommendations this period.
+**New** marks projects newly entering the recommendations this period.
 
 ### Side business
 
 | Project | Stars | New | What it is | How to use it |
 |---|---:|---|---|---|
-| [contentskills](https://github.com/blotato/contentskills) | 616 |  | A short-video production pipeline inside your coding agent: the agent writes a storyboard and sends a web preview link; you leave notes and approve, and the video renders locally as vertical video. Ships a material library (themes, effects, transitions, sounds), voiceover and scheduling skills. Runs entirely on your machine; nothing is uploaded. | Tell your agent `setup https://github.com/blotato/contentskills`, then open `http://localhost:3000`; needs Node 22+ and FFmpeg, about 2.5GB full (about 1GB lite). Monetization: make Douyin/Reels shorts for local businesses per clip, test-quote 50–100 RMB per clip with one revision; or deploy it whitelabeled for agencies on a monthly fee as the README suggests — the MIT license allows commercial use. |
-| [sellbird](https://github.com/ethanplusai/sellbird) | 9,861 | **New** | An open-source outreach platform that runs on your own machine (formerly Harvey): uses your existing Claude or ChatGPT subscription to find target companies and decision makers, verify emails, write personalized cold emails, send them and handle replies — with per-email approval before anything goes out. AGPL-3.0, Python 3.11+. | Clone, install dependencies (Python 3.11+), connect your own model subscription and sending channel, then trial-run on a 20-person list with per-email approval. Monetization: run cold outreach for yourself or local businesses; mind anti-spam law in target markets, and AGPL requires open-sourcing if you offer it as a modified service. |
+| [contentskills](https://github.com/blotato/contentskills) | 705 |  | A short-video production pipeline inside your coding agent: the agent writes storyboards and posts a preview link; you annotate, and it renders vertical videos locally. Ships a material library, voiceover, and scheduling/posting skills; everything runs locally, materials never uploaded. | Tell your agent `setup https://github.com/blotato/contentskills`, then open `http://localhost:3000`; needs Node 22+ and FFmpeg, full version ~2.5GB (lite ~1GB). Monetization: make Douyin/Reels shorts for local businesses at 50–100 RMB per clip with one revision, or white-label deploy for agencies on a monthly fee — MIT allows commercial use. |
+| [reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) | 1,568 | New | A CLI plus MCP server: give it a website or app-store link and it collects the target's ad-library history, tracking pixels, SEO page templates, organic social, and homepage repositioning, producing a competitor marketing report where every claim cites evidence and unseen areas are listed as unknown; runs on your existing Claude Code or Codex plan, MIT. Note: the maker DansUGC sells UGC clips, and the README promotes that library — the tool itself works standalone. | Run `npx reverse-engineer-marketing <url>` for a first report; sort by ad-library duration first — ads that ran longest are proven hooks. Monetization: deliver reports per-engagement as a marketing consultant, or reverse-engineer a competitor's creatives before launching your own ads. |
+| [boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | 1,048 | New | 32 marketing skills: research, positioning, copy, pages, SEO, AI search, ads, email, and content, each designed to run without paid tools, plus a deep local-business pack; MIT. The author is a practitioner with light self-promotion. | `npx skills add boringmarketer/boring-marketing-skills` into Claude Code/Codex; screen local businesses with the local pack first, then apply the SEO and ads skills to produce proposals. Monetization: monthly marketing retainers for local businesses, with the skill pack as your production tooling. |
+| [app-ideas-from-reddit](https://github.com/theomarsoliman/app-ideas-from-reddit) | 74 | New | An idea list collected from real "someone should build this" Reddit threads, each linking back to the original post; the README body contains 194 ideas (the repo bio says 614 — trust the README), grouped into SaaS, micro SaaS, AI, and mobile, MIT. The repo has not been updated since late September; the bio's "updated monthly" is stale. | Browse categories for "wanted but unbuilt" directions, then read the original threads for follow-up questions and budgets; treat it as an idea pool, not a project list. Monetization: build a small tool per idea and validate willingness to pay by replying in the thread first. |
 
 ### Investing
 
 | Project | Stars | New | What it is | How to use it |
 |---|---:|---|---|---|
-| [quant-handbook](https://github.com/QuantMLResearch/quant-handbook) | 550 |  | A handbook-style course for A-share quant research (not trading software): 8 core modules and 31 lectures covering point-in-time data governance, factor evaluation, machine learning, Barra risk models and portfolio optimization, with 31 runnable Python scripts and a full offline test suite. The README states plainly that synthetic data verifies engineering logic only and proves no returns. | After cloning, run the scripts lecture by lecture (Python 3.11+, dependencies via uv); each lecture ships offline unit tests. Learning path: get the factor-evaluation and portfolio-optimization lectures running first, then substitute your own data; going live requires connecting a compliant market-data and trading interface yourself. |
-| [daily_stock_analysis](https://github.com/ZhuLinsen/daily_stock_analysis) | 77,051 |  | Consolidates market data, news and filings for your watchlist into a daily briefing, replacing manual checks across sites. | Configure `STOCK_LIST`, model and notification channel in GitHub Actions. Start with three stocks you know well, verify prices, filing dates and source text in the report, then decide whether to keep the push. Free data sources may rate-limit. |
-| [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 548 |  | A US-stock backtesting tool that replays the market by each news item's actual publication time, checking whether a strategy treats after-hours news as intraday knowledge; includes a public LLM trading-agent leaderboard and frozen historical market data. | Run `riskaware backtest --compare buy_and_hold,ema_bounce` to compare buy-and-hold against a moving-average strategy, then spot-check one trade's news time against the next open's fill time. Some news sources need separate licensing. |
+| [quant-trading-math](https://github.com/51bodila/quant-trading-math) | 3,680 | New | A quant-trading math tutorial repo: 10 levels, 50 formulas, each with an importable Python function and unit tests (README claims 226 passing tests, numpy/scipy only), plus interview questions and an MCP integration; MIT. Created Dec 9; 3,680 stars and 825 forks in 4 days is an unusually high velocity. Structure verified; tests not run individually. | Clone and run `pytest` first to confirm the tests pass before reading; go level by level, focusing on each formula's "where the money is computed" section; for job hunting, self-test with the interview questions. Treat it as learning material, not a strategy source. |
+| [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 552 |  | A US-stock backtesting tool that replays markets using news' actual publish times and checks whether a strategy treated post-close news as intraday knowledge; ships a public LLM trading-agent leaderboard and frozen historical market data. | Run `riskaware backtest --compare buy_and_hold,ema_bounce` to compare buy-and-hold against an EMA-bounce strategy, then spot-check one trade's news timestamp against the next open. Some news feeds need separate licensing. |
+| [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 633 | New | A self-hosted US-options terminal: positions and Greeks, P/L and risk, exit alerts, paper trading, a four-source news desk, SEC filings, and a trade journal; connects tastytrade, Alpaca, Public, or any broker's CSV; Chinese UI available. PolyForm Noncommercial license — commercial use prohibited. | Clone and run `./start.sh` (Python 3.10+); press "Load the sample" to walk every page with a sample portfolio first; run two weeks on paper trading before connecting real accounts; it does not place orders for your broker. Personal use only — cannot be resold as a service. |
+| [tradoor-terminal/tradoor](https://github.com/tradoor-terminal/tradoor) | 535 | New | An open-source crypto trading terminal in the browser: 26 exchanges, candles, order-book heatmap, DOM, footprint charts, TPO market profile, custom indicators, backtests, a journal, and paper trading; Rust compiled to WebAssembly for rendering, AGPL-3.0. | Open the official site or self-host per the README; connect market data only at first, and use read-only API keys when you go further; treat backtest results as reference, not promised returns. |
 
-### Efficiency
+### Job hunting
 
 | Project | Stars | New | What it is | How to use it |
 |---|---:|---|---|---|
-| [context-mode](https://github.com/mksglu/context-mode) | 35,436 | **New** | A local plugin that keeps coding-agent tool output out of the context window: output first goes into a local sandbox and SQLite index, and the agent pulls only the part it asks for — the project's own benchmark shows a 99.4% median byte saving on outputs over 10KB; works with 11 agents including Claude Code, Codex and Pi, zero telemetry. The plugin is free forever under an ELv2 source-available license; a separate paid hosted Gateway service shares the brand. | Install `context-mode` per the README (npm package) and wire it into your agent's hooks; data lives in `~/.context-mode`, one database per project, fully offline after install. Built for long debugging sessions: one measured case compressed 281K bytes of output to about 800 context tokens. The paid part is the cloud Gateway; the plugin itself runs free and local. |
-| [hindsight](https://github.com/hindsightai/hindsight) | 68,450 | **New** | An agent memory system (MIT) aimed at making agents learn over time, not just recall conversations; claims state-of-the-art long-term-memory benchmark results over vanilla RAG and knowledge graphs, with an arXiv paper. Built by hindsight.ai (formerly Vectorize), shipped as an API plus clients. | `pip install hindsight-api` to run the local API, then follow the docs to write and query agent memories; cookbook and integration examples at hindsight.ai/oss. Fits agent projects that must remember user preferences and work state across sessions. |
-| [openbot](https://github.com/nightly-labs/openbot) | 15,786 | **New** | A local-first desktop workspace for persistent AI teammates: each agent gets its own workspace and conversation, with task queues, file transfers, an embedded browser and agent-to-agent messaging; supports Codex, Claude Code, Grok, Cursor, Cline and more (12 agents) over ACP. PolyForm Noncommercial license — no commercial use. | Install the desktop app and connect the agent CLIs you are already signed in to; queue long tasks to run unattended. Caution from the README: agents run with full access and no per-action confirmation after first-launch consent — run only trusted tasks and keep backups; the license forbids commercial use. |
-| [magnitude](https://github.com/magnitudedev/magnitude) | 14,956 |  | A Rust inference engine that spreads open models across GPU, RAM and SSD in layers, so everyday Macs and PCs run large models without a new GPU card; works on Apple Silicon, NVIDIA, AMD, Intel or plain CPU, and one click connects it to the agent you already use (Pi, OpenCode, Codex and more). | Download the installer from the website (macOS/Windows/Linux all covered); on servers install the CLI only with `curl -fsSL https://magnitude.dev/install.sh \| sh`; then serve models locally as the backend for your coding agents instead of renting cloud GPUs. |
-| [astryx](https://github.com/meta/astryx) | 35,774 |  | Meta's internal design system, now open source (Beta): grown over eight years inside Meta where it powered 13,000+ apps, now shipping 150+ accessible components, brand-level theming, dark mode and a CLI as one system; styles are authored with StyleX but invisible to consumers, overridable with Tailwind or plain CSS; API, docs and CLI are designed so a person and an AI assistant build the same way. MIT. | `npm install @astryxdesign/core` (requires React 19+); docs and Storybook at astryx.atmeta.com, with a Sandbox page for direct trials; when building a new UI, feed the same docs to your agent to generate pages. The project is in Beta and APIs may change. |
+| [zeqi](https://github.com/banbanzhige/zeqi) | 254 | New | A locally-run job-search decision workbench (Tauri desktop app): aggregates six channels — Boss Zhipin, Zhilian, Liepin, 51job, state-owned-enterprise postings, and an overseas board — for salary/skill comparison, scored screening, and good-fit alerts, plus AI background checks, resume rewriting, and negotiation references; PolyForm Noncommercial license, commercial use prohibited. | The official Windows desktop build runs out of the box; enable aggregation and alerts first, and confirm each auto-contact feature individually before turning it on; listings are scraped from public pages — re-verify each job yourself before applying. |
+| [how-to-survive-unemployment](https://github.com/AIPMAndy/how-to-survive-unemployment) | 645 | New | A China-specific layoff survival handbook: N+1/2N math, unemployment-benefit claims, health-insurance and social-security transitions, housing fund, and cash-flow planning while job hunting, each item citing policy source texts with verification dates. | Read it once now and keep it; if laid off, follow the "negotiate severance first, then file claims" order; re-check any money-related clause against current local policy — the handbook's verification dates tell you when a re-check is due. |
+| [OfferHunter](https://github.com/LofiSu/OfferHunter) | 206 | New | A STAR-resume skill and template set for AI jobs: bilingual examples, real JD references, and HTML/LaTeX templates, for use with Claude, ChatGPT, Codex, and other agents; MIT. | Install the skill into your coding agent, paste a target JD to generate a tailored resume; export PDF via the LaTeX templates; self-check each experience bullet against Situation, Task, Action, Result. |
 
-## II. GitHub daily chart
+### Engineering
 
-Full [GitHub Trending daily list](https://github.com/trending?since=daily) in GitHub's original order. Stars today come from the page's `stars today`; tags are editorial and do not affect ranking. **New** marks entries not on this chart in the previous edition.
+| Project | Stars | New | What it is | How to use it |
+|---|---:|---|---|---|
+| [context-mode](https://github.com/mksglu/context-mode) | 38,084 |  | A local plugin that keeps coding agents' tool output out of the context window: output lands in a local sandbox and SQLite index, and the agent fetches only what it needs; the vendor benchmark shows a 99.4% median byte reduction for outputs above 10KB; supports 11 agents including Claude Code, Codex, and Pi, zero telemetry. The plugin is permanently free under a source-available ELv2 license; a same-brand hosted Gateway service is paid. | Install the `context-mode` npm package per the README and hook it into your agent; data lives in `~/.context-mode`, one database per project; works offline after install. Best for long debugging sessions: one measured run compressed a 280KB output to about 800 tokens in context. Note the paid part is the cloud Gateway — the plugin itself runs free and local. |
+| [magnitude](https://github.com/magnitudedev/magnitude) | 18,527 |  | A Rust inference engine that spreads open models across GPU, RAM, and SSD tiers so everyday Macs and PCs can run large-parameter models without a GPU upgrade; supports Apple Silicon, NVIDIA, AMD, Intel, or plain CPU, and plugs into agents you already run (Pi, OpenCode, Codex, etc.). | Download an installer from the official site (macOS/Windows/Linux all covered); for servers use `curl -fsSL https://magnitude.dev/install.sh \| sh` to install the CLI only; then serve models locally as the backend for your coding agent and skip cloud GPU rent. |
+| [security-audit-skill](https://github.com/cloudflare/security-audit-skill) | 86,422 | New | Cloudflare's official security-audit coding-agent skill: audits a whole codebase, reviews each CI change against that audit, and can run a six-phase workflow of isolated agents that reproduces findings in a sandbox; backed by Cloudflare's vulnerability-harness blog post, MIT. | In the target repository tell your agent `security audit this codebase`; run a single-repo audit first, then wire CI for incremental reviews; the agent asks before spawning sub-agents or fetching dependency sources — approve as needed. |
+| [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | 20,679 | New | A pure-Rust headless 3D modeling engine (CLI, WASM, and MCP server): declarative pipe language for booleans, bevels, shelling and more, replacing Blender's 953MB headless stack; includes a zero-GPU renderer and dimensioned blueprint output, GPL-3.0. | Install the `sculta` CLI or let your coding agent call it via MCP; write models as Sculta-Pipe pipelines (e.g. `box \| bevel \| shell \| cut`); export STEP or GLB when a deliverable goes downstream. |
 
-| Rank | Project | Stars | New | Today | Editorial tag | What it is |
+## II. GitHub Daily Trending
+
+Full [GitHub Trending daily](https://github.com/trending?since=daily) in GitHub's original order. "Today" comes from the page's `stars today`; tags are editorial and do not affect ranking. **New** marks projects entering this chart for the first time vs. last period.
+
+| Rank | Project | Stars | New | Today | Tag (edit) | What it is |
 |---:|---|---:|---|---:|---|---|
-| 1 | [magnitude](https://github.com/magnitudedev/magnitude) | 14,956 |  | +1,598 | Engineering | An open-source inference engine that spreads models across GPU, RAM and SSD. |
-| 2 | [Decepticon](https://github.com/BitterSecurity/Decepticon) | 10,025 |  | +601 | Engineering | A security research project for red-team assessments. Listed for ranking only. |
-| 3 | [Unsloth](https://github.com/unslothai/unsloth) | 82,908 |  | +344 | Engineering | Runs or trains language and image models through a local UI. |
-| 4 | [hindsight](https://github.com/hindsightai/hindsight) | 68,450 | **New** | +1,573 | Engineering | An agent memory system built for long-term learning, with a paper and benchmarks. |
-| 5 | [ruflo](https://github.com/ruvnet/ruflo) | 83,838 |  | +465 | Engineering | A multi-agent orchestration framework for swarm collaboration, autonomous workflows and conversational AI systems, compatible with Claude Code, Codex and more. |
-| 6 | [context-mode](https://github.com/mksglu/context-mode) | 35,436 | **New** | +114 | Engineering | A local plugin that keeps tool output out of your agent's context window. |
-| 7 | [locally-uncensored](https://github.com/PurpleDoubleD/locally-uncensored) | 6,417 | **New** | +504 | Engineering | An all-in-one local AI studio for the desktop: chat, image and video generation plus a coding agent, no Docker or terminal needed. |
-| 8 | [LangBot](https://github.com/langbot-app/LangBot) | 20,698 | **New** | +265 | Engineering | A production-grade IM bot platform: connects Discord, Slack, Telegram, WeChat, Feishu, DingTalk and QQ, with agent, knowledge-base and plugin orchestration. |
-| 9 | [sellbird](https://github.com/ethanplusai/sellbird) | 9,861 | **New** | +264 | Side business | An open-source cold-outreach platform that runs on your own model subscription, approving every email before it sends. |
-| 10 | [rancher](https://github.com/rancher/rancher) | 26,386 |  | +169 | Engineering | A container management platform. |
-| 11 | [ai-money-maker-handbook](https://github.com/XiaomingX/ai-money-maker-handbook) | 9,839 | **New** | +232 | Side business | A bilingual list of AI side-hustle playbooks; it is a collection of methods, not runnable software. |
-| 12 | [elasticsearch](https://github.com/elastic/elasticsearch) | 79,239 |  | +202 | Engineering | A distributed search and analytics engine. |
+| 1 | [context-mode](https://github.com/mksglu/context-mode) | 38,084 |  | +1,274 | Eng | Local plugin that keeps tool output out of the agent's context window. |
+| 2 | [gpui](https://github.com/zed-industries/gpui) | 6,137 | New | +649 | Eng | Zed's open-source Rust GPU-accelerated UI framework, mixing immediate and retained modes. |
+| 3 | [LangBot](https://github.com/langbot-app/LangBot) | 24,074 |  | +927 | Eng | Multi-platform IM bot development platform: Discord, Slack, Telegram, WeChat, Feishu, DingTalk, QQ, and more, with agent, knowledge-base, and plugin orchestration. |
+| 4 | [ARTEX](https://github.com/BaaRai/ARTEX) | 39,485 | New | +1,090 | Eng | Autonomous penetration-testing platform for security assessment. Chart listing only. |
+| 5 | [PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) | 2,215 | New | +108 | Eng | Community character-build planner for Path of Exile 2; repo has no description. |
+| 6 | [security-audit-skill](https://github.com/cloudflare/security-audit-skill) | 86,422 | New | +1,416 | Eng | Cloudflare's official security-audit coding-agent skill; see Recommendations. |
+| 7 | [worldmonitor](https://github.com/koala73/worldmonitor) | 93,651 | New | +607 | Eng | Real-time global events dashboard with API and MCP server. |
+| 8 | [OpenBot](https://github.com/CopilotKit/OpenBot) | 15,591 | New | +229 | Eng | Self-hostable open-source AI bot framework from CopilotKit. Note: same short name as last period's nightly-labs/openbot recommendation — two different projects. |
+| 9 | [hermes-agent](https://github.com/NousResearch/hermes-agent) | 271,228 | New | +342 | Eng | NousResearch's agent framework, "the agent that grows with you". |
+| 10 | [ponytail](https://github.com/DietrichGebert/ponytail) | 210,854 | New | +1,109 | Eng | Prompt tooling that pushes coding agents toward the smallest working change. |
+| 11 | [router](https://github.com/weave-os/router) | 6,355 | New | +293 | Eng | Model router for agentic systems: routes each prompt to the right model in under 50ms via an endpoint swap. |
+| 12 | [Hentai-Park](https://github.com/twobirdsfly/Hentai-Park) | 10,154 | New | +1,618 | — | Cross-platform adult-content aggregator client. Chart listing only. |
 
-## III. GitHub weekly chart
+## III. GitHub Weekly Trending
 
-Full [GitHub Trending weekly list](https://github.com/trending?since=weekly) in GitHub's original order. Periods count how many local samples saw the project on the weekly chart, not consecutive weeks. Tags are editorial and do not affect ranking. **New** marks entries not on this chart in the previous edition.
+Full [GitHub Trending weekly](https://github.com/trending?since=weekly) in GitHub's original order. Run count is the number of local sampling runs that have seen the project on this chart, not consecutive weeks. Tags are editorial and do not affect ranking. **New** marks projects entering this chart for the first time vs. last period.
 
-| Rank | Project | Stars | New | This week | Editorial tag | What it is |
+| Rank | Project | Stars | New | Week | Tag (edit) | What it is |
 |---:|---|---:|---|---:|---|---|
-| 1 | [OpenUI](https://github.com/thesysdev/openui) | 22,110 |  | +6,157 | Design | Shows result components directly in the chat interface instead of text alone. 7 periods on chart. |
-| 2 | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 138,209 |  | +7,360 | Design | Distills brand design systems into DESIGN.md files for UI work to reference. 8 periods on chart. |
-| 3 | [magnitude](https://github.com/magnitudedev/magnitude) | 14,956 |  | +4,609 | Engineering | An open-source inference engine that spreads models across GPU, RAM and SSD. |
-| 4 | [basalt](https://github.com/jesdga95/basalt) | 5,161 |  | +2,308 | Engineering | A local inference engine optimized for NVIDIA Blackwell GPUs. 6 periods on chart. |
-| 5 | [openworker](https://github.com/andrewyng/openworker) | 22,586 |  | +2,660 | Engineering | An assistant that organizes local files and handles desktop tasks under granted permissions. |
-| 6 | [Strata](https://github.com/Niko1221/Strata) | 58,948 | **New** | +8,593 | Engineering | Turns a personal computer into a local model service for chat or coding tools. |
-| 7 | [Orca](https://github.com/stablyai/orca) | 169,751 |  | +17,969 | Engineering | Runs your own coding assistants in parallel and lets you view, intervene in and review results in a workspace. 8 periods on chart. |
-| 8 | [oMLX](https://github.com/jundot/omlx) | 25,289 |  | +1,097 | Engineering | Serves model inference from Apple Silicon devices using batching and SSD caching. |
-| 9 | [bitcoin](https://github.com/bitcoin/bitcoin) | 92,278 |  | +1,541 | Engineering | The development repository for Bitcoin Core node software. 5 periods on chart. |
-| 10 | [Infisical](https://github.com/Infisical/infisical) | 33,534 |  | +2,562 | Engineering | Centralizes app secrets, certificates and access so each service stops keeping its own copy. |
-| 11 | [formal-math](https://github.com/anthropics/formal-math) | 2,384 |  | +750 | Engineering | A set of Lean 4 mathematical proofs verifiable per project, not a general solver. 8 periods on chart. |
-| 12 | [plugins](https://github.com/cursor/plugins) | 22,795 |  | +1,758 | Engineering | The Cursor plugin specification and examples for packaging editor extensions. 8 periods on chart. |
-| 13 | [wacrm](https://github.com/ArnasDon/wacrm) | 4,120 | **New** | +1,118 | Side business | A self-hostable WhatsApp CRM template for organizing customer conversations. |
-| 14 | [archify](https://github.com/tt-a1i/archify) | 106,955 | **New** | +4,378 | Design | An agent skill turning ideas, plans or codebases into interactive diagrams. |
-| 15 | [last30days-skill](https://github.com/mvanhorn/last30days-skill) | 82,868 |  | +3,451 | Engineering | Collects recent public discussion across platforms into research summaries with checkable sources. 70 periods on chart. |
-| 16 | [mcp-server-guide](https://github.com/figma/mcp-server-guide) | 2,530 | **New** | +268 | Engineering | Figma's official guide to using its MCP server. |
-| 17 | [agent-beacon](https://github.com/Asymptote-Labs/agent-beacon) | 4,358 | **New** | +654 | Engineering | A cross-harness, self-improving memory layer for AI agents (Go). |
-| 18 | [CrossDesk](https://github.com/kunkundi/crossdesk) | 13,116 |  | +2,241 | Engineering | Cross-platform remote desktop software, also reachable through a browser. 8 periods on chart. |
+| 1 | [magnitude](https://github.com/magnitudedev/magnitude) | 18,527 |  | +8,325 | Eng | Open-source inference engine tiering models across GPU, RAM, and SSD. |
+| 2 | [basalt](https://github.com/jesdga95/basalt) | 6,514 |  | +3,362 | Eng | Local inference engine optimized for NVIDIA Blackwell GPUs. On chart 7 runs. |
+| 3 | [Decepticon](https://github.com/BitterSecurity/Decepticon) | 11,327 | New | +3,784 | Eng | Security research project for red-team assessment. Chart listing only. |
+| 4 | [LangBot](https://github.com/langbot-app/LangBot) | 24,074 | New | +4,248 | Eng | Multi-platform IM bot development platform; same as daily #3. |
+| 5 | [OpenUI](https://github.com/thesysdev/openui) | 23,200 |  | +5,302 | Design | Shows result components directly in the conversation instead of text only. On chart 8 runs. |
+| 6 | [Strata](https://github.com/Niko1221/Strata) | 61,793 |  | +9,798 | Eng | Turns a personal computer into a local model service for chat or coding tools. |
+| 7 | [openworker](https://github.com/andrewyng/openworker) | 23,363 |  | +2,656 | Eng | Assistant that organizes local files and handles desktop tasks under set permissions. |
+| 8 | [Infisical](https://github.com/Infisical/infisical) | 33,924 |  | +2,254 | Eng | Centralizes app secrets, certificates, and access instead of each service keeping its own credentials. |
+| 9 | [Orca](https://github.com/stablyai/orca) | 178,185 |  | +19,818 | Eng | Runs tasks in parallel with your own coding assistants; inspect, intervene, or review in the workspace. On chart 9 runs. |
+| 10 | [context-mode](https://github.com/mksglu/context-mode) | 38,084 | New | +2,655 | Eng | Local plugin that keeps tool output out of the agent context window; see Recommendations. |
+| 11 | [oMLX](https://github.com/jundot/omlx) | 25,602 |  | +1,245 | Eng | Serves model inference from Apple Silicon devices with continuous batching and SSD caching. |
+| 12 | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 139,779 |  | +5,515 | Design | Brand design systems as DESIGN.md files for UI generation reference. On chart 9 runs. |
+| 13 | [locally-uncensored](https://github.com/PurpleDoubleD/locally-uncensored) | 8,244 | New | +3,177 | Eng | All-in-one local AI desktop studio: chat, image and video generation, plus a coding agent — no Docker, no terminal. |
+| 14 | [unsloth](https://github.com/unslothai/unsloth) | 83,714 | New | +2,659 | Eng | Local UI to run and train LLMs and diffusion models. |
+| 15 | [bitcoin](https://github.com/bitcoin/bitcoin) | 92,403 |  | +1,291 | Eng | Development repository of Bitcoin Core node software. On chart 6 runs. |
+| 16 | [worldmonitor](https://github.com/koala73/worldmonitor) | 93,651 | New | +1,817 | Eng | Real-time global events dashboard; same as daily #7. |
+| 17 | [wacrm](https://github.com/ArnasDon/wacrm) | 4,607 |  | +1,389 | Side | Self-hostable WhatsApp CRM template for organizing customer conversations. |
 
-## IV. Quarterly ranking
+## IV. Quarter Chart
 
-GitHub has no official quarterly ranking. The GitHub Search API returned these 30 repositories created in the past 90 days, ranked by total stars, not stars gained during the quarter. Sources crawl independently, so star counts may differ slightly between tables. **New** marks entries not on this chart in the previous edition.
+GitHub has no official quarter chart. The following 30 repositories are the most-starred repos created within the last 90 days, queried via the GitHub Search API, sorted by total stars, not by stars gained within the quarter. Sources are fetched independently, so star counts for the same project may differ slightly. **New** marks projects entering this chart for the first time vs. last period.
 
-| Rank | Project | Stars | New | Created | Editorial tag | What it is |
+| Rank | Project | Stars | New | Created | Tag (edit) | What it is |
 |---:|---|---:|---|---|---|---|
-| 1 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 96,485 |  | 2026-09-24 | Engineering | A dsh plugin for calling third-party models; service terms and quotas were not verified. |
-| 2 | [photocraft](https://github.com/storytold/photocraft) | 83,897 |  | 2026-09-30 | Design | A photo editor written in Rust for direct retouching. |
-| 3 | [cleanyourtv](https://github.com/Gathin23/cleanyourtv) | 64,106 |  | 2026-10-17 | Engineering | Organizes Android TV preinstalled apps and the home screen over Wi-Fi. |
-| 4 | [Strata](https://github.com/Niko1221/Strata) | 58,948 |  | 2026-09-24 | Engineering | Turns a personal computer into a local model service for chat or coding tools. |
-| 5 | [craft-anything](https://github.com/storytold/craft-anything) | 51,101 |  | 2026-10-31 | Engineering | Helps developers understand how software works and attempt their own implementation. |
-| 6 | [magpie](https://github.com/yetone/magpie) | 47,291 |  | 2026-09-23 | Engineering | Connects your existing model subscriptions to a single call entry point. |
-| 7 | [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | 42,063 |  | 2026-10-25 | Engineering | Uses DeepSeek Harness on a phone or connects to sessions on your computer. |
-| 8 | [laya](https://github.com/NandhaKishorM/laya) | 36,274 |  | 2026-09-18 | Engineering | Converts text judgments into choice, score or yes/no values instead of free text. |
-| 9 | [ARTEX](https://github.com/BaaRai/ARTEX) | 35,769 |  | 2026-10-08 | Engineering | A research platform for security assessments. Listed for ranking only. |
-| 10 | [Filee](https://github.com/KnifeLemon/Filee) | 35,154 |  | 2026-09-29 | Engineering | Drag a file in to convert formats locally without upload sites. |
-| 11 | [anatomy](https://github.com/wheresryan22/anatomy) | 31,004 |  | 2026-10-08 | Design | Draws machines and complex systems as interactive isometric illustrations. |
-| 12 | [unslop](https://github.com/heydamir/unslop) | 28,329 |  | 2026-10-29 | Design | Makes visual edits to generated interfaces to reduce the one-layout-fits-all look. |
-| 13 | [DeepInfer](https://github.com/deepseek-ai/DeepInfer) | 27,956 |  | 2026-10-16 | Engineering | An inference framework for large-scale DeepSeek model deployment. |
-| 14 | [harness2](https://github.com/google-research/harness2) | 27,699 |  | 2026-10-06 | Engineering | Adjusts an assistant's prompts, tools and execution via task feedback without touching model weights. |
-| 15 | [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 27,543 |  | 2026-09-26 | Design | Guides coding assistants to make short films with style prompts and sample footage. |
-| 16 | [elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | 26,429 |  | 2026-09-13 | Engineering | A plugin letting assistants take part in software design and review proposals. |
-| 17 | [dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) | 25,362 |  | 2026-10-31 | Engineering | A prototype system studying how assistants complete multi-step tasks autonomously. |
-| 18 | [jev-ultrafast](https://github.com/browser-use/jev-ultrafast) | 24,958 |  | 2026-09-16 | Engineering | Lets assistants operate web pages and handle browser tasks. |
-| 19 | [DroidDeck](https://github.com/Droid-Deck/DroidDeck) | 24,133 |  | 2026-09-24 | Design | Brings a SteamOS-like gaming interface to Android devices. |
-| 20 | [misterdownloadmanager](https://github.com/anefzaoui/misterdownloadmanager) | 23,047 |  | 2026-10-29 | Engineering | Manages file downloads on Windows, macOS and Linux. |
-| 21 | [pdfcraft](https://github.com/storytold/pdfcraft) | 22,845 |  | 2026-09-30 | Engineering | A Rust application for reading and editing PDF files. |
-| 22 | [gpu-unlock](https://github.com/Zagitta/gpu-unlock) | 22,391 |  | 2026-10-18 | Engineering | A low-level tool adjusting tensor operation limits on some GeForce cards; performance not tested here. |
-| 23 | [solidcraft](https://github.com/tangency-labs/solidcraft) | 20,773 |  | 2026-10-07 | Engineering | A parametric 3D CAD application in pure Rust, with desktop, web and MCP automation. |
-| 24 | [filmcraft](https://github.com/storytold/filmcraft) | 19,721 |  | 2026-09-30 | Design | A nonlinear video editor written in pure Rust. |
-| 25 | [wordcraft](https://github.com/storytold/wordcraft) | 19,146 |  | 2026-10-07 | Engineering | A word processor written in pure Rust. |
-| 26 | [math](https://github.com/openai/math) | 19,120 |  | 2026-10-06 | Engineering | An OpenAI public repository related to mathematics, currently without a description. |
-| 27 | [Compositor](https://github.com/robbietilton/Compositor) | 19,112 |  | 2026-09-16 | Design | An image editing app for macOS positioned as a Photoshop alternative. |
-| 28 | [agent_skills](https://github.com/janestreet/agent_skills) | 18,106 |  | 2026-11-03 | Engineering | Jane Street's public assistant skills, split by task. |
-| 29 | [nxnative](https://github.com/seedds/nxnative) | 17,509 |  | 2026-10-13 | Engineering | A compatibility project exploring native execution of Switch games on Apple devices. |
-| 30 | [rea-video](https://github.com/JuneYaooo/rea-video) | 17,477 | **New** | 2026-10-29 | Design | Breaks any video down shot by shot — filmed, AI-generated or coded — and shows how to remake it, output in the open VIDEO.md format. |
+| 1 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 97,744 |  | 2026-09-24 | Eng | Plugin that calls third-party models inside dsh; service terms and quotas not verified in this report. |
+| 2 | [photocraft](https://github.com/storytold/photocraft) | 84,299 |  | 2026-09-30 | Design | Photo editor written in Rust; edit images directly. |
+| 3 | [cleanyourtv](https://github.com/Gathin23/cleanyourtv) | 64,503 |  | 2026-10-17 | Eng | Tidy up Android TV preinstalled apps and home screen over Wi-Fi. |
+| 4 | [Strata](https://github.com/Niko1221/Strata) | 61,793 |  | 2026-09-24 | Eng | Turns a personal computer into a local model service for chat or coding tools. |
+| 5 | [craft-anything](https://github.com/storytold/craft-anything) | 52,172 |  | 2026-10-31 | Eng | Helps developers understand how software works and attempt their own implementation. |
+| 6 | [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | 50,065 |  | 2026-10-25 | Eng | Use DeepSeek Harness on a phone or connect to a computer session. |
+| 7 | [magpie](https://github.com/yetone/magpie) | 48,187 |  | 2026-09-23 | Eng | Routes multiple existing model subscriptions through one entry point. |
+| 8 | [ARTEX](https://github.com/BaaRai/ARTEX) | 39,482 |  | 2026-10-08 | Eng | Research platform for security assessment. Chart listing only. |
+| 9 | [laya](https://github.com/NandhaKishorM/laya) | 36,326 |  | 2026-09-18 | Eng | Turns text judgments into choices, scores, or yes/no values instead of free-form text. |
+| 10 | [Filee](https://github.com/KnifeLemon/Filee) | 35,798 |  | 2026-09-29 | Eng | Drag in a file to convert formats locally, no upload to conversion sites. |
+| 11 | [anatomy](https://github.com/wheresryan22/anatomy) | 31,345 |  | 2026-10-08 | Design | Draws machines and complex systems as interactive isometric diagrams. |
+| 12 | [unslop](https://github.com/heydamir/unslop) | 29,589 |  | 2026-10-29 | Design | Visually revises generated UI to reduce the generic AI look. |
+| 13 | [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 29,024 |  | 2026-09-26 | Design | Style prompts and sample films to guide coding agents making short films. |
+| 14 | [harness2](https://github.com/google-research/harness2) | 28,337 |  | 2026-10-06 | Eng | Adjusts an assistant's prompts, tools, and execution via task feedback without touching model weights. |
+| 15 | [DeepInfer](https://github.com/deepseek-ai/DeepInfer) | 28,014 |  | 2026-10-16 | Eng | Inference framework for large-scale DeepSeek model deployment. |
+| 16 | [dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) | 25,452 |  | 2026-10-31 | Eng | Prototype system studying how assistants complete multi-step tasks autonomously. |
+| 17 | [jev-ultrafast](https://github.com/browser-use/jev-ultrafast) | 25,035 |  | 2026-09-16 | Eng | Lets assistants operate webpages and handle browser tasks. |
+| 18 | [DroidDeck](https://github.com/Droid-Deck/DroidDeck) | 24,588 |  | 2026-09-24 | Design | A SteamOS-like gaming interface on Android devices. |
+| 19 | [misterdownloadmanager](https://github.com/anefzaoui/misterdownloadmanager) | 23,880 |  | 2026-10-29 | Eng | Manages file downloads on Windows, macOS, and Linux. |
+| 20 | [gpu-unlock](https://github.com/Zagitta/gpu-unlock) | 23,853 |  | 2026-10-18 | Eng | Low-level tool adjusting tensor-op limits on some GeForce cards; performance untested here. |
+| 21 | [pdfcraft](https://github.com/storytold/pdfcraft) | 23,028 |  | 2026-09-30 | Eng | Rust app for reading and editing PDF files. |
+| 22 | [solidcraft](https://github.com/tangency-labs/solidcraft) | 21,254 |  | 2026-10-07 | Eng | Parametric 3D CAD application in pure Rust, with desktop, web, and MCP automation. |
+| 23 | [sculta](https://github.com/wrong-nebula/sculta) | 20,663 | New | 2026-12-02 | Eng | Pure-Rust headless 3D modeling engine; see Recommendations. |
+| 24 | [filmcraft](https://github.com/storytold/filmcraft) | 19,837 |  | 2026-09-30 | Design | Nonlinear video editor written in pure Rust. |
+| 25 | [math](https://github.com/openai/math) | 19,596 |  | 2026-10-06 | Eng | OpenAI's math-related public repository, no description. |
+| 26 | [wordcraft](https://github.com/storytold/wordcraft) | 19,253 |  | 2026-10-07 | Eng | Word processor written in pure Rust. |
+| 27 | [Compositor](https://github.com/robbietilton/Compositor) | 19,162 |  | 2026-09-16 | Design | Image editing app on macOS, positioned as a Photoshop alternative. |
+| 28 | [rea-video](https://github.com/JuneYaooo/rea-video) | 18,575 |  | 2026-10-29 | Design | Breaks any video down shot by shot — filmed, AI-generated, or coded — and how to remake it, output in VIDEO.md format. |
+| 29 | [agent_skills](https://github.com/janestreet/agent_skills) | 18,532 |  | 2026-11-03 | Eng | Jane Street's public assistant skill set, split by task. |
+| 30 | [learnharness](https://github.com/amosblomqvist/learnharness) | 17,691 | New | 2026-10-16 | Eng | Agent tooling for learning difficult subjects. |
 
-## V. Yearly ranking
+## V. Year Chart
 
-GitHub has no official yearly ranking. The GitHub Search API returned these 30 repositories created in the past 365 days, ranked by total stars, not stars gained during the year. **New** marks entries not on this chart in the previous edition.
+GitHub has no official year chart. The following 30 repositories are the most-starred repos created within the last 365 days, queried via the GitHub Search API, sorted by total stars, not by stars gained within the year. **New** marks projects entering this chart for the first time vs. last period.
 
-| Rank | Project | Stars | New | Created | Editorial tag | What it is |
+| Rank | Project | Stars | New | Created | Tag (edit) | What it is |
 |---:|---|---:|---|---|---|---|
-| 1 | [rea](https://github.com/morluto/rea) | 494,835 |  | 2026-04-14 | Engineering | An analysis tool for studying software behavior and binary implementations. |
-| 2 | [skills](https://github.com/mattpocock/skills) | 343,699 |  | 2026-02-03 | Engineering | Packages everyday software engineering tasks as reusable coding assistant skills. |
-| 3 | [ECC](https://github.com/affaan-m/ECC) | 320,304 |  | 2026-01-18 | Engineering | Configures habits, memory and checks for coding assistants rather than repeating setup per project. |
-| 4 | [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | 292,764 |  | 2026-08-13 | Engineering | A DeepSeek assistant runtime that assembles capabilities through plugins. |
-| 5 | [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | 239,729 |  | 2026-01-27 | Engineering | A single CLAUDE.md that turns common coding pitfalls into instructions for assistants. |
-| 6 | [ponytail](https://github.com/DietrichGebert/ponytail) | 207,940 |  | 2026-06-12 | Engineering | Prompts coding assistants to find the smallest working change and avoid unnecessary code. |
-| 7 | [claw-code](https://github.com/ultraworkers/claw-code) | 194,639 |  | 2026-03-31 | Engineering | The public Rust implementation of the `claw` command-line assistant runtime. |
-| 8 | [Orca](https://github.com/stablyai/orca) | 169,752 |  | 2026-03-17 | Engineering | A workspace for managing multiple coding assistants and inspecting each one's output. |
-| 9 | [graphify](https://github.com/Graphify-Labs/graphify) | 159,143 |  | 2026-04-03 | Engineering | Turns code, documents and database schemas into a queryable knowledge graph. |
-| 10 | [gstack](https://github.com/garrytan/gstack) | 143,113 |  | 2026-03-11 | Engineering | Adds code review, QA and evidence for changes to coding assistants' delivery workflows. |
-| 11 | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 138,209 |  | 2026-03-31 | Design | A collection of brand design system descriptions for projects to reference. |
-| 12 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | 127,644 |  | 2026-02-19 | Design | Uses reference images and browser checks to guide an assistant's web design decisions. |
-| 13 | [caveman](https://github.com/JuliusBrussee/caveman) | 125,854 |  | 2026-04-04 | Engineering | Shortens assistant replies and tool output while retaining access to the originals. |
-| 14 | [VoiceStudio](https://github.com/debpalash/VoiceStudio) | 125,247 |  | 2026-04-09 | Engineering | A fully-local open-source voice workstation: voice cloning, voice design, video dubbing, dictation, transcription and audiobook creation in 646 languages; AGPL-3.0. |
-| 15 | [agent-skills](https://github.com/addyosmani/agent-skills) | 123,820 |  | 2026-02-15 | Engineering | Packages software development practices as repeatable coding assistant skills. |
-| 16 | [paperclip](https://github.com/paperclipai/paperclip) | 120,752 |  | 2026-03-02 | Engineering | An application for managing multiple assistants and their work assignments. |
-| 17 | [Agent-Reach](https://github.com/Panniantong/Agent-Reach) | 119,105 |  | 2026-02-24 | Engineering | Gives an assistant connectors for reading and searching public content across platforms. |
-| 18 | [open-design](https://github.com/nexu-io/open-design) | 111,722 |  | 2026-04-28 | Design | A local-first collaborative workspace for prototypes, websites and presentations. |
-| 19 | [archify](https://github.com/tt-a1i/archify) | 106,955 |  | 2026-04-15 | Design | Turns plans or codebase structures into interactive diagrams for explaining a design. |
-| 20 | [autoresearch](https://github.com/karpathy/autoresearch) | 101,814 |  | 2026-03-06 | Engineering | Runs repeated nanochat training experiments on a single GPU using an assistant. |
-| 21 | [hyperframes](https://github.com/heygen-com/hyperframes) | 98,015 |  | 2026-03-10 | Design | Composes footage in HTML and renders the result to MP4. |
-| 22 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 96,485 |  | 2026-09-24 | Engineering | A dsh plugin for accessing third-party models. Service terms and quotas were not verified. |
-| 23 | [odysseus](https://github.com/odysseus-dev/odysseus) | 96,224 |  | 2026-05-31 | Engineering | Brings AI tools into a self-hosted workspace. |
-| 24 | [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | 96,014 |  | 2026-03-15 | Engineering | Turns code relationships into an interactive knowledge graph to explore, search and query. |
-| 25 | [t3code](https://github.com/pingdotgg/t3code) | 94,800 |  | 2026-02-08 | Engineering | Monitors and controls coding assistant sessions from a phone or another computer. |
-| 26 | [OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 93,247 |  | 2026-02-13 | Engineering | Routes model requests through one OpenAI-compatible endpoint and switches providers by quota. |
-| 27 | [worldmonitor](https://github.com/koala73/worldmonitor) | 91,863 |  | 2026-01-08 | Engineering | Brings live events worldwide into one dashboard and exposes the data to applications. |
-| 28 | [rtk](https://github.com/rtk-ai/rtk) | 89,324 |  | 2026-01-22 | Engineering | Compresses common development command output so an assistant has less text to read. |
-| 29 | [career-ops](https://github.com/career-ops-hq/career-ops) | 87,664 |  | 2026-04-04 | Job search | Matches openings against a CV before applying, then tailors materials to the role. |
-| 30 | [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | 86,671 |  | 2026-03-29 | Design | Lets an assistant organize source material and production steps into a video project. |
+| 1 | [rea](https://github.com/morluto/rea) | 497,654 |  | 2026-04-14 | Eng | Reverse-engineering tool from app behavior down to native binaries. |
+| 2 | [skills](https://github.com/mattpocock/skills) | 345,797 |  | 2026-02-03 | Eng | Everyday software-engineering tasks packaged as reusable coding-agent skills. |
+| 3 | [ECC](https://github.com/affaan-m/ECC) | 321,952 |  | 2026-01-18 | Eng | Configures habits, memory, and checks for coding agents so each project doesn't start from scratch. |
+| 4 | [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | 294,139 |  | 2026-08-13 | Eng | DeepSeek's assistant runtime, assembled through plugins. |
+| 5 | [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | 240,712 |  | 2026-01-27 | Eng | A single CLAUDE.md turning common coding pitfalls into assistant instructions. |
+| 6 | [ponytail](https://github.com/DietrichGebert/ponytail) | 210,847 |  | 2026-06-12 | Eng | Pushes coding assistants toward the smallest working change and less unnecessary code. |
+| 7 | [claw-code](https://github.com/ultraworkers/claw-code) | 194,568 |  | 2026-03-31 | Eng | A public Rust implementation of a command-line assistant runtime. |
+| 8 | [Orca](https://github.com/stablyai/orca) | 178,178 |  | 2026-03-17 | Eng | Workspace for managing multiple coding assistants, viewing and reviewing their output. |
+| 9 | [graphify](https://github.com/Graphify-Labs/graphify) | 160,332 |  | 2026-04-03 | Eng | Turns code, docs, and database schemas into a queryable knowledge graph. |
+| 10 | [gstack](https://github.com/garrytan/gstack) | 143,806 |  | 2026-03-11 | Eng | Adds review, QA, and change evidence to coding-assistant delivery. |
+| 11 | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 139,779 |  | 2026-03-31 | Design | Brand design systems as DESIGN.md collections for project reference. |
+| 12 | [taste-skill](https://github.com/Leonxlnx/taste-skill) | 128,762 |  | 2026-02-19 | Design | Guides web-design decisions with reference images and browser checks. |
+| 13 | [VoiceStudio](https://github.com/debpalash/VoiceStudio) | 126,547 |  | 2026-04-09 | Eng | Open-source local voice workbench: cloning, voice design, video dubbing, dictation, transcription, audiobooks in 646 languages; AGPL-3.0. |
+| 14 | [caveman](https://github.com/JuliusBrussee/caveman) | 126,435 |  | 2026-04-04 | Eng | Shortens assistant replies and tool output while keeping originals recoverable. |
+| 15 | [agent-skills](https://github.com/addyosmani/agent-skills) | 124,419 |  | 2026-02-15 | Eng | Software-engineering practices packaged as reusable coding-agent skills. |
+| 16 | [paperclip](https://github.com/paperclipai/paperclip) | 121,377 |  | 2026-03-02 | Eng | App for managing multiple assistants and their work assignments. |
+| 17 | [Agent-Reach](https://github.com/Panniantong/Agent-Reach) | 119,915 |  | 2026-02-24 | Eng | Connectors letting assistants read and search public content across platforms. |
+| 18 | [open-design](https://github.com/nexu-io/open-design) | 112,083 |  | 2026-04-28 | Design | Local-first collaborative design workspace covering prototypes, websites, and presentations. |
+| 19 | [archify](https://github.com/tt-a1i/archify) | 109,137 |  | 2026-04-15 | Design | Turns ideas, plans, or codebases into interactive diagrams for explanation. |
+| 20 | [autoresearch](https://github.com/karpathy/autoresearch) | 102,128 |  | 2026-03-06 | Eng | Runs nanochat training experiments automatically with assistants on a single GPU. |
+| 21 | [hyperframes](https://github.com/heygen-com/hyperframes) | 100,233 |  | 2026-03-10 | Design | Video editing approach that organizes material in HTML and renders to MP4. |
+| 22 | [t3code](https://github.com/pingdotgg/t3code) | 98,383 |  | 2026-02-08 | Eng | Monitor and control coding-assistant sessions from a phone or another computer. |
+| 23 | [dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | 97,744 |  | 2026-09-24 | Eng | Plugin that calls third-party models inside dsh; terms and quotas unverified. |
+| 24 | [odysseus](https://github.com/odysseus-dev/odysseus) | 96,401 |  | 2026-05-31 | Eng | Self-hosted AI workspace gathering commonly used tools in one place. |
+| 25 | [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | 96,290 |  | 2026-03-15 | Eng | Turns code relationships into explorable, queryable interactive knowledge graphs. |
+| 26 | [OmniRoute](https://github.com/cheaper-inference/OmniRoute) | 93,759 |  | 2026-02-13 | Eng | Routes model requests through one OpenAI-compatible endpoint, switching providers by quota. |
+| 27 | [worldmonitor](https://github.com/koala73/worldmonitor) | 93,651 |  | 2026-01-08 | Eng | Aggregates real-time global events into one dashboard with an API for applications. |
+| 28 | [rtk](https://github.com/rtk-ai/rtk) | 89,722 |  | 2026-01-22 | Eng | Compresses common dev-command output so assistants read less text. |
+| 29 | [career-ops](https://github.com/career-ops-hq/career-ops) | 88,151 |  | 2026-04-04 | Jobs | Scores each job against your resume before applying, then tailors application materials. |
+| 30 | [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | 87,249 |  | 2026-03-29 | Design | Organizes material and production steps with assistants into complete video projects. |

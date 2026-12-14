@@ -143,9 +143,44 @@ function mapItems(data) {
 //  - 把别人的付费产品名 + Premium/Pro/Crack/Portable 放在仓库名里
 //  - 描述是关键词堆砌（同一个短语重复 2 次以上）或 "X for Windows 10/11 ... Download ... Setup"
 // 这类项目一律排除，对全部榜单生效。
+// ===== README 抽检：元数据看不出的骗术只能读 README =====
+// 2026-12-14 实测两种：
+//  1) offrepo-installer — LOOSER113/gocryptotrader-bot（110 星，蹭 GoCryptoTrader 的名字）：仓库里只有 HTML 和图片，
+//     语言标成 HTML，README 的下载按钮指向作者自己的 github.io 页面（真正的 exe 不在仓库里），附 ETH/TRON/BTC 收款地址、
+//     伪造的 Total Installs 徽章、无 license、0 fork。判定：无 license + 0 fork + 收款地址 + 站外下载页 + 打赏话术。
+//  2) utm-funnel — Ryze-AI-Adgent/shopify-mcp、seo-skills：技能只能吃 CSV 离线数据，README 里多个带 utm_source 的链接
+//     全指向同一家付费产品（get-ryze.ai），0 fork、0 topic、建仓当天之后再没 push。仓库本身是引流页不是工具。
+const OFFSITE = /(github\.io|gitlab\.io|pages\.dev|vercel\.app|netlify\.app|bit\.ly|tinyurl\.com|cutt\.ly|is\.gd)/i;
+const WALLET = /\b(0x[a-f0-9]{40}|bc1[a-z0-9]{25,62}|T[1-9A-HJ-NP-Za-km-z]{33})\b/i;
+function readmeVerdict(md, r) {
+  if (!md) return null;
+  if (!r.license && r.forks <= 1 && WALLET.test(md) && OFFSITE.test(md)
+      && /(leave a (little )?tip|donate|donation)/i.test(md)
+      && /(download|installer|setup|\.exe)/i.test(md) && /windows/i.test(md)) return 'offrepo-installer';
+  const utm = (md.match(/https?:\/\/[^\s)"'<>\]]+/g) || []).filter(u => /[?&]utm_source=/i.test(u));
+  // 按主域名归组（同一付费产品常把 www./help./docs. 分开挂）
+  const base = u => u.replace(/^https?:\/\//i, '').split(/[/?#]/)[0].toLowerCase().split('.').slice(-2).join('.');
+  const hosts = new Set(utm.map(base));
+  if (utm.length >= 3 && hosts.size === 1 && r.forks === 0 && r.created && r.pushed === r.created) return 'utm-funnel';
+  return null;
+}
+// 只抽检 Search API 结果（有 forks/created/pushed 字段）；trending 页没有这些字段，跳过。
+async function guardScams(list) {
+  for (const r of list) {
+    if (r.forks !== 0 || r.risk) continue;
+    try {
+      const res = await fetch(`https://raw.githubusercontent.com/${r.repo}/HEAD/README.md`,
+        { headers: { 'User-Agent': 'Mozilla/5.0 trending-tracker' } });
+      if (res.ok) r.risk = readmeVerdict((await res.text()).slice(0, 20000), r);
+    } catch { /* 网络失败不阻断主流程，下一期还会再抽到 */ }
+  }
+  return list;
+}
+
 function isScamware(r) {
   const text = `${r.repo} ${r.desc}`;
   const name = r.repo.split('/')[1] || '';
+  if (r.risk) return true;                            // README 抽检已判定的（见 readmeVerdict）
   // 空壳推广仓库（2026-12-03 核实：「CoreGold 虚拟卡引擎」连续多期占精华榜首，实际整个仓库只有一个 README，
   // 无代码，README 里是带推荐码的注册链接）。判定：没有语言 + 体积 <= 10KB + 0 fork。
   // GitHub 搜索 API 的 size 单位是 KB；trending 页不提供该字段，所以只对 Search API 来源生效。
@@ -223,7 +258,7 @@ async function fetchEarlyOpportunities() {
     }
     await new Promise(s => setTimeout(s, 2500)); // 认证 30 req/min
   }
-  return [...all.values()].filter(r => {
+  const top = [...all.values()].filter(r => {
     if (isScamware(r)) return false;                             // 盗版/恶意软件分发（见 isScamware）
     const tags = classify(r);
     if (!tags.some(t => moneyTag.includes(t))) return false;  // 必须命中钱方向
@@ -238,6 +273,8 @@ async function fetchEarlyOpportunities() {
     r.vel = 0.7 * (r.stars / ageDays) + 0.3 * (r.stars / Math.max(activeDays, 1) / 10);
     return true;
   }).sort((a, b) => b.vel - a.vel).slice(0, 15);
+  await guardScams(top);
+  return top.filter(r => !r.risk);
 }
 
 function main() { return mainAsync(); }
@@ -318,7 +355,9 @@ async function mainAsync() {
 
   // 本期新增判定：和上期 seen.json 比跨榜统一标出。所有来源原样入池，由 dedupeBy 统一去重——
   // 不再按「与周榜重复」剔除，否则月榜新面孔若恰在周榜就不会被标为新项目。
-  const allNow = dedupeBy([...authorSignals, ...topicSignals, ...early, ...daily, ...weekly, ...monthly, ...quarter, ...year]);
+  const pooled = dedupeBy([...authorSignals, ...topicSignals, ...early, ...daily, ...weekly, ...monthly, ...quarter, ...year]);
+  await guardScams(pooled);
+  const allNow = pooled.filter(r => !r.risk);
   const freshList = seenBefore ? allNow.filter(r => !seenBefore.has(r.repo)) : [];
   writeFileSync(SEEN, JSON.stringify({ date: today, repos: [...new Set(allNow.map(r => r.repo))] }, null, 2));
 
@@ -499,6 +538,21 @@ if (args.selftest) {
   console.assert(!isScamware({ repo: 'jackson-cmd/zeus-options-terminal', desc: 'Self-hosted, all-in-one options trading terminal: live positions, Greeks, P/L and risk, exit alerts.' }), 'trading tool false positive');
   console.assert(!isScamware({ repo: 'boringmarketer/boring-marketing-skills', desc: '32 free marketing skills for your AI agent: research, positioning, copy, pages, SEO, AI search, ads.' }), 'marketing skills false positive');
   console.assert(score({ repo: 'tylerpolat/toggl-track-premium', desc: 'Toggl Track Premium for Windows 10/11. Tracks billable hours.', stars: 328, created: '2026-11-28' }, {}) === 0, 'scamware scores 0');
+  // 2026-12-14：README 抽检两种骗术（元数据看不出，只能读 README）
+  // 正例 1：站外安装包 + 加密货币收款地址 + 伪造安装量徽章，无 license、0 fork（LOOSER113/gocryptotrader-bot 真实 README 摘录）
+  const offrepo = { repo: 'LOOSER113/gocryptotrader-bot', lang: 'HTML', forks: 0, license: '', created: '2026-12-09', pushed: '2026-12-09' };
+  console.assert(readmeVerdict(`## Requirements\n- **Windows 10 / 11** (x64)\n## Download & Setup\n[![](assets/x.png)](https://LOOSER113.github.io/gocryptotrader-bot/)\n**Internet connection** — required to fetch app.\n### Leave a little tip\n**ETH**: 0x1A2B9c2ae3550a572e09C99e3E6FF75C3cb51A5E | **TRON**: TVCrvAKP1EuQCD1ZLbFrm8oaj6qdT2h1uj`, offrepo) === 'offrepo-installer', 'off-repo installer with wallet addresses');
+  // 反例：同一个作者但仓库自带安装包（Releases）+ 有 license，不算
+  console.assert(readmeVerdict(`## Download\nGrab the Windows installer from Releases.\n### Donate\nETH: 0x1A2B9c2ae3550a572e09C99e3E6FF75C3cb51A5E`, { ...offrepo, license: 'MIT' }) === null, 'donations alone with a license are fine');
+  // 正例 2：README 全是同一付费产品的 utm 链接，0 fork，建仓后没再 push（Ryze-AI-Adgent/shopify-mcp 模式）
+  const ryze = { repo: 'Ryze-AI-Adgent/shopify-mcp', forks: 0, license: 'MIT', created: '2026-12-03', pushed: '2026-12-03' };
+  const ryzeMd = `[Try Ryze](https://www.get-ryze.ai/?utm_source=github&utm_medium=readme) · [Pricing](https://www.get-ryze.ai/pricing?utm_source=github&utm_medium=readme) · [Docs](https://www.get-ryze.ai/docs?utm_source=github&utm_medium=readme)`;
+  console.assert(readmeVerdict(ryzeMd, ryze) === 'utm-funnel', 'utm-only README with no community is a lead-gen page');
+  // 实探：同一产品的 www./help. 子域归一个主域（Ryze 两个仓库三个子域都指向 get-ryze.ai）
+  console.assert(readmeVerdict(ryzeMd + `\n[Docs](https://help.get-ryze.ai/x?utm_source=github)`, ryze) === 'utm-funnel', 'subdomains group by registrable domain');
+  // 反例：同样的 utm 链接但仓库还在迭代／有社区，不误杀
+  console.assert(readmeVerdict(ryzeMd, { ...ryze, pushed: '2026-12-13' }) === null, 'utm links in a maintained repo are fine');
+  console.assert(readmeVerdict(ryzeMd, { ...ryze, forks: 12 }) === null, 'utm links with real forks are fine');
   // 2026-11-30 精进：trading card（集换卡）不再误中投资
   console.assert(!classify({ repo: 'a/steam-idler', desc: 'Free Steam idler for trading card farming and achievement management.' }).includes('投资'), 'trading card != 投资');
   console.assert(classify({ repo: 'a/real', desc: 'Options trading journal with backtest and portfolio tracking' }).includes('投资'), 'real trading still hits');

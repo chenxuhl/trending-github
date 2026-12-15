@@ -134,6 +134,7 @@ function mapItems(data) {
   return (data.items || []).map(i => ({
     repo: i.full_name, desc: (i.description || '').trim(), stars: i.stargazers_count,
     lang: i.language || '', delta: i.stargazers_count, created: i.created_at.slice(0, 10),
+    pushed: (i.pushed_at || '').slice(0, 10),
     forks: i.forks_count || 0, license: i.license && i.license.spdx_id || '', topics: i.topics || [], size: i.size,
   }));
 }
@@ -192,11 +193,20 @@ function isScamware(r) {
   // 空壳仓库两周内被 fork 5 次以上只能靠互刷。
   if (r.size !== undefined && r.size <= 200 && !r.lang && r.forks >= 5
       && r.created && Date.now() - new Date(r.created) < 14 * 864e5) return true;
-  // 落地页空壳（2026-12-15 实测：busygktrider92-lab/job-search-bot，163 星）：仓库里只有 README + 73KB 的 index.html
-  // 落地页和图片，README 自称 Python bot，徽章全是空链接（SETUP 2.8K / TESTS GREEN），
-  // 「PowerShell Install Button」指向作者自己的 github.io——与 12-14 的 gocryptotrader-bot 同一骗术换皮，
-  // 这次带了个 MIT LICENSE 文件当掩护、不带收款地址。判定：语言 HTML + 体积 <= 500KB + fork <= 1。
-  // 只影响早期机会/精华等自建池，正常文档站不会进这些池子。
+  // 一次性漏斗仓（2026-12-13 实测：Ryze-AI-Adgent/seo-skills 与 shopify-mcp 同日 2 分钟内创建，
+  // 创建当天即最后一次 push，0 fork，各约 600KB，README 是带 UTM 参数的模板化品牌漏斗头
+  // （「ryze-readme-header-v7」，指回自家付费服务 get-ryze.ai）。判定：Search API 来源 + 新建 30 天内
+  // + 创建 1 天内就停更 + 0 fork + 体积 <= 1MB——正常仓库几天内总会再改 README 或出现 fork。
+  if (r.size !== undefined && r.forks === 0 && r.size <= 1024 && r.created && r.pushed
+      && Date.now() - new Date(r.created) < 30 * 864e5
+      && new Date(r.pushed) - new Date(r.created) <= 864e5) return true;
+  // 无 fork 的 HTML 安装器壳（2026-12-13 实测：busygktrider92-lab/job-search-bot，纯 HTML 仓库 414KB、
+  // 0 fork、163 星，README 是「PowerShell 一键安装」大按钮指向自家 github.io 安装页，
+  // 徽章全部无链接装饰（SETUP-2.8K / TESTS-GREEN），描述末尾被截断）。判定：HTML 唯一语言 + 0 fork
+  // + 体积 <= 1MB + 星 >= 100——真实项目到 100 星不会一个 fork 都没有。
+  // 2026-12-15 另一台机器独立写了一条更宽的 HTML 空壳规则（fork<=1、不限星数），两套同目标，都保留：
+  // 元数据规则先走（便宜），下面 readmeVerdict 抽检兜底。
+  if (r.lang === 'HTML' && r.forks === 0 && r.size !== undefined && r.size <= 1024 && r.stars >= 100) return true;
   if (r.size !== undefined && r.size <= 500 && r.lang === 'HTML' && r.forks <= 1) return true;
   // 仓库名本身是某产品的推广文案后缀，且无 fork 无 license
   if (/-(pass|promo|coupon|deal)s?$/i.test(name) && r.forks === 0 && !r.license) return true;
@@ -535,6 +545,13 @@ if (args.selftest) {
   // 落地页空壳（2026-12-15）：HTML + 小体积 + 无社区，字段取自真实 API 返回
   console.assert(isScamware({ repo: 'busygktrider92-lab/job-search-bot', desc: 'Community-driven job search bot for Telegram with smart filters, instant alerts, and resume tailorin', lang: 'HTML', size: 420, forks: 1, license: 'MIT', created: '2026-11-26' }), 'HTML landing-page shell posing as a Python bot');
   console.assert(!isScamware({ repo: 'acme/landing-page', desc: 'Marketing site for our product, plain HTML', lang: 'HTML', size: 450, forks: 14, license: 'MIT' }), 'HTML site with real forks is not a shell');
+  // 一次性漏斗仓（2026-12-13）：同日批量创建、创建当天即停更、0 fork、小体积、README 带品牌 UTM 漏斗
+  console.assert(isScamware({ repo: 'Ryze-AI-Adgent/seo-skills', desc: 'Claude skills for Google Search Console audits, traffic drops, indexing, and keyword research, with optional Ryze AI access.', lang: 'Python', size: 587, forks: 0, stars: 285, license: 'MIT', created: new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10), pushed: new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10) }), 'set-and-forget funnel repo (Ryze seo-skills)');
+  console.assert(isScamware({ repo: 'Ryze-AI-Adgent/shopify-mcp', desc: 'Claude skills to analyze Shopify orders, refunds, customer cohorts and product performance, with an offline CSV path.', lang: 'Python', size: 680, forks: 0, stars: 272, license: 'MIT', created: new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10), pushed: new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10) }), 'set-and-forget funnel repo (Ryze shopify-mcp)');
+  console.assert(!isScamware({ repo: 'alice/active-tool', desc: 'A small utility that renames photo files by date.', lang: 'Python', size: 900, forks: 0, stars: 120, license: 'MIT', created: new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10), pushed: new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10) }), 'small repo still receiving pushes is not a funnel repo');
+  // 无 fork 的 HTML 安装器壳（2026-12-13）：job-search-bot，外站一键安装按钮 + 装饰徽章
+  console.assert(isScamware({ repo: 'busygktrider92-lab/job-search-bot', desc: 'Community-driven job search bot for Telegram with smart filters, instant alerts, and resume tailorin', lang: 'HTML', size: 414, forks: 0, stars: 163, license: 'MIT' }), 'HTML-only zero-fork installer shell');
+  console.assert(!isScamware({ repo: 'bob/docs-site', desc: 'Documentation site generator with search built in.', lang: 'HTML', size: 800, forks: 12, stars: 300, license: 'MIT' }), 'HTML repo with forks is not flagged');
   console.assert(!isScamware({ repo: 'alice/tiny-new-script', desc: 'A small utility that renames photo files by date.', lang: 'Python', size: 45, forks: 6, license: 'MIT', created: new Date(Date.now() - 5 * 864e5).toISOString() }), 'small new script with a language is not scamware');
   console.assert(!isScamware({ repo: 'bob/growing-tool', desc: 'CLI that converts CSV invoices into ledger entries.', lang: 'Go', size: 180, forks: 9, license: 'Apache-2.0', created: new Date(Date.now() - 3 * 864e5).toISOString() }), 'small but coded and lang-declared is not scamware');
   // 反例：真项目有代码体积，不误杀

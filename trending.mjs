@@ -192,6 +192,12 @@ function isScamware(r) {
   // 空壳仓库两周内被 fork 5 次以上只能靠互刷。
   if (r.size !== undefined && r.size <= 200 && !r.lang && r.forks >= 5
       && r.created && Date.now() - new Date(r.created) < 14 * 864e5) return true;
+  // 落地页空壳（2026-12-15 实测：busygktrider92-lab/job-search-bot，163 星）：仓库里只有 README + 73KB 的 index.html
+  // 落地页和图片，README 自称 Python bot，徽章全是空链接（SETUP 2.8K / TESTS GREEN），
+  // 「PowerShell Install Button」指向作者自己的 github.io——与 12-14 的 gocryptotrader-bot 同一骗术换皮，
+  // 这次带了个 MIT LICENSE 文件当掩护、不带收款地址。判定：语言 HTML + 体积 <= 500KB + fork <= 1。
+  // 只影响早期机会/精华等自建池，正常文档站不会进这些池子。
+  if (r.size !== undefined && r.size <= 500 && r.lang === 'HTML' && r.forks <= 1) return true;
   // 仓库名本身是某产品的推广文案后缀，且无 fork 无 license
   if (/-(pass|promo|coupon|deal)s?$/i.test(name) && r.forks === 0 && !r.license) return true;
   if (/\b(premium|crack|cracked|portable|keygen|activator|license[- ]key|full[- ]version|mev[- ]x64)\b/i.test(name)
@@ -526,6 +532,9 @@ if (args.selftest) {
   // 刷星工场克隆（2026-12-10）：三仓库同日创建、forks 全 87、体积 ~100KB、无语言，字段取自真实 API 返回
   console.assert(isScamware({ repo: 'Oiltheexemplify/ai-crypto-signals', desc: 'AI crypto signal bot for Windows. Real time entries, take profit and stop loss for BTC, ETH and top altcoins. Works as a desktop app or Telegram bot.', lang: '', size: 103, forks: 87, license: 'MIT', created: new Date(Date.now() - 5 * 864e5).toISOString() }), 'farm-cluster clone: tiny shell, no lang, 87 same-day forks');
   console.assert(isScamware({ repo: 'ObsidianPacker/crypto-grid-bot', desc: 'Free grid trading bot for Binance, Bybit and OKX. Simple Windows app with backtesting, auto compounding and Telegram alerts. No subscription.', lang: '', size: 119, forks: 87, license: 'MIT', created: new Date(Date.now() - 5 * 864e5).toISOString() }), 'farm-cluster clone #2');
+  // 落地页空壳（2026-12-15）：HTML + 小体积 + 无社区，字段取自真实 API 返回
+  console.assert(isScamware({ repo: 'busygktrider92-lab/job-search-bot', desc: 'Community-driven job search bot for Telegram with smart filters, instant alerts, and resume tailorin', lang: 'HTML', size: 420, forks: 1, license: 'MIT', created: '2026-11-26' }), 'HTML landing-page shell posing as a Python bot');
+  console.assert(!isScamware({ repo: 'acme/landing-page', desc: 'Marketing site for our product, plain HTML', lang: 'HTML', size: 450, forks: 14, license: 'MIT' }), 'HTML site with real forks is not a shell');
   console.assert(!isScamware({ repo: 'alice/tiny-new-script', desc: 'A small utility that renames photo files by date.', lang: 'Python', size: 45, forks: 6, license: 'MIT', created: new Date(Date.now() - 5 * 864e5).toISOString() }), 'small new script with a language is not scamware');
   console.assert(!isScamware({ repo: 'bob/growing-tool', desc: 'CLI that converts CSV invoices into ledger entries.', lang: 'Go', size: 180, forks: 9, license: 'Apache-2.0', created: new Date(Date.now() - 3 * 864e5).toISOString() }), 'small but coded and lang-declared is not scamware');
   // 反例：真项目有代码体积，不误杀

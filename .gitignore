@@ -1,3 +1,5 @@
 data/history.json
 data/seen.json
 reports/raw.md
+reports/sidehustle/*
+!reports/sidehustle/KB.md

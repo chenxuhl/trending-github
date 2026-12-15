@@ -19,6 +19,7 @@ reports/              # 产物
   report.md           #   英文主报告（与中文版逐节对应）
   report-zh.md        #   中文主报告（每期读的）
   raw.md              #   脚本底稿（中间产物，不入 git）
+  sidehustle/         #   副业可行性调研：每期一份 <日期>.md + KB.md 跨期结论；除 KB.md 外不入 git（含个人盈利计划，public 仓库不发布）
 ```
 
 ## 日常执行

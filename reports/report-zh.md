@@ -10,30 +10,30 @@
 
 | 项目 | 星数 | 新增 | 是什么 | 怎么用 |
 |---|---:|---|---|---|
-| [reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) | 1,599 |  | 输入竞品链接，扒广告库、像素、SEO 模板、社媒证据，出每条带出处的营销拆解报告（MIT）。 | `npx reverse-engineer-marketing <网址>` 出首份报告。变现：给跨境卖家按份卖拆解，一页纸 500–2000 元，每条结论附出处对冲 AI 不信任。README 内嵌作者自家素材库推广，工具免费。 |
-| [boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | 1,060 |  | 32 个营销技能包：调研、定位、文案、SEO、广告、邮件，含本地商家深度包，营销人出自真实投放（MIT）。 | `npx skills add boringmarketer/boring-marketing-skills`，跑 `/start-here` 加商家名。变现：本地商家月度营销代运营，批量做评价管理和落地页。 |
-| [sellbird](https://github.com/ethanplusai/sellbird) | 11,424 | 新增 | 开源外联平台：找决策人、验邮箱、逐个写冷邮件、发前过目，跑在已有 Claude/ChatGPT 订阅上（AGPL-3.0）。 | Claude Code 里 `sellbird connect`，建搜索画像后批准发送。变现：自用获客，或替 B2B 小团队代运营外联按月收费。冷邮件受收件国反垃圾法约束。 |
-| [contentskills](https://github.com/blotato/contentskills) | 820 |  | 编码助手里的短视频流水线：agent 写分镜、本机渲染竖屏视频，素材不出本机（MIT）。 | 对 agent 说 setup 即装，开 localhost:3000 预览；需 Node 22+ 和 FFmpeg。变现：给商家按条做短视频，报 50–100 元/条；或白标给代理公司按月收费。 |
-| [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 791 |  | 自托管 SEO 和 AI 可见性平台，查 Google 排名和四家 AI 回答怎么提你，带 MCP（AGPL-3.0）。 | 按 docs/SELF_HOSTING.md 部署到自己的 Cloudflare。变现：给客户做「AI 搜索可见性」月度监测。AGPL 对外服务须开源。 |
+| [reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) | 1,599 |  | 输竞品链接，扒广告、SEO、社媒证据，出带出处的营销拆解报告（MIT）。 | `npx reverse-engineer-marketing <网址>` 出报告。变现：给跨境卖家按份卖一页纸拆解，500–2000 元，每条附出处对冲 AI 不信任。 |
+| [boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | 1,060 |  | 32 个营销技能包：调研、文案、SEO、广告、邮件，含本地商家包（MIT）。 | `npx skills add boringmarketer/boring-marketing-skills`，跑 `/start-here` 加商家名。变现：本地商家月度营销代运营，批量做评价管理和落地页。 |
+| [sellbird](https://github.com/ethanplusai/sellbird) | 11,424 | 新增 | 开源外联平台：找决策人、验邮箱、写冷邮件、发前过目，用已有 Claude/ChatGPT 订阅（AGPL-3.0）。 | Claude Code 里 `sellbird connect`，建画像后批准发送。变现：自用获客，或替 B2B 小团队代运营外联。冷邮件受收件国反垃圾法约束。 |
+| [contentskills](https://github.com/blotato/contentskills) | 820 |  | 编码助手里的短视频流水线：agent 写分镜、本机渲染竖屏视频，素材不出本机（MIT）。 | 对 agent 说 setup 即装，开 localhost:3000 预览；需 Node 22+ 和 FFmpeg。变现：给商家按条做短视频，50–100 元/条；或白标给代理公司按月收费。 |
+| [caldrin-search-oss](https://github.com/ankurmans/caldrin-search-oss) | 791 |  | 自托管 SEO 平台：查 Google 排名和四家 AI 回答怎么提你，带 MCP（AGPL-3.0）。 | 按 docs/SELF_HOSTING.md 部署到自己的 Cloudflare。变现：给客户做「AI 搜索可见性」月度监测。AGPL 对外服务须开源。 |
 
 ### 投资
 
 | 项目 | 星数 | 新增 | 是什么 | 怎么用 |
 |---|---:|---|---|---|
-| [quant-trading-math](https://github.com/51bodila/quant-trading-math) | 3,942 |  | 量化交易数学教学仓库：10 级 50 公式，各配人话解释和可跑 Python，附面试题（MIT）。 | clone 后先 `pytest` 验环境，按级别从估值学到组合优化。定位是学习材料，不是实盘系统。作者同期发的 awesome-chatgpt-trading 与之重叠，不必都看。 |
-| [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 669 |  | 本地部署的美股期权终端：持仓希腊字母、盈亏风险、模拟交易、2005 年起期权回测，接三家券商或 CSV（禁商用）。 | `pip install zeus-options-terminal`（Python 3.10+），先接 CSV 或模拟盘熟悉界面再挂真实账户。个人自用可以，商用需授权。 |
-| [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 555 |  | 按新闻实际发布时间回放的美股回测器，检查策略有没有偷看盘后消息；带 LLM 交易 agent 榜单。 | `riskaware backtest --compare buy_and_hold,ema_bounce` 比较策略，再抽查一笔交易的新闻时间和成交时间。适合验证「LLM 选股很准」的说法。 |
+| [quant-trading-math](https://github.com/51bodila/quant-trading-math) | 3,942 |  | 量化交易数学教学仓库：10 级 50 公式，各配解释和可跑 Python，附面试题（MIT）。 | clone 后先 `pytest` 验环境，按级别从估值学到组合优化。学习材料，不是实盘系统。作者同期的 awesome-chatgpt-trading 与之重叠。 |
+| [zeus-options-terminal](https://github.com/jackson-cmd/zeus-options-terminal) | 669 |  | 本地部署的美股期权终端：持仓希腊字母、盈亏风险、模拟盘、2005 年起回测，接券商或 CSV（禁商用）。 | `pip install zeus-options-terminal`，先接 CSV 或模拟盘熟悉界面再挂真实账户。个人自用可以，商用需授权。 |
+| [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 555 |  | 按新闻实际发布时间回放的美股回测器，查策略有没有偷看盘后消息；带 LLM 交易 agent 榜单。 | `riskaware backtest --compare buy_and_hold,ema_bounce` 比较策略，再抽查一笔交易的新闻时间与成交时间，看 LLM 选股准不准。 |
 
 ### 提效
 
 | 项目 | 星数 | 新增 | 是什么 | 怎么用 |
 |---|---:|---|---|---|
-| [shannon](https://github.com/KeygraphHQ/shannon) | 54,359 |  | 自主 AI 渗透 agent：读源码找攻击路径，真跑 exploit 证明漏洞，本地命令行执行（AGPL-3.0）。 | `npx @keygraph/shannon@latest`，交互式配置后扫自己的 Web 应用。仅限授权资产。变现：赏金，但 2026 平台已筑墙，当彩票。 |
-| [llmfit](https://github.com/AlexsJones/llmfit) | 41,032 |  | Rust CLI：读本机 CPU 内存 GPU 显存，列出哪些开源模型和量化档位跑得动，支持集群模式（MIT）。 | `cargo install llmfit` 直接跑。买机器或下权重前先跑，省掉「下完 20GB 跑不动」的循环。 |
-| [libredesk](https://github.com/abhinavxd/libredesk) | 5,262 |  | 单二进制自托管客服台：邮件、网页聊天、WhatsApp 一个收件箱，带知识库、AI 助手、自动分派（AGPL-3.0）。 | Releases 拿二进制或 Docker 起，接 IMAP 嵌聊天组件。变现：给中小商家部署运维收月费，替代按坐席计费的 SaaS。 |
-| [xtool](https://github.com/xtool-org/xtool) | 18,403 | 新增 | 跨平台 Xcode 替代：Linux、Windows、macOS 上用 SwiftPM 构建签名部署 iOS 应用，2.0 beta 支持热重载（MIT）。 | 按 xtool.sh 装好后 `xtool new` 建工程、`xtool dev` 跑、`xtool devices` 装真机。签名需 Apple 开发者账号。没 Mac 也能做 iOS 外包，CI 搬 Linux。 |
-| [learnharness](https://github.com/amosblomqvist/learnharness) | 18,029 | 新增 | 学习用 agent 工作台：先测理解边界，画依赖图，逐步教加变式练习，知识图谱跨会话续进度（AGPL-3.0）。 | 从 learnharness.ai 下载，告知目标和自评水平，照实答第一轮测量，之后跟计划走。适合系统补硬技能。只看过 README，教学效果没实测。 |
-| [openfilm](https://github.com/openfilm/openfilm) | 10,738 | 新增 | 开源 AI 视频 agent：把编码 agent 变成视频 agent，边做片边看，再用自带编辑器手改任何一处（MIT）。 | `npm` 装后在 agent 里发起做片，产出后逐段改。变现：给商家做宣传片。与 hyperframes、OpenMontage 同赛道，选一个用熟。只看 README，未跑完整链路。 |
+| [shannon](https://github.com/KeygraphHQ/shannon) | 54,359 |  | 自主 AI 渗透 agent：读源码找攻击路径，真跑 exploit 证明漏洞，本地跑（AGPL-3.0）。 | `npx @keygraph/shannon@latest`，配置后扫自己的 Web 应用。仅限授权资产。变现：赏金，但 2026 平台已筑墙，当彩票。 |
+| [llmfit](https://github.com/AlexsJones/llmfit) | 41,032 |  | Rust CLI：读本机 CPU 内存 GPU 显存，列出哪些开源模型和量化档位跑得动（MIT）。 | `cargo install llmfit` 直接跑。买机器或下权重前先跑，省掉「下完 20GB 跑不动」的循环。 |
+| [libredesk](https://github.com/abhinavxd/libredesk) | 5,262 |  | 单二进制自托管客服台：邮件、网页聊天、WhatsApp 一个收件箱，带知识库和 AI 助手（AGPL-3.0）。 | Releases 拿二进制或 Docker 起，接 IMAP 嵌聊天组件。变现：给中小商家部署运维收月费，替代按坐席计费的 SaaS。 |
+| [xtool](https://github.com/xtool-org/xtool) | 18,403 | 新增 | 跨平台 Xcode 替代：Linux、Windows、macOS 上用 SwiftPM 构建部署 iOS 应用（MIT） | 按 xtool.sh 装好后 `xtool new` 建工程、`xtool dev` 跑。签名需 Apple 开发者账号。没 Mac 也能做 iOS 外包。 |
+| [learnharness](https://github.com/amosblomqvist/learnharness) | 18,029 | 新增 | 学习用 agent 工作台：先测理解边界，画依赖图，逐步教加变式练习，跨会话续进度（AGPL-3.0）。 | 从 learnharness.ai 下载，告知目标和水平，照实答第一轮测量，之后跟计划走。适合系统补硬技能。效果没实测。 |
+| [openfilm](https://github.com/openfilm/openfilm) | 10,738 | 新增 | 开源 AI 视频 agent：把编码 agent 变成视频 agent，边做边看，再用自带编辑器手改（MIT）。 | `npm` 装后在 agent 里发起做片，产出后逐段改。变现：给商家做宣传片。与 hyperframes 同赛道，选一个用熟。未跑完整链路。 |
 
 ## 二、GitHub 日榜
 

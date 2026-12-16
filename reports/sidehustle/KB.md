@@ -36,9 +36,46 @@
 - 失败模式：老板觉得「没效果」，2–3 个月停付（多个避坑文一致指向，硬流失率无数据）；行业软文称超 50% 餐饮代运营效果不达标（轶事）。对策：低价轻托管卡位（评价回复+资料维护）+ 合同按季收 + 每周可见的交付动作。
 - 本路径必须有线下腿：不做销售/客服的人不适合。
 
+## YouTube 频道审计与包装咨询（2026-12-16 首次调研）
+
+- 具名顾问官方页标价：Koch Consulting 审计 $1,500、Business Channel Plan $3,000、Strategy & Packaging $4,000/月（最少 3 个月）、Channel Management $5,500/月（最少 3 个月）(kochconsulting.co/youtube-channel-audit)。Keep Uploading $149/月短信咨询、$350 含 1 小时 Zoom 加书面方案、$27 Playbook、免费 teardown 前 100 份之后 $99 (keepuploading.com)。均为官方页面标价。
+- 二手汇总（Mark Studios 博客，含联盟链接，从业者自述/软文）：Nadine Sykora $247/$997、Collin Michael $499/$2,000+、Jen Hardy $500/$1,200/$2,500、grouphugs $750 审计/$1,500 月起（6 个月最低）、Branzly $299/月、Rare Social £497 审计/£1,500/£3,000 月费。未逐一核实原站。
+- 收入口径：Mark Studios 自称 8,000+ 订单、4,500+ 客户、$1M+ Fiverr orders（厂商口径，无第三方验证）。其余带收入数字案例无来源。
+- 低价带：Fiverr YouTube 审计搜索 2,600+ 结果，首页 gig $5–$50（Mark Studios 转引，Fiverr/Upwork 403 无法直核）。OverseerOS 规划区间：基础审计 $150–$500、增长 $500–$2,000、战略 $2,000–$7,500+（厂商内容，非成交价）。
+- 工具成本：TubeLab Starter $29/月、Pro $39/月、Team $100/月；credits 200 枚 $0.15/枚、400/1,000 枚 $0.10/枚；搜索调用 1–5 credits，频道/视频/字幕/评论读取免费 (tubelab.net/pricing、tubelab.net/docs/skill.md，官方)。免费替代：YouTube Data API 默认每天 10,000 配额，search.list 每天 100 次 (developers.google.com/youtube/v3/determine_quota_cost)。
+- TubeLab 联盟：20% 佣金、首 12 次付款、30 天结算 (tubelab.net/blog/affiliates-program，官方)。TubeLab 自身营收无来源；官网页脚有「10,000+ creators」「$500/Day」等证言（厂商口径）。
+- 平台政策：YouTube 2025-07-15 把「重复性内容」更名为「不实内容」，写明通用或非原创模板生成的 AI 内容不符合创收条件 (support.google.com/youtube/answer/1311392，官方)。
+- 获客可见打法：免费 teardown 引流再升月费、免费审计清单、MCP 目录分发。冷私信/评论区/社群获客无来源。
+
+## AI 搜索可见性（2026-12-16 补第 1 期缺口）
+
+- 同类付费证据成立：Caldrin 自己卖 Managed AI SEO $2,500–$6,000/月（Growth 承诺 12 个月、Sprint $3,500/月 3 个月），开源仓库明确不含白标、多客户、结账 (caldrin.co/pricing、仓库 README，官方)。
+- 自助 SaaS 标价：Knowatoa $99/$199/$399 月付（年付 $990/$1,990/$3,990，含每月 20 次白标审计 PDF）、Peec 品牌版 $95–$495/月、机构版 $245–$795/月、Rankscale €99–€780/月、Ahrefs Brand Radar Prompt Tracking 起价 $50/月、AI Visibility Index 起价 $199/月（平台/官方标价）。Profound 2026-09 下线 $399/$499 档，只保留 Enterprise 定制 (tryprofound.com/pricing，官方)。
+- 成本：开源同类追踪器自述 OpenAI API + GitHub Actions 每月 $10 以内 (llm-visibility-tracker README，从业者自述)；Caldrin 自托管 BYOK，无金额口径。
+- 指标不稳：Caldrin 自家论文（48 prompts、同日重复采集）指出不同计数口径报出的可见度不同；播客单集标题「19% or 51%: Which AI Report Do You Believe?」(caldrin.co/research，厂商自家研究)。
+- 挤压：免费层（Ahrefs 免费 checker、Peec 免费 GEO Report、Knowatoa 免费审计）+ 多个 MIT/AGPL 开源同类 + Apify 现成 Actor；小企业一次性审计挂牌价无来源（Upwork/Fiverr 403、Reddit 403）。带收入数字的案例研究未找到。
+
+## 短视频代做（2026-12-16 补第 1 期缺口）
+
+- 国内平台标价（猪八戒，zbj.com/fuwu/jianji/，平台标价）：口播剪辑 ¥58–¥60/条、医美口播 ¥50、门店宣传片 ¥88、服装推销 ¥100、专业成片 ¥500、中学片 ¥1000。
+- 从业者口头报价（小红书/知乎经 smzdm 二手汇编，轶事，未直接核实）：批量信息流 5–8 元/条；常规口播 30–50 元/条；IP 口播 40–80 元/30 秒；私单 200–2000 元/条（第二篇自称单一信源）。
+- 代运营月费：国内 8,000–15,000 元/月（8–12 条）至 25,000–30,000+ 元/月（givegroup.cn，厂商口径）。
+- 台湾：屿屿创意纯剪辑 1,500–3,000 TWD/支、企划+剪辑 3,500–8,000 TWD/支、代操月费 15,000–50,000+ TWD/月（厂商自述）；自述单支 3,500 TWD、一年 200+ 支破 50 万流量短片。
+- 海外：Freelancer.com 实时项目 $21–$427；单个 $87–$118 项目 57–146 人竞标（平台数据 2026-12-16）→ 供给远密于需求。美元区 agency 月费无来源。
+- 成本与合规：剪映 SVIP 官方 758 元/年、连续包年 599 元/年、单月 79 元（媒体转述）；抖音企业号蓝 V 600 元/年（搜索摘要，未打开原页）；AI 生成视频 2025-09-01 起须加显著显式标识 (cac.gov.cn/2025-03/14/c_1743654684782215.htm，官方)。
+- 失败模式：改稿返工（一单改四版、4 小时时薪不到 12 元，知乎亲历二手转述）、试剪白嫖/收钱失联（轶事汇编）；平台竞标价格被压到 $20–200。国内具名带真实收入的个人/机构未找到。
+
+## 独立 SaaS 目录提交与增长代运营（2026-12-16 首次调研）
+
+- 产品化标价：ListingBott $299 首 100 用户、$399 首 1k、$499 首 2k、$999 beta 后；$99/月 20 目录；$999 加购 10 条 DR30–77 DoFollow。页面自称 2,500+ 客户、1,000+ 创始人（厂商口径/平台标价，listingbott.com）。
+- 其他平台：TinyLaunch Premium Launch $39/次、Feedback $249、Public Review $399、Combo $550、Featured Spot $30/周 (tinylaunch.com/pricing，平台标价)；Launching Next 免费提交+$99 加急。The HOTH Managed SEO 起价 $275/月、Link Building 起价 $99/单 (thehoth.com，厂商口径)；WebFX 起价 $2,900/月 (webfx.com/seo/pricing/，厂商口径)；WebFX 长文自述小团队/freelancer $500–$1,500/月（厂商内容营销，非成交价）。
+- 低价地板：SEOClerks 同类百条链接包 $1–$5，单量 10,629（平台数据）。
+- 风险：Google 官方把自动程序创建链接、劣质目录/书签站链接列为垃圾链接 (developers.google.com/search/docs/essentials/spam-policies)；ListingBott FAQ 只保证 DR 0–15 两个月内，承认 DR 40+ 站提交 100 个目录难显著涨 DR（厂商自我披露）。
+- 工具成本：AIsa 免费档每月 $1 余额、Developer 最低充 $10、结果从 $0.001/次计费 (aisa.one/pricing，官方)；仓库只用免费目录，作者估算若全买付费目录可省 $441；README 明示 AIsa 链接是作者推荐链接。
+- 独立个人靠此月入数字未找到；Upwork/Fiverr 被拦。
+
 ## 未调研（下期遇到再查）
 
-- AI 搜索可见性监测（caldrin 类）的同类付费证据与定价。
-- 短视频流水线接单的真实行情（按条定价有无来源）。
 - 小游戏出海（opengame 类）的分成数据与国内资质代办行情。
 - 冷邮件之外的获客渠道实测（SEO 目录、社区发帖）在 2026 的有效性。
+- teardown 类带收入数字案例（第 1、2 期均未找到）。

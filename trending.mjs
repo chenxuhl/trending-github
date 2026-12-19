@@ -208,6 +208,16 @@ function isScamware(r) {
   // 元数据规则先走（便宜），下面 readmeVerdict 抽检兜底。
   if (r.lang === 'HTML' && r.forks === 0 && r.size !== undefined && r.size <= 1024 && r.stars >= 100) return true;
   if (r.size !== undefined && r.size <= 500 && r.lang === 'HTML' && r.forks <= 1) return true;
+  // 交易模板刷星农场（2026-12-19 实测：51bodila/awesome-chatgpt-trading、maxdeg0/awesome-astra-trading、
+  // Carm1ne6/quant-strategies、DipperPol/quant-formulas-trading 与上期 quant-trading-math 同批：
+  // 新建 30 天内冲到百星、forks >= 40（多数 fork/star >15%），创建后 4 天内最后一次 push 且此后停更 5 天以上，
+  // 描述是 GPT-6.3 Astra / quant trading 类模板，多个账号共用 X 关注徽章与同套数字（44 策略、13 回测、100 提示词）。
+  // 判定：Search API 来源 + 描述模板 + 上述全部条件；活跃仓库、低 fork、老仓不算。
+  if (r.size !== undefined && r.stars >= 100 && r.forks >= 40 && r.created && r.pushed
+      && /\b(?:GPT-?6\.3\s*Astra|quant[\s-]*(?:trading|strategies|formulas|playbook)|trading\s+agent)\b/i.test(r.desc || '')
+      && Date.now() - new Date(r.created) < 30 * 864e5
+      && new Date(r.pushed) - new Date(r.created) <= 4 * 864e5
+      && Date.now() - new Date(r.pushed) >= 5 * 864e5) return true;
   // 仓库名本身是某产品的推广文案后缀，且无 fork 无 license
   if (/-(pass|promo|coupon|deal)s?$/i.test(name) && r.forks === 0 && !r.license) return true;
   if (/\b(premium|crack|cracked|portable|keygen|activator|license[- ]key|full[- ]version|mev[- ]x64)\b/i.test(name)
@@ -552,6 +562,19 @@ if (args.selftest) {
   // 无 fork 的 HTML 安装器壳（2026-12-13）：job-search-bot，外站一键安装按钮 + 装饰徽章
   console.assert(isScamware({ repo: 'busygktrider92-lab/job-search-bot', desc: 'Community-driven job search bot for Telegram with smart filters, instant alerts, and resume tailorin', lang: 'HTML', size: 414, forks: 0, stars: 163, license: 'MIT' }), 'HTML-only zero-fork installer shell');
   console.assert(!isScamware({ repo: 'bob/docs-site', desc: 'Documentation site generator with search built in.', lang: 'HTML', size: 800, forks: 12, stars: 300, license: 'MIT' }), 'HTML repo with forks is not flagged');
+  // 交易模板刷星农场（2026-12-19）：新建即爆星、创建后几天内停更、forks 比例异常、描述是同一套 GPT-6.3 Astra / quant 模板
+  const daysAgo = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  console.assert(isScamware({ repo: 'maxdeg0/awesome-astra-trading', desc: 'Turn GPT-6.3 Astra into a 24/7 autonomous quant trader — 44 strategies, 13 runnable Python backtests, 100 Astra prompts & risk guardrails.', lang: 'Python', size: 1058, forks: 88, stars: 235, license: 'NOASSERTION', created: daysAgo(8), pushed: daysAgo(8) }), 'template trading farm: single-day repo, 37% fork ratio');
+  console.assert(isScamware({ repo: 'Carm1ne6/quant-strategies', desc: 'The quant playbook your AI runs: a GPT-6.3 Astra agent that works the desk alone, 14 strategies AQR, Bridgewater & WorldQuant published, 10 bots on SEC 13F & CFTC hedge fund data and 10 desks. Codex, Claude Code & Grok Bot.', lang: 'Python', size: 3033, forks: 66, stars: 382, license: 'MIT', created: daysAgo(9), pushed: daysAgo(8) }), 'template trading farm #2');
+  console.assert(isScamware({ repo: 'DipperPol/quant-formulas-trading', desc: 'Quant formulas for trading, plug into Claude Code, Grok & any AI: Kelly, Black-Scholes, Avellaneda-Stoikov, Almgren-Chriss, Deflated Sharpe, risk parity. 49 functions, 42 tests, 1-command install.', lang: 'Python', size: 932, forks: 46, stars: 190, license: 'MIT', created: daysAgo(9), pushed: daysAgo(9) }), 'template trading farm #3');
+  console.assert(isScamware({ repo: '51bodila/awesome-chatgpt-trading', desc: 'Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3 Astra as the brain. Backtests, a bull vs bear committee, paper and live trading on Alpaca. Works with ChatGPT and Codex.', lang: 'Python', size: 7907, forks: 141, stars: 1185, license: 'NOASSERTION', created: daysAgo(8), pushed: daysAgo(5) }), 'template trading farm: pushed for 3 days then stopped');
+  console.assert(isScamware({ repo: '51bodila/quant-trading-math', desc: 'The math behind quant trading bots: 10 levels, 50 formulas, 148 tested Python functions for any trading system. Interview questions included.', lang: 'Python', size: 12000, forks: 892, stars: 4100, license: 'MIT', created: daysAgo(10), pushed: daysAgo(9) }), 'template trading farm: same-account prior repo');
+  console.assert(!isScamware({ repo: 'walidboulanouar/freefall', desc: 'The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.', lang: 'Python', size: 11100, forks: 5477, stars: 31635, license: 'MIT', created: daysAgo(4), pushed: daysAgo(1) }), 'active high-fork launch is not a dormant farm');
+  console.assert(!isScamware({ repo: 'alice/quant-trading-agent', desc: 'AI trading agent for US stocks with a stock scanner and backtests.', lang: 'Python', size: 1200, forks: 80, stars: 500, license: 'MIT', created: daysAgo(10), pushed: daysAgo(2) }), 'active quant repo not flagged');
+  console.assert(!isScamware({ repo: 'alice/quant-trading-agent-old', desc: 'AI trading agent for US stocks with a stock scanner and backtests.', lang: 'Python', size: 1200, forks: 80, stars: 500, license: 'MIT', created: daysAgo(60), pushed: daysAgo(55) }), 'old dormant repo beyond 30 days not flagged');
+  console.assert(!isScamware({ repo: 'alice/quant-strategies-small', desc: 'Quant strategies and backtests for ETFs.', lang: 'Python', size: 900, forks: 10, stars: 150, license: 'MIT', created: daysAgo(8), pushed: daysAgo(8) }), 'low-fork quant repo not flagged');
+  console.assert(!isScamware({ repo: 'thita-ai/take-home-assignments', desc: 'Real take-home assessments from Anthropic, OpenAI, Stripe and 170 top tech companies.', lang: 'Python', size: 513, forks: 24, stars: 297, license: 'MIT', created: daysAgo(6), pushed: daysAgo(6) }), 'recent repo below fork threshold not flagged');
+  console.assert(!isScamware({ repo: 'Linus-Ma/CryptoPerpML', desc: 'Deep learning CTA system for cryptocurrency perpetual futures. Quantitative research and systematic trading with PyTorch, walk-forward validation, event-driven backtesting, portfolio risk controls and autonomous cloud paper trading.', lang: 'Python', size: 2627, forks: 11, stars: 355, license: '', created: daysAgo(5), pushed: daysAgo(5) }), 'new research repo below fork threshold not flagged');
   console.assert(!isScamware({ repo: 'alice/tiny-new-script', desc: 'A small utility that renames photo files by date.', lang: 'Python', size: 45, forks: 6, license: 'MIT', created: new Date(Date.now() - 5 * 864e5).toISOString() }), 'small new script with a language is not scamware');
   console.assert(!isScamware({ repo: 'bob/growing-tool', desc: 'CLI that converts CSV invoices into ledger entries.', lang: 'Go', size: 180, forks: 9, license: 'Apache-2.0', created: new Date(Date.now() - 3 * 864e5).toISOString() }), 'small but coded and lang-declared is not scamware');
   // 反例：真项目有代码体积，不误杀

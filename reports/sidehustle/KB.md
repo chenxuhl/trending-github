@@ -35,10 +35,43 @@
 - 国内价格带（来源多为从业者软文，方向可信、绝对值面谈验证）：美团代运营单店基础 3,000–8,000 元/月，含投流 8,000–20,000（chasyi.com/article_detail/5851318）；大众点评代运营报价单基础版 18,000/月（百度文库样例）；公众号代运营 2,000–8,000/月（zhuanlan.zhihu.com/p/702831636）。
 - 失败模式：老板觉得「没效果」，2–3 个月停付（多个避坑文一致指向，硬流失率无数据）；行业软文称超 50% 餐饮代运营效果不达标（轶事）。对策：低价轻托管卡位（评价回复+资料维护）+ 合同按季收 + 每周可见的交付动作。
 - 本路径必须有线下腿：不做销售/客服的人不适合。
+- 海外价格带（2026-12-19 补，厂商/指南口径）：GBP 纯管理 $149–299/月/店（部分 agency $450–650）；本地 SEO 起 $500/月；本地 AI 搜索 GEO $1,300–3,000/月；软件 $40–100/月。来源：firstfoundagency.com/guides/google-business-profile-management-cost（逐项标卖家页面，2026-12-15 更新）；Kairo 2026-12-07 逐家核查：OneUp $15–25、BrightLocal $54、Merchynt $99、Kairo $195、HOTH $275、managed SEO $499+（kairo.so/blog/google-business-profile-management-services-costs，厂商博客）。
+- 打包结论（2026-12-19）：纯 GBP 是低价引流品，钱在「本地 SEO + AI 可见性」打包；实例：Hook Agency 本地 SEO + AEO $3,750/月、12 个月合约（geoagencyreviews.com/geo-agency-pricing 表，agency 挂牌）；AgenticInbound 德国屋顶工 €1,500/月、12 个月含建站（agenticinbound.com/blog/aeo-agency-cost，agency 自报价）；Opteamus GBP $295 起、SEO $595 起、AI 可见性 $995 起 + $1,500 setup、3 个月起（opteamus.net/how-to-choose-an-aeo-agency，厂商口径）。
+- 国内外口径不能直接比价：国内美团/点评 3,000–8,000 元/月常含投流/内容/到店运营；海外 $149–299/月只是资料维护。纯 GBP 单卖容易 2–3 个月流失（沿用 KB 失败模式）。
+
+## YouTube 频道审计 / 选题服务（2026-12-19 首次调研）
+
+- 挂牌价跨度：免费检查 → Mark Studios AI 单视频审计 $49、频道策略 $149/$250、含 60 分钟通话 $499（页面写明 AI 生成、无人复核）→ Playstack $500（20 分钟以上 Loom + 20 项评分 + 模板，2–3 个工作日）→ Menno Kater Proof Sprint €950 一次性（14 天，3 个选题 + 1 个脚本 + 频道设置 + 30 天检查）→ Humble&Brag 审计+策略 €5,000–15,000。Menno 月费：Growth €2,000/月；done-for-you retainer €3,500/月起。来源：mennokater.nl/articles/youtube-channel-audit-cost（从业者自报价，2026-11 复核；Mark Studios、Playstack、Humble&Brag 价格由该文汇总）。可信度：厂商/从业者口径，非成交数据。
+- 工具成本：TubeLab Starter $29/月 200 credits、Pro $39/月（原价 $49）400 credits、Team $100/月 1,000 credits；MCP 搜索 2–5 credits/次，读频道/转录/评论免费；一份审计约 10–20 次搜索。来源：tubelab.net/pricing（官方，2026-12 复核）。
+- 交付边界：公开数据审计只能看标题/缩略图/描述/竞品；看留存和订阅来源需 YouTube Studio 经理权限。AI 生成报告已被压到 $49，人工判断和「替客户改」才是溢价点。来源：mennokater.nl 同上。
+
+## AI 搜索可见性 / GEO 服务（2026-12-19 首次调研）
+
+- Agency 挂牌价：58 家 GEO agency 中 21 家公开价格，美元入门 $2,500–10,000/月，中位 $4,950；37 家不公开。来源：geoagencyreviews.com/geo-agency-pricing（第三方汇总，逐家链官网，2026-11 核查）。
+- 214 家 agency 报价报告（First Page Sage，2026-10，agency 自发布，有利益冲突）：Starter $1,800–4,200/月（中位 $2,950）、Growth $4,500–11,000（中位 $7,400）、Advanced $11,000–22,000（中位 $14,600）；定制 retainer $3,000–15,000（中位 $7,200）；一次性审计 $1,500–12,000（中位 $4,300）；小时价 $125–325。来源：agenticinbound.com/blog/aeo-agency-cost 转引。
+- 本地商家打包价见「本地商家代运营」（AI 搜索 GEO $1,300–3,000/月，SEO+AEO 打包 $3,750/月实例）。
+- 工具价：Otterly $29/$189/$489、Peec $95/$245/$495（industrycontents.com/ai-visibility-tool-pricing，二手对比）；Caldrin Team $19/月 400 credits、Agency $49/月 800 credits + 25 个只读客户账号 + 白标报告、Solo BYOK $0、自托管单项目。来源：caldrin.co/search#pricing（官方，2026-11-29 核查）。按 10 个问题 × 3 引擎 × 每周 4 次 ≈ 120 credits/客户/月，800 credits 约够 6 个客户；25 是只读账号数不是额度。工具只负责测量；卖月报要把改页面/拿引用算进交付。
+- 归因风险：AI 回答每次采样不同；Caldrin 自己也有 citation tracking noise 研究（caldrin.co/research/ai-citation-tracking-measurement-noise，厂商研究）。卖效果前约定「监测口径 + 基线 + 90 天」，不承诺排名式结果。国内做 GEO 要面对 ChatGPT/Perplexity 不可直接用，换本地 AI 搜索又缺定价证据（缺口）。
+
+## AI 短视频接单（2026-12-19 首次调研）
+
+- 平台价：Fiverr AI 视频项目中位 $50，多数 $20–115，典型 3 天交付；30 秒以内 $120/分钟，3 分钟以上 $13/分钟（fiverr.com/resources/guides/costs/ai-video-production-cost，平台指南）。Upwork AI 视频专才 $15–50/小时；5 条 15–30 秒社交广告包 $300–800；8 条/月 retainer $1,500–4,000；单条 AI UGC 15–60 秒 $75–300（upwork.com/hire/ai-generated-video-specialists、upwork.com/hire/ai-ugc-creators，平台官方）。
+- 第三方周报：AI 视频生成/AI UGC 广告一周 544 个岗位，中位固定预算 $60，时薪 $10–27；只有 8% 对新手开放（fastergig.com/upwork-video-editing-niches-2026，一周样本）。结论：平台是红海，直客/本地商家才有利差。
+- 报价卡（vendor/agency 口径，原文明确不是 survey data）：15–30 秒 AI UGC 中带 $75–150；单人成品 $150–350；加字幕/多钩子/第二比例 $250–600；agency $400–900；8 条/月 retainer $1,500–4,000。来源：guides.aicreativeos.com/guides/rates 转引 Anglr（2026-10 更新）。
+- 国内公开报价（厂商指南/软文口径，口径混杂）：电商商品短视频 200–800 元/条；信息流 800–3,000 元/条；品牌短片 3,000–10,000 元/条；平台按秒 20–200 元/秒；月度代运营 6,000–15,000 元。来源：lmylab.com/guides/ai-video-production-cost（2026-12 更新）。
+- 成本：一条 15–30 秒 AI 广告的生成 credits 约 $3–24（按 Kling/Veo 公开价估算，含 2 倍重 roll，不含人工；guides.aicreativeos.com/guides/rates，个人估算非官方）；$10 的 Upwork 单会亏。
+
+## 价格口径（2026-12-19 补充）
+
+- 挂牌价 ≠ 成交价：本期 GEO、YouTube 审计、AI 视频价格来自卖家官网、平台指南或第三方汇总，没看到成交数据；首年可收价按低于挂牌价估，报告里标「情景」。
+- Agency 自报价有利益冲突：First Page Sage、AgenticInbound、FirstFound、Kairo、Menno Kater 都在卖服务/工具；引用保留「厂商/从业者口径」，不当中立统计。
+- 平台中位价与直客价差 3–10 倍：Fiverr AI 视频中位 $50，直客报价卡 $150–600；不要用平台中位价判断直客市场，也不要用 agency 挂牌价判断新人能收的价。
+- 月费制不是原罪：上期教训是获客工时必须计入分母；本期补：低单价 + 高流失的月费制才输给按份制，高单价 GEO 月报在 $800+/月时单位产出仍高于一次性审计。
 
 ## 未调研（下期遇到再查）
 
-- AI 搜索可见性监测（caldrin 类）的同类付费证据与定价。
-- 短视频流水线接单的真实行情（按条定价有无来源）。
+- 国内 GEO / AI 可见性服务的真实成交价（本期只有海外 agency 挂牌价；主报告 500–2,000 元/月/站是推算）。
+- YouTube 审计的国内成交价与复购率（本期只有海外挂牌价）。
+- AI 短视频在国内本地商家中的复购率与交付时长（本期只有平台挂牌价和厂商报价）。
 - 小游戏出海（opengame 类）的分成数据与国内资质代办行情。
-- 冷邮件之外的获客渠道实测（SEO 目录、社区发帖）在 2026 的有效性。
+- 冷邮件之外的获客渠道实测（SEO 目录、社区发帖、合作伙伴）在 2026 的有效性。

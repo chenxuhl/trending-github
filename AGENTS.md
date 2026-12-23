@@ -31,7 +31,12 @@ skill 是项目级、跨 harness 的：源文件在 Agent Skills 标准位置 `.
 ```bash
 node trending.mjs              # 抓取三榜+早期机会+种子信号+自建清单，输出 reports/raw.md
 node trending.mjs --selftest   # 离线自检：解析器/打分/去重断言，HTML 改版后先跑
+node .agents/skills/trending/scripts/check-report.mjs   # 写完中英文报告后校验（5 节、链接/行数一致、字数上限、榜单顺序）
 ```
+
+新工作区第一次跑会缺 `data/seen.json`（被 gitignore），脚本的「本期新增」输出 `新增 0 个（vs 首次）` 不可用；新增判定改为对比 git 里上一期 `reports/report-zh.md` 的各同名表格。跑完脚本会生成 seen/history，下期起恢复正常。
+
+`reports/sidehustle/` 历史期次不入 git，本机工作区通常也只有 `KB.md`；「上期路径回顾」以 KB 里的既往结论为准。
 
 ## 排查
 
@@ -39,3 +44,4 @@ node trending.mjs --selftest   # 离线自检：解析器/打分/去重断言，
 - star 数异常 → GitHub 改 HTML：跑 `--selftest`，修 `parseTrending` 正则
 - 种子信号为空 → `gh auth token` 失效（认证限流 30 req/min）
 - 早期机会为空 → 检查 `data/seeds.json` 的 topic 词是否还有效
+- 本机 Git Bash 的 `/tmp` 实际是 `D:\tmp`，Node 传 `/tmp/x` 会报找不到文件 → 临时脚本/中间文件放项目内 `.tmpwork/`，收尾删掉

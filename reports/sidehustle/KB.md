@@ -68,6 +68,28 @@
 - 平台中位价与直客价差 3–10 倍：Fiverr AI 视频中位 $50，直客报价卡 $150–600；不要用平台中位价判断直客市场，也不要用 agency 挂牌价判断新人能收的价。
 - 月费制不是原罪：上期教训是获客工时必须计入分母；本期补：低单价 + 高流失的月费制才输给按份制，高单价 GEO 月报在 $800+/月时单位产出仍高于一次性审计。
 
+## 企业知识库/RAG 私有化部署（2026-12-23 首次调研）
+
+- 官方标品价：FastGPT 托管（Sealos）1 万元起/月（3 个月起）或 12 万元起/年，多节点 2.2 万元起/月（fastgpt.cn 官方）；Dify Professional $590/年、Team $1,590/年（dify.ai 官方）。开源定制软文口径 5–15 万元/4–8 周、大型私有化 25 万元起（shushangyun.com，软文）；百度摘要另有 1.8–4 万一次性、包装开源模型 3,800–2.8 万（未见原文）。来源：fastgpt.cn/reference/fastgpt-commercial-pricing-deployment、fastgpt.cn/price、dify.ai/zh/pricing、shushangyun.com/article-40929.html
+- 海外实施/月维护报价本期未找到（Clutch、Upwork 被 Cloudflare 拦截）；带收入数字的同类案例本期未找到。
+- 工时与成本：装完 1–2 天，调到答得准要几周，数据整理常是最大成本项（netenginedata.com 服务商口径）；FastGPT 官方容量 100 万向量 4c8g/50GB（doc.fastgpt.cn 官方）。k-graph-saas 需 Neo4j+Milvus+LLM API，8c16g 起步为推算无来源。
+- 合规：仅向境内公众提供生成式 AI 服务需安全评估/算法备案，企业内部自用不适用（cac.gov.cn/2023-07/13/c_1690898327029107.htm，官方）。Dify 自 2026 改版协议，多租户运营需商业授权（服务商转引 LICENSE，未核原文）。
+- 失败模式：软文引二手报告称私有化项目落地率 41%、59% 停滞（sohu.com/a/1021892562_122547685，软文，不可核）。
+
+## 建站 + WhatsApp 外呼（2026-12-23 首次调研）
+
+- 建站挂牌价：国内模板站 1,999 元一口价、自助 500–3,000 元/年、入门定制 2,000–8,000 元（niushe.cc/website-price）；巴西 freelancer R$3,000–15,000、WordPress 定制 R$2,000–20,000+（solucoessoftlab.com）；美国 freelancer $500–5,000+、agency $5,000–15,000+（wpengine.com 指南 2026-10）。均为挂牌价，无成交数据。
+- 合规红线：Meta 只允许联系已 opt-in 者，24 小时窗口外只能发审核模板（business.whatsapp.com/policy）；从 Google Maps 抓号冷发违反该政策。Evolution API 的 Baileys 模式是逆向模拟 WhatsApp Web，冷号群发被举报会限流/封号，大批量须走官方 Cloud API（cubosuite.com.br 厂商博客）。
+- 工具与费率：Evolution API 免费（Apache-2.0），VPS R$20–36/月（resenhasaas.com.br，二手）；Z-API $29/号/月（z-api 官方）；Mercado Pago Pix 0.99%（nacao.digital 二手）、Stripe 巴西卡 3.99%+R$0.39、Pix 1.19%（stripe.com/br 官方）。
+- 回复率：冷 WhatsApp 1–5%、通用群发 2–8%，屏蔽率 >2–3% 触发 Meta 处置（sbl.so 二手博客）。中文区不用 WhatsApp，换微信/本地渠道。
+- 案例：中文区自媒体投稿单人海外小镇餐厅 demo→联系，首单 £600、峰值月 20–30 单（jxxy.net，轶事）；巴西/拉美带收入数字案例未找到。
+
+## 作者/仓库自曝的 ToS 风险（2026-12-23 补）
+
+- res（竞品 SaaS 逆向技能）示例文档记录 ClickUp ToS 1.5 禁逆向、3.9/4.13 禁抓取/竞品用途，Pipedrive s.4.1 禁逆向与 competitive analysis（alextnetto/res examples/*/00-charter.md，原条款链官网）。hiQ v LinkedIn（2022）：公开数据不违 CFAA，但违反用户协议仍可民事和解（维基条目）。
+- 结论：拆竞品路径应改成客户自有/授权产品上的重建评估；带收入数字的 teardown 案例两期均未找到。
+- contentskills（2026-12-23 调研）：MIT 免费本地视频管线（Node 22+/FFmpeg/uv，lite ~1 GB、全量 ~2.5 GB）；只覆盖剪辑/图形，不是 AI 数字人 UGC，不能套 $75–300 单条 UGC 报价；成品需人工 Approve；唯一付费依赖 Blotato 无免费档，Solo $29/月、Team $97、Agency $197（blotato.com/pricing 官方）。YouTube 2025-07-15 起将批量重复内容列为不可变现（support.google.com/youtube/answer/1311392）。
+
 ## 未调研（下期遇到再查）
 
 - 国内 GEO / AI 可见性服务的真实成交价（本期只有海外 agency 挂牌价；主报告 500–2,000 元/月/站是推算）。

@@ -200,6 +200,18 @@ function isScamware(r) {
   if (r.size !== undefined && r.forks === 0 && r.size <= 1024 && r.created && r.pushed
       && Date.now() - new Date(r.created) < 30 * 864e5
       && new Date(r.pushed) - new Date(r.created) <= 864e5) return true;
+  // 伪商业软件「Setup Guide」农场（2026-12-28 实测：JORDANLAB19/thermo-scientific-amira、Bozkurt2002/hedge、
+  // L3iborisov07/goose-ai 同一模板：盗用商业软件名或编名字，Rust 占位，0 fork 无真实 license，描述带 Windows，
+  // topics 给同一个名字批量堆 -pc/-pro/-desktop/-portable/-review/-tutorial/-windows-11，README 的下载按钮指向
+  // <owner>.github.io。判定：fork<=1 + 描述含 Windows + 这类后缀 topic >= 3。
+  const SPAM_TOPIC = /-(pc|pro|desktop|portable|review|tutorial|windows|windows-11|guide|download)$/;
+  if (r.forks <= 1 && /\bwindows\b/i.test(r.desc || '') && r.topics
+      && r.topics.filter(t => SPAM_TOPIC.test(t)).length >= 3) return true;
+  // 无源码的产品推广仓库（2026-12-28 实测：superdesk-one/superdesk 8 天 2051 星、1 fork、无语言无 license，
+  // 仓库只有 README 和截图，全指向自家 closed beta 站点与定价页）。判定：Search API 来源 + 无语言 + fork<=1
+  // + 无 license + 星 >= 100 + 新建 60 天内。
+  if (r.size !== undefined && !r.lang && r.forks <= 1 && !r.license && r.stars >= 100
+      && r.created && Date.now() - new Date(r.created) < 60 * 864e5) return true;
   // 无 fork 的 HTML 安装器壳（2026-12-13 实测：busygktrider92-lab/job-search-bot，纯 HTML 仓库 414KB、
   // 0 fork、163 星，README 是「PowerShell 一键安装」大按钮指向自家 github.io 安装页，
   // 徽章全部无链接装饰（SETUP-2.8K / TESTS-GREEN），描述末尾被截断）。判定：HTML 唯一语言 + 0 fork
@@ -555,6 +567,15 @@ if (args.selftest) {
   console.assert(!isScamware({ repo: 'alice/tiny-new-script', desc: 'A small utility that renames photo files by date.', lang: 'Python', size: 45, forks: 6, license: 'MIT', created: new Date(Date.now() - 5 * 864e5).toISOString() }), 'small new script with a language is not scamware');
   console.assert(!isScamware({ repo: 'bob/growing-tool', desc: 'CLI that converts CSV invoices into ledger entries.', lang: 'Go', size: 180, forks: 9, license: 'Apache-2.0', created: new Date(Date.now() - 3 * 864e5).toISOString() }), 'small but coded and lang-declared is not scamware');
   // 反例：真项目有代码体积，不误杀
+  // 2026-12-28：伪商业软件 Setup Guide 农场（三个仓库真实元数据）
+  const farmTopics = n => [n + '-review', n + '-tutorial', n + '-windows-11', n + '-pc', n + '-pro', n + '-desktop'];
+  console.assert(isScamware({ repo: 'JORDANLAB19/thermo-scientific-amira', desc: 'Thermo Scientific Amira; 3D visualization and analysis software for scientific imaging on Windows desktop', lang: 'Rust', size: 601, forks: 0, license: 'NOASSERTION', stars: 626, topics: farmTopics('thermo-scientific-amira') }), 'fake commercial software farm: thermo-scientific-amira');
+  console.assert(isScamware({ repo: 'Bozkurt2002/hedge', desc: 'Hedge; file integrity and backup tool for Windows desktop', lang: 'Rust', size: 697, forks: 0, license: 'NOASSERTION', stars: 621, topics: farmTopics('hedge') }), 'fake commercial software farm: hedge');
+  console.assert(isScamware({ repo: 'L3iborisov07/goose-ai', desc: 'Goose AI provides a local agent for Windows developers', lang: 'Rust', size: 1311, forks: 0, license: 'NOASSERTION', stars: 430, topics: farmTopics('goose-ai') }), 'fake commercial software farm: goose-ai');
+  console.assert(!isScamware({ repo: 'acme/win-tool', desc: 'A Windows tray tool for clipboard history.', lang: 'C#', size: 400, forks: 20, license: 'MIT', topics: ['windows', 'clipboard', 'tray'] }), 'real Windows tool with forks not flagged');
+  // 2026-12-28：无源码产品推广仓（superdesk 真实元数据）
+  console.assert(isScamware({ repo: 'superdesk-one/superdesk', desc: 'AI analytic desk + Hybrid terminal for tokenized stocks, RWA, IPOs and crypto. MCP server for AI agents + Telegram alerts', lang: null, size: 3134, forks: 1, license: null, stars: 2051, created: new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10) }), 'no-code promo repo for a closed-beta site');
+  console.assert(!isScamware({ repo: 'acme/awesome-data', desc: 'Curated datasets for retail demand forecasting', lang: null, size: 600, forks: 12, license: null, stars: 900, created: new Date(Date.now() - 20 * 864e5).toISOString().slice(0, 10) }), 'dataset list with real forks not flagged');
   console.assert(!isScamware({ repo: 'simonro/edge-scanner', desc: 'Real-time intraday stock scanner for US equities with a browser dashboard', lang: 'Python', size: 3975, forks: 65, license: 'MIT', topics: ['alpaca', 'day-trading', 'finance'] }), 'real repo with code not flagged');
   console.assert(!isScamware({ repo: 'sherotree/free-backlink-sources', desc: 'Free backlink sources for SEO', lang: 'TypeScript', size: 40, forks: 0, license: null, topics: ['seo', 'backlinks'] }), 'small repo with a language not flagged');
   // 反例：正常项目不得误杀

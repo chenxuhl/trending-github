@@ -74,8 +74,92 @@
 - 工具成本：AIsa 免费档每月 $1 余额、Developer 最低充 $10、结果从 $0.001/次计费 (aisa.one/pricing，官方)；仓库只用免费目录，作者估算若全买付费目录可省 $441；README 明示 AIsa 链接是作者推荐链接。
 - 独立个人靠此月入数字未找到；Upwork/Fiverr 被拦。
 
+## 巴西本地商家建站与 WhatsApp 获客（2026-12-17 首次调研）
+
+- 建站价格带（巴西，vendor 指南 alta7.com.br/quanto-custa-um-site；方向可信、绝对值面谈验证）：landing page R$1,200–5,000、简站 R$1,500–7,000、机构站 R$5,000–15,000、freelancer R$800–3,500；.com.br 域名约 R$40/年、主机约 R$60/月、月维护 R$150–350/月；商家自报价 R$497.90 建站、R$1,297.90 含 Google Meu Negócio。
+- 冷发失败模式及收入轶事（blog.mazyos.com.br/vender-sites，课程社区自述/软文，未核实）：首单 Pix 常见 R$300–3,000；有学员冷发 493 家 0 成交；卖方已把群发功能从产品移除；其他自述 R$4,500 实施 + R$200/月、R$10,000、R$2,000/月。CrazyStack 软文（crazystack.com.br/blog/ganhar-dinheiro-com-ia-pratico）：AI 做站 R$500 交付 + R$30–40/月托管，自认不快不自动。
+- 成本：Google Maps Places 官方每 1000 次 Text Search Pro $32、Nearby Search Pro $32、Place Details Pro $17、Essentials $5，各 SKU 每月 5,000–10,000 次免费（developers.google.com/maps/billing-and-pricing/pricing）；Evolution API 托管 R$14.90–29.90/月起（vendor 广告）；WhatsApp 营销消息巴西约 $0.0625/条（第三方转引 Meta，官方页未打开）。
+- 合规红线：WhatsApp 禁止群发/自动化/垃圾信息及非官方客户端（faq.whatsapp.com/717472490411581）；Google Maps Platform 条款禁止抓取/导出 Maps 内容（cloud.google.com/maps-platform/terms）；LGPD B2B 用公开 CNPJ 可援引正当利益，但 MEI/个人联系人仍属个人数据（advcarvalho.com.br 律所文章，摘要）。
+- 工具边界：garimpo README 自带每日上限、冷消息间隔、黑名单闸门，不自动冷发；需自备 Google/Serper key 或 Playwright（有 Captcha 风险）、WhatsApp 和支付账号；Pedágio 是互推链接不是付费墙。
+
+## WhatsApp CRM 部署/白标（2026-12-17 首次调研）
+
+- Meta 定价（官方页直抓 ECONNRESET，取搜索摘要并与第三方页交叉一致；2026-10-01 起按条）：Brazil marketing $0.0625、utility=auth=service $0.0068；India $0.0118/$0.0014；Indonesia $0.0411/$0.025；US-CA $0.025/$0.0034；每号每月 1,000 条 service 免费；2027-01-01 起 India/Indonesia 再降、Colombia utility 升（developers.facebook.com/docs/whatsapp/pricing、voltade.com/resources/guides/whatsapp/whatsapp-business-api-pricing）。
+- 竞品月费（官方页）：Kommo $25/$35/$45 每用户/月（6 个月计费，kommo.com/pricing）；Trengo €119/€299/€499/月（trengo.com/pricing）；Chatwoot $0/$19/$39/$99 每 agent/月、自托管免费（chatwoot.com/pricing）；Wati Growth $64/月（3 用户，季付）、Pro $135/5 用户（wati.io/pricing）；respond.io 年付 $79/$159/$279/月起（respond.io/pricing）；360dialog Regular €49/号/月、Premium €99、Scale €500 + Meta 消息费（360dialog.com/whatsapp-business-api-pricing）。
+- 白标/实施/代理价（服务商挂价）：Wachamp $999 一次性 + $10/$25/$75 每客户；leadsbaker Agency Scale ₹11,999/月（40 工作区）；edesy 白标 ₹25,000/月（10 工作区）；Botsense ₹1,20,000/3 年 55 席；印度接单报价（搜索摘要未打开原页）：iSharp ₹9,999/$190 一次性、Mecverse ₹15,000 + ₹3,000/月、btechwaletech ₹40,000/$600、edesy ₹15,000、Novamind AED 8,000 起。
+- 案例：Zatten 白标 WhatsApp CRM $2.5K MRR，TrustMRR 经 Stripe API 验证截至 2026-09-30（1m.chat/cases/zatten）；wacrm 作者靠 README Hostinger 推荐码 `REFERRALCODE=WACRMHOST` 返佣，Managed Fabula CRM beta 2027 初上线无价格（fabulacrm.tech）；Wazzap 自称 200+ agencies reselling（供应方自证）。
+- 成本：Hostinger Web Apps 促销 $3.99/月（48 个月预付 $191.52）、续费 $16.99/月；Pro $7.99/月、续费 $25.99/月（官网；fabulacrm 写 $2.99/续费 $10.99 与官网不一致）；Supabase Free $0（闲置一周暂停、2 项目）、Pro $25/月起；Vercel Hobby $0、Pro $20/月 + 超额。
+- 风险/规则：模板必须 APPROVED 才能发，被拒不能发；质量 RED 自动暂停——第 1 次 3h、第 2 次 6h、第 3 次禁用（developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-pausing）；违规先警告后 1/3 天、5/7/30 天封禁（policy-enforcement）；MIT 允许改名转售须保留版权声明，注意 Meta 商标。
+
+## AI logo/品牌设计接单（2026-12-17 首次调研）
+
+- 价格带：99designs logo 竞赛官方 SGD Bronze S$409 / Silver S$679 / Gold S$1,199 / Platinum S$1,799（99designs.com/pricing）；Upwork 官方 2025 USD：简单概念 $150–500、完整 logo 包 $500–1,500、品牌识别 $1,500–5,000；时薪 $15–30、资深 $100+，展示设计师 $3/hr（$10K+ 收入）到 $29/hr（$100K+ 收入）（upwork.com/hire/logo-designers/）；AI logo SaaS 官方 Brandmark $35/$95/$195 一次性（brandmark.io/pricing），LOGO.com Brand $15/月（年付 $180）、Business $50/月（$600）、Enterprise $500+（logo.com/pricing）；Fiverr 被拦，仅二手 48 gig $5–290、中位 $32.50（brandize.me 博客，未核实）；Looka 抓取失败、报价矛盾不采信。
+- 案例：本期未找到使用 logo-design-skill 的具名盈利案例；ryandoser 自述 Claude Skills 合集 50 天 $5,000+、累计 $30,000+（自述兼软广，非 logo 专用）；MakeLogo AI 创始人自述销售额 $26,000、项目 $65,000 出售（二手）；唯一直接 AI logo 一手记录：YouTube 小号自述 84 触达→29 回复→14 通话→6 成交（28 天 $2,180），沙龙 $650 品牌包、烘焙店首测 $120（从业者轶事，未审计）。
+- 获客/工具边界：skill 只有生产流程，不含获客；上游作者免费送 skill 导流 Designway 订阅 Pro $7/月、Studio $15/月（designway.md/pricing）；冷触达回复率 34.5%、触达→成交 7.1%（单一轶事）；市场平台/作品集无真实转化数据。
+- 成本：Claude Pro 官方 $17/月（年付 $200）或 $20/月，Max $100/月、Ultra $200/月（claude.com/pricing）；API 官方价未取；参考库 1,400+ logo 是他人商标仅学习用、不在 MIT 内（TRADEMARKS.md）；字体授权未声明。
+- 风险：Upwork 展示 $3/hr 设计师，Fiverr 二手中位 $32.50 低价内卷；纯 AI 生成图版权/商标风险、prompt 不构成作者（律师博客对 Thaler v. Perlmutter 2026-03 拒审的解读，厂商口径），skill 作者自认不是法律检索；客户拿设计喂 AI 自改；流程 checkpoint 改稿多。
+
+## 电子签/电子印章与 Heto（2026-12-17 首次调研）
+
+- 市场价：e签宝官方 100 份/年 650 元（6.5 元/份）、500 份/年 3,000 元（6 元/份）、1,000 份/年 5,500 元（5 元/份），版本费+份数计费，私有化询价（esign.cn/site/campaign/price）；契约锁青云市场「私有化配套实施服务」4,000 元/次（marketplace.qingcloud.com/details/prod-5thbxtr6）、华为云私有化 WeLink 版 12,800 元/月、开放平台 22,800 元/次、100 用户云资源约 23,816 元/年（marketplace.huaweicloud.com）；法大大开放版订阅 50,000 元/年、签署包 12,500 元/年/5,000 份、套餐包 2,998 元/500 份/年（36kr 企服第三方，中可信 36dianping.com/price/4746601113）；私有化 30–100 万元仅软文低可信。
+- 渠道/案例：代理商上饶万云自述四大电子签全年综合销量破 1 亿人民币、单法大大每年 2,000 万、50 员工、10 万客户、代理拿货 5–8 折（广告软文，低可信 wanyuna.com/post/982.html）；独立实施商/个人真实收入数字本期未找到；heto.cc 仅 SPA 无定价，README 无付费托管档。
+- 法律红线：可靠电子签名须同时满足制作数据专有、签署时由签名人控制、签名改动可发现、内容改动可发现，才与手写签名/盖章同等效力（《电子签名法》第 13、14 条，npc.gov.cn）；CA 证书由持牌电子认证服务机构签发（第 16 条）；《电子印章管理办法》（国办发〔2025〕33 号）要求有效认证证书、向制作管理单位备案，谁所有谁控制、谁签章谁负责（gov.cn/zhengce/content/202510/content_7043696.htm）。Heto README 无 CA/数字证书/时间戳/TSA/实名/短信/印章备案，仅可视化盖章与不可变审计，未声称具备法律效力。等保/数据安全/销售周期无量化官方来源。
+
+## 企业知识库 / 知识图谱私有化部署（2026-12-20 首次调研）
+
+- 同类官方定价：MaxKB 社区版免费、专业版 4.8 万元/套永久授权、第二年起维保 9,600 元/年 (maxkb.cn/price，官方)；FastGPT 云服务 ¥0/¥99/¥599 月，私有部署 Sealos 全托管 10,000 元起/月（3 个月起）或 120,000 元起/年 (fastgpt.cn/price，官方)；Dify Cloud Professional $590/工作区/年、Team $1,590/年 (dify.ai/pricing，官方)；RAGFlow Starter $29/月、Pro $129/月 (ragflow.io，官方)；AnythingLLM 自托管免费、Cloud $50/$99 月 (anythingllm.com/cloud，官方)。
+- 外包挂牌：猪八戒「知识库私有化部署」¥105–¥68,800，中段 ¥1,000–¥5,000 (zbj.com/fw/?kw=知识库私有化部署，平台标价，无成交量)；阿里云/腾讯云市场 JS 空壳未取价。
+- 案例：未找到可核实实名个人/小工作室收入案例；duckdblab 虚构「李明」月入 8,000–12,000 元（软文，不作依据）。
+- 合规：等保 2.0 (GB/T 22239-2019，openstd.samr.gov.cn，官方)、网络安全法要求网络日志留存不少于六个月、《数据安全法》《个人信息保护法》委托处理义务 (cac.gov.cn，官方)。
+- 成本：SiliconFlow DeepSeek-V4.1-Flash 输入 ¥2 / 输出 ¥8 每百万 tokens (siliconflow.cn/pricing，官方)。
+- 失败模式：20+ 客户复盘——文档噪声、分块不当、纯向量检索、无溯源用户不敢用、无权限隔离、无成本归因、上线后无持续优化 (cloud.tencent.com/developer/article/2655268，从业者自述)。
+
+## AI 求职辅导（简历优化 / 面试辅导，2026-12-20 首次调研）
+
+- 价格带：猪八戒「简历优化」¥9–¥200、主流 ¥19–¥99，多标当天/24h/48h 交付 (zbj.com/fw/?kw=简历优化，平台标价)；央视网调查简历 70–300 元、面试指导起步 298/398 元、一条龙几百至上千 (news.cctv.com/2024/03/18，官方媒体)；澎湃调查企业类线上套餐 300–1,500 元、个案 1,500 元/小时、公考一对一 35–250 元、机构协议班 9,800–58,800 元 (thepaper.cn，官方媒体)。
+- 案例：未找到可核实收入数字；搜狐 2024-06-04 软文标题「卖简历优化赚了十多万」正文 403；zeqi README 声明永久免费、禁止商用。
+- 风险：大部分商家不支持退款、差评被删（央视网）；退费纠纷（南都）；闲鱼 2026-12-11 公告禁售境外大模型账号、禁 AI 代写等学术不端服务 (21jingji 转述官方公告)；BOSS 直聘协议禁插件/脚本接入（二手转述）；伪造实习证明诈骗 2,400 余万元、50 余人获刑（最高检，官方）。
+- 供给拥挤：记者发帖求推荐半小时内 6 家机构私信（澎湃，官方媒体）；需求随春招/秋招季节性波动。
+- 成本：DeepSeek API deepseek-flash 输入 $0.3 / 输出 $1.2 每百万 tokens（高峰价，api-docs.deepseek.com，官方）。
+
+## 小游戏出海（opengame，2026-12-20 首次调研）
+
+- 分成（官方）：微信小游戏 IAP 现金激励 60%、IAA 50%，首发新游首 1000 万流水不分成 (developers.weixin.qq.com/minigame/introduction/commercialization/)；抖音小游戏 2026-11-01 起一般内购开发者得 60%，减免版投广 90%/非投广 80% 需满足侧边栏复访 DAU 渗透≥15%、8 个搜索词、开通钻石能力，不达标回落 60% (developer.open-douyin.com)；TapTap 零分成 (developer.taptap.cn/store/)；itch.io 默认 10% 分成（二手，官方文档抓取失败）。Telegram/AppLovin/Meta/TikTok 开发者分成条款未取到。
+- 合规（官方）：微信 IAP 必填版号 + 软著；IAA 仅名称含英文/「软件」、涉品牌或公众人物时需软著，不需版号 (developers.weixin.qq.com/minigame/introduction/guide/zzsh-iap.html、zzsh-iaa.html)。软著登记费自 2017-04-01 停征、60 日内审查 (ccopyright.com.cn，官方)；代办 500–3,000 元（厂商口径）；版号代办 21,500 元/个（顺企网 listing，平台标价），纯授权年费 8–15 万元（厂商口径）。微信认证 300 元/年（厂商口径）。
+- 案例：自述「用 AI 做小游戏上架微信赚了 1 块，自估成本 1 万元」「多数人广告只赚几块钱」（从业者自述，什么值得买 2026-08-23）；Catfly.ai 两人团队 5 个月盈利近百万、单月量产 1000+ 款海外轻量小游戏（厂商口径，未核实）。
+- 风险：IAP 要版号个人主体基本走不通，只剩 IAA；产品同质化、毛利率下滑（从业者自述）。
+
+## AI 建站与 SaaS 复刻（res / 模板，2026-12-20 首次调研）
+
+- 价格带：猪八戒「网站建设」¥100–¥8,800，首屏 7 条在 ¥100–¥150 (zbj.com/fw/?kw=网站建设，平台标价)；小程序定制热销榜 ¥150–¥4,800 (zbj.com，平台标价)；ThemeForest 畅销 WordPress 主题 $59–$69 (themeforest.net，平台标价)；Gumroad 抓取失败。
+- 案例：未找到个人或小工作室收入案例；res 340 星、awesome-vibe-coding-websites 544 星，均无营收信息。
+- 法律：著作权法第五十条把反向工程研究列为可不经许可情形，第五十二/五十三条约束剽窃复制，违法经营额 5 万元以上可罚 1–5 倍，赔偿 500 元–500 万元 (gov.cn/guoqing/2021-10/29/content_5647633.htm，官方)；res 仓库自述「many forbid reverse engineering or competing use」。
+- 成本与合规：腾讯云轻量 2 核 2GB ¥45/月、¥459/年，域名 ¥10 起/首年 (cloud.tencent.com，厂商口径)；国内服务器需 ICP 备案，阿里云初审 1–2 工作日、管局 20 工作日内，备案免费，备案管家 ¥600/件起 (beian.aliyun.com，厂商口径)；DeepSeek API 低谷 $0.15/$0.6、高峰 $0.3/$1.2 每百万 tokens (api-docs.deepseek.com，官方)。
+- 失败模式：价格差 88 倍、平台承诺「修改到满意为止」意味着持续维护、模板供给过剩（单仓库 750+ 模板）。
+
+## LinkedIn 内容代运营（2026-12-28 首次调研）
+
+- 中文区挂牌价（平台标价，无成交量）：TZ-BY LinkedIn 主页月度代运营 ¥1,800 起/月；老板/业务员领英个人 IP ¥3,000/人·月；整合套餐 ¥3,980 / ¥6,980 / ¥12,800 每月；评论私信代管 ¥1,500 起/月 (tz-by.com)。中文区单篇报价无来源。
+- 美元区价格带：Underdog 自家价格指南写 freelancer $150–$600/篇、budget retainer $500–$1,500/月、specialist 约 $2,000/月起、white-glove $8,000–$15,000+/月，原文自注「不是调研，只是本站在用的区间」(underdog-ghostwriting.com/pricing/linkedin-ghostwriting-pricing-2026，厂商口径)；Velora $650/$1,150/$2,200 每月 8/12/16 篇 (veloracontent.com，平台标价)；Blessed Pirate €169/月 8 篇、€259/月 12 篇 (blessedpirate.com，平台标价)；Windmill Growth Founder OS $3,999/月 (windmillgrowth.com，平台标价)。
+- 获客基准：Expandi H2 2026 平台自有数据（13,302 账号、1,322 万条邀请、673 万条消息）：连接请求通过率 28.5%、站内消息回复率 10.4%、带附言邀请回复率 3.0%；3 条序列回复率 9.8%，5 条以上 5.0%；151–200 字符消息峰值 8.5%；邀请回复率 3.5%（2025-05）→ 2.2%（2026-04）(expandi.io/state-of-linkedin-outreach-h2-2026，厂商口径，作者注相关性非因果)。
+- 条款红线：LinkedIn 用户协议 8.2 禁脚本/机器人抓取与未授权自动化操作、禁不真实互动；3.4 保留限制或终止账号权利；3.6 AI 生成内容由用户负责 (linkedin.com/legal/user-agreement，2025-11-03 生效，官方)。
+- 信任逆风：Windmill Growth 首屏「Without the AI accent」列 AI slop 破绽（厂商口径）；Underdog 称 2026 年通用 AI 内容价格已崩（厂商口径）；Expandi 称 AI 超个性化消息接受率比人工模板低 12%（厂商口径）；Velora 零案例就挂价，说明赛道门槛低（平台标价）。可核实营收数字未找到（Justin Welsh 8 位数自述，无明细）。
+- 成本：Claude Pro $20/月（年付 $17）、ChatGPT Plus SGD 30/月（官方）；Taplio $39/$69 月，Expandi Solo $99/月（平台标价）；LinkedIn Premium Business 约 $59.99/月（第三方转引，官方页需登录）。
+- 中国团队收款/网络链路无来源，待验证。
+
+## 自托管跨境 ERP 部署与实施（2026-12-28 首次调研）
+
+- 竞品标价（官方）：通途云部署版（独享私有云）¥20,000/年不限单量、部署费 ¥2,000（仅首年）、服务器另算，培训现场 ¥1,000/人天、线上 ¥150/小时，在线版 ¥299/月含 6,000 单 (tongtool.com/price.html)；店小秘 VIP1 ¥168/月起、VIP2 ¥6,000/年、至尊 ¥19,800/年 (dianxiaomi.com/user/vipDetail.htm)；妙手按店铺低至 ¥4.5/店/月、VIP1 ¥480/季起 (erp.91miaoshou.com/price.html)；领星官方只写免费版 ≤3,000 单/月，第三方整理包年版 12 万单 ¥1 万至 1000 万单 ¥30 万 (chdh.me，第三方)；马帮官网无价，2022 年官文实施费约 ¥2,500/¥3,500，维护费约合同价 15–20%（厂商口径，过时）。
+- 实施商挂牌：Odoo 实施按模块五档 ¥12,500 / ¥25,000 / ¥50,000 / ¥100,000 (mikorou.cn，平台标价)；售前咨询 ¥2,800/人天 (sunpop.cn，平台标价)。
+- 获客：店小秘/妙手官网均导流知乎、小红书、抖音、B 站与官方卖家社群（官方）；CCBEC 深圳跨境电商展服务商展位 ¥15,741/9㎡、光地 ¥1,590/㎡（36㎡ 起）(ccbec-expo.cn，平台标价)。转化率/线索成本无来源。
+- 成本：腾讯云轻量 2核2G ¥35/月、2核4G ¥65/月（官方）；DeepSeek API deepseek-flash 输入 $0.15–$0.3 / 输出 $0.6–$1.2 每百万 tokens（官方）；海外仓/物流 API 对接 $500–2,000（服务商软文，低可信）；等保二级 ¥3–8 万、三级 ¥5–20 万（测评机构软文）。
+- 风险：数据出境——向境外提供个人信息当年累计 10 万–100 万人须标准合同或认证，超 100 万人或敏感 1 万人须安全评估 (cac.gov.cn，官方)；Amazon 公共开发者须上架 Selling Partner Appstore、有公开官网并通过架构审查 (developer.amazonservices.com，官方)；GPL-3.0 无网络条款，但把修改版交付部署给客户属分发须给源码 (gnu.org FAQ，官方)；lemon-ecom README 自承连接器仅本地 mock 验证，提交记录大量「fix: 平台接口」（作者自述）。
+- 案例：未找到具名个人/小团队公开收入；上游作者自己在仓库挂付费部署/定制（厂商口径）。lemon-ecom 仓库核实：63 次提交、Gradle 多模块、Docker、演示站，是真实代码库非壳。
+
 ## 未调研（下期遇到再查）
 
-- 小游戏出海（opengame 类）的分成数据与国内资质代办行情。
 - 冷邮件之外的获客渠道实测（SEO 目录、社区发帖）在 2026 的有效性。
-- teardown 类带收入数字案例（第 1、2 期均未找到）。
+- teardown 类带收入数字案例（第 1、2、3、4、5 期均未找到）。
+- LinkedIn：中文区单篇报价、中国团队收款/网络链路、Upwork/Fiverr 实时挂单。
+- 跨境 ERP：卖家对私人服务器存店铺数据的态度调研、社群获客转化率。
+- AI 可见性：国内小企业一次性审计挂牌价（自第 2 期起未补上）。

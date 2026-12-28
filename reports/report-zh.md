@@ -1,6 +1,6 @@
 # GitHub 项目雷达（2026-12-28）
 
-[English edition](report.md)。标签是编辑标注：副业、投资、求职是使用场景，工程、设计是提效方向。「新增」标记相对上一期报告首次进入该表格的项目。本日核实 30 个仓库，新识别 4 个刷星推广仓库并已加进脚本黑名单：`JORDANLAB19/thermo-scientific-amira`、`Bozkurt2002/hedge`、`L3iborisov07/goose-ai` 是同一模板的伪商业软件安装页农场（0 fork，topics 堆 review/pc/portable，README 下载按钮指向站外），`superdesk-one/superdesk` 无源码，只指向自家 closed beta 站点与定价页。核实后未推荐：`Albert-Weasker/awesome-geo-benchmarks` 是厂商带 UTM 链接的数据集；`sommons-1589/headhunter-ai-job-search-agent` 0 fork、topics 与语言不符；`nekt0/free-trading-apis` 是浏览器工作台，只调各家免费公开接口；`the-shop/mitnc` 只是许可证文本；`hpoenixf/fundlix`、`vipulawl/reddit-leads`、`mobiledevloperlab/nimoteshot` 星数过低。
+[English edition](report.md)。标签是编辑标注：副业、投资、求职是使用场景，工程、设计是提效方向。「新增」标记相对上一期报告首次进入该表格的项目。本日核实 30 个仓库，新识别 4 个刷星推广仓库并已加进脚本黑名单：`JORDANLAB19/thermo-scientific-amira`、`Bozkurt2002/hedge`、`L3iborisov07/goose-ai` 是同一模板的伪商业软件安装页农场（0 fork，topics 堆 review/pc/portable，README 下载按钮指向站外），`superdesk-one/superdesk` 无源码，只指向自家 closed beta 站点与定价页。核实后未推荐：`Albert-Weasker/awesome-geo-benchmarks` 是厂商带 UTM 链接的数据集；`sommons-1589/headhunter-ai-job-search-agent` 0 fork、topics 与语言不符；`nekt0/free-trading-apis` 是浏览器工作台，只调各家免费公开接口；`the-shop/mitnc` 只是许可证文本；`hpoenixf/fundlix`、`vipulawl/reddit-leads`、`mobiledevloperlab/nimoteshot` 星数过低。12-19 已判定为交易模板刷星农场的 `51bodila/awesome-chatgpt-trading` 与同账号已撤回的 `quant-trading-math` 本期不再推荐。
 
 ## 一、推荐榜单
 
@@ -21,8 +21,8 @@
 |---|---:|---|---|---|
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | 44,327 |  | 港大开源个人交易 agent：因子研究、回测、模拟盘和影子账户，可接券商（MIT）。 | `pip install vibe-trading-ai` 后 `vibe-trading init` 选模型，先跑模拟盘。默认不下单；自动任务会耗模型费，实盘前先核对回测口径。 |
 | [wickline](https://github.com/keptaduona/wickline) | 536 | 新增 | 免费开源看盘终端：加密、股票、期货实时行情，100 个指标加期权链，可用 JS 写策略回测（MIT）。 | 从 Releases 装 Windows/macOS/Linux 客户端，先看行情再写 JS 策略回测。替代 TradingView 付费订阅；实盘前自行核对指标和回测口径。 |
-| [quant-trading-math](https://github.com/51bodila/quant-trading-math) | 4,188 |  | 量化交易数学教学仓库：10 级 50 公式，各配解释和可跑 Python，附面试题（MIT）。 | clone 后先 `pytest` 验环境，按级别从估值学到组合优化。学习材料，不是实盘系统。与 awesome-chatgpt-trading 同作者，内容重叠。 |
-| [awesome-chatgpt-trading](https://github.com/51bodila/awesome-chatgpt-trading) | 1,254 |  | 量化学习库：44 策略、13 个可跑回测、100 条提示词、AI 交易 agent 桌面（MIT+CC BY 4.0）。 | ChatGPT/Codex 里跟学习地图走，或 `./install.sh` 装交易台先跑模拟盘。与 quant-trading-math 同作者，别重复装；默认模拟盘。 |
+| [Kronos](https://github.com/shiyu-coder/Kronos) | 50,314 |  | 金融 K 线基础模型：45 家交易所数据预训练，开源三档权重，AAAI 2026（MIT）。 | `pip install -r requirements.txt`，用 `KronosPredictor` 拉权重预测。仓库 2026-04 后停更，预测不是买卖信号。 |
+| [risk-aware-trading-agents](https://github.com/jackson-cmd/risk-aware-trading-agents) | 576 | 新增 | 按新闻实际发布时间回放的美股回测器，查策略有没有偷看盘后消息；带 LLM 榜单（MIT）。 | `riskaware backtest --compare buy_and_hold,ema_bounce` 比较策略，再抽查一笔交易的新闻与成交时间。 |
 
 ### 提效
 

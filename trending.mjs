@@ -242,7 +242,9 @@ function isScamware(r) {
   // 判定：描述与 topics 基本无关 + 0 fork + 无 license。三项同时成立才排除，避免误杀。
   // 注意：平台/品牌词（youtube、telegram、windows、python…）不算重叠——钓鱼项目就是靠品牌词混进搜索的。
   // 钓鱼项目会在 topics 里撒 1~2 个与描述相关的词做掩护，所以看「相关的 topic 占比」：低于一半即判无关。
-  if (r.topics && r.topics.length >= 5 && r.forks === 0 && !r.license) {
+  // 2026-12-29：NOASSERTION 不是真许可（elthinshorde6389/betflow-sports-betting-signals 把一个 Rust 仓库的
+  // topics 堆成 kafka/snowflake/spark-streaming 数据栈，license 标 NOASSERTION 就绕过了这条）。按无 license 处理。
+  if (r.topics && r.topics.length >= 5 && r.forks === 0 && (!r.license || r.license === 'NOASSERTION')) {
     const GENERIC = new Set(['youtube', 'telegram', 'discord', 'windows', 'python', 'javascript', 'typescript', 'node', 'linux', 'macos', 'android', 'iphone', 'open', 'source', 'free', 'the', 'and', 'for', 'with', 'using', 'via', 'tool', 'bot', 'app', 'api', 'data', 'ai', 'auto', 'rich', 'community', 'features', 'recommendations', 'v3']);
     const d = r.desc.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2 && !GENERIC.has(w));
     const related = r.topics.filter(t => {
@@ -557,6 +559,10 @@ if (args.selftest) {
   // 挂羊头卖狗肉：描述与 topics 不重叠 + 0 fork + 无 license
   console.assert(isScamware({ repo: 'muhrifandi/nexusswitch-auto-profit-switcher', desc: 'NexusSwitch: Community Crypto Profit Switcher with Telegram Bot and Rich Features', forks: 0, license: '', topics: ['argon2id', 'cuda', 'hiveos', 'opencl', 'sha3', 'solo-mining', 'xmrig'] }), 'desc/topics mismatch, mining disguised');
   console.assert(isScamware({ repo: 'gaurang1512/youtube-seo-generator', desc: 'Python automation for YouTube SEO recommendations via the Data API', forks: 0, license: '', topics: ['lyrics', 'lyrics-fetcher', 'mp3', 'mp3-converter', 'mp3-download', 'mp3-downloader', 'mp3-player', 'video-player', 'youtube-chatbot', 'youtube-converter', 'youtube-data-api-v3', 'youtube-dlp', 'youtube-music', 'youtube-seo', 'youtube-seo-tool', 'youtube-video-optimization', 'yt-dlp'] }), 'desc/topics mismatch, mp3 downloader disguised (real topics)');
+  // 2026-12-29：伪装成数据工程平台的下注推广仓（真实元数据：lib 里是 dll + 占位大文件，README 下载按钮指向 share.google，
+  // 每 2 小时自动提交刷活跃，topics 是 kafka/snowflake/dbt 齐全但与描述无关，license 写 NOASSERTION）
+  console.assert(isScamware({ repo: 'elthinshorde6389/betflow-sports-betting-signals', desc: 'BetFlow Sports Betting Signals is an analytics platform that delivers real-time odds comparisons, line-movement alerts, and value-betting signals across global sportsbooks and leagues. Bettors and quantitative analysts use it to identify pricing discrepancies, track sharp market action, and manage wagering strategies efficiently.', forks: 0, license: 'NOASSERTION', lang: 'Rust', size: 359, stars: 67, topics: ['airflow', 'analytics-engineering', 'aws', 'betflow', 'cdc', 'data-engineering', 'dbt', 'druid', 'grafana', 'kafka', 'lambda-architecture', 'olap-database', 'snowflake', 'spark-streaming', 'sports-betting'] }), 'NOASSERTION license does not exempt a desc/topics mismatch shell');
+  console.assert(!isScamware({ repo: 'acme/etl-notes', desc: 'Airflow and dbt pipelines for snowflake warehouse analytics', forks: 0, license: 'NOASSERTION', topics: ['airflow', 'dbt', 'snowflake', 'kafka', 'analytics-engineering'] }), 'custom-license repo whose topics match the description is not flagged');
   // 2026-12-03：空壳推广仓库——只有 README、无代码、带推荐码链接
   console.assert(isScamware({ repo: 'tankfnmb-droid/CoreGold---Virtual-Card-Engine', desc: '专为独立开发者打造的虚拟信用卡管理中枢。', lang: null, size: 5, forks: 0, license: null, topics: ['coregold', 'saas', 'vcc'] }), 'README-only promo repo');
   console.assert(isScamware({ repo: 'dsolobalani-bot/-coregold-saas-pass', desc: '玩转海外 SaaS 试用：用 CoreGold 虚拟卡卡死所有流氓扣费', lang: null, size: 3, forks: 0, license: null, topics: ['ai', 'canva', 'coregold', 'saas'] }), 'promo suffix repo');

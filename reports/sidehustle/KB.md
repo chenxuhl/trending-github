@@ -210,6 +210,32 @@
 - 结论：拆竞品路径应改成客户自有/授权产品上的重建评估；带收入数字的 teardown 案例两期均未找到。
 - contentskills（2026-12-23 调研）：MIT 免费本地视频管线（Node 22+/FFmpeg/uv，lite ~1 GB、全量 ~2.5 GB）；只覆盖剪辑/图形，不是 AI 数字人 UGC，不能套 $75–300 单条 UGC 报价；成品需人工 Approve；唯一付费依赖 Blotato 无免费档，Solo $29/月、Team $97、Agency $197（blotato.com/pricing 官方）。YouTube 2025-07-15 起将批量重复内容列为不可变现（support.google.com/youtube/answer/1311392）。
 
+## 微信私域自动化与代运营（2026-12-29 首次调研）
+
+- 官方红线：《腾讯微信软件许可及服务协议》8.2.1.6 禁止通过非腾讯授权的第三方软件自动化操作，也禁止制作/发布/传播此类工具；8.5.1 可警告、限功能直至封号、回收账号（weixin.qq.com/agreement/service_agreement，官方）。《微信个人账号使用规范》1.2.6、1.2.9 点名微信多开、一键转发等（weixin.qq.com/agreement/personal_account，2026-10-15 生效，官方）。2026-12-03 微信安全中心打击公告点名自动回复、批量管理聊天记录、批量添加好友、账号托管（news.qq.com/rain/a/20261203A0FBR900，官方政策媒体转述，原公告页 JS 渲染未抓到）。
+- agent-wechat 能力边界：私聊/群聊、@、接龙、朋友圈、标签、群管理、转发 1–100 条、HTTP/WebSocket API、SSE、OpenClaw 21 个工具；README 自认「非腾讯开发、未获腾讯认可、微信可能限制使用非官方客户端的账号、不提供担保」，OpenClaw 白名单默认禁用（仓库 README，官方）。无防封号或频率控制保证。
+- 价格带：企微代运营半代 2 万元/年起、全代 5 万元/年起，认证 300 元/年，会话存档办公版 400 / 服务版 900 / 企业版 1,800 元每账号每年（zggzmc.vip/articles/wecom-daikan-fee，企微服务商口径转述）；私域代运营 5.8 / 9.8 / 18.8 万元档、托管普遍 5 万元/年（kuaishang.cn/scrm/18252.html，2022 软文）；探马 SCRM 公有云 1,080 元/账号/年、私有化 10 万元起（csdn.net/article/2026-08-14/163762623，软文）；公众号代运营服务号 600–1,000 / 订阅号 1,500–3,500 / 普通号 3,000–20,000 元/月、原创 200–500 元/篇（sohu.com/a/897448960_379209，软文）。猪八戒微信代运营报价被验证拦截未取到。
+- 官方成本：企微接口调用许可基础账号 5 元/账号/年（1–5 个档）递减到 1 元、互通账号 50 元递减到 10 元/账号/年（open.work.weixin.qq.com/wwopen/appStore/detail/license/price，官方）；外部联系人每企业免费 2,000 位（work.weixin.qq.com，官方）。
+- 案例与格局：头部是企服公司不是个人——微盛称 15 万家企业、3 万多家付费（厂商宣传/软文）、探马 22 万+ 企业（软文）、尘锋 10,000+ 合作企业（官网厂商说法）、微盟 350 万服务商家 1,600+ 服务商（厂商说法）。具名个人/小团队营收数字未找到。行业侧 2024 年私域外包需求显著下降、技术公司造血不足（21jingji.com 转千际投行，自媒体研报）。
+
+## 跨境独立站建站与代运营（2026-12-29 首次调研）
+
+- huifer/affiliate-to-cross-border-ecommerce 是全 Markdown 教程（00–06 章 + 07 收款 08 税务 09 履约 + content-quality-check skill），无代码工具、无 LICENSE、明确写「验证 ≠ 盈利」，作者变现是自营 SEO × GEO 站点改造，案例只报曝光点击并声明不含转化（仓库 zh/README.md、zh/services.md，作者自述）。
+- 国内挂牌（厂商口径）：Baoea 标准版 ¥5,800（成熟主题 + 13–20 页），建议 MVP ¥3,000–10,000（shopify.baoea.com/advanced/independent-site-pricing-expectations）；Shopple 跨境 Starter ¥10,000–32,000、Pro ¥25,000–85,000、Enterprise ¥100,000–350,000+（shopple.cn/pricing）；恩斯「基础服务费 ¥2,000–8,000/月 + 提成 3–15%」、纯佣 15–30%、单次 SEO 项目 1–5 万元（esmy.cn/article/15842.html）；广州大麦 基础托管 2,500–8,000/月、半托管 4,000–13,000/月 + 3–8%、全案 8,000–50,000/月 + 5–15%（sohu.com/a/1069973902_190194，软文，页面含 AI 生成声明）。
+- 海外平台标价：Storetasker 项目制 $150–$50k、兼职 from $500/月、全职 from $6k/月、Shopify 主题改起 $475（storetasker.com/pricing）。Upwork/Fiverr 403、猪八戒 429、淘宝服务市场未打开，站内价未取到。
+- 官方成本：Shopify Basic $39/月（年付 $29）、Grow $105/$79、Advanced $399/$299、Plus $2,300/月起，3 天试用后前 3 个月 $1/月（shopify.com/pricing，官方）；付费主题 $100–$500、域名 $9/年起；Shopify Payments 2.9% + 30¢ 起、第三方交易费 2%（Basic）（官方）。
+- 合规/风险：Shopify 可任意理由拒绝或取消账号，单店只关联一个 Store Owner，Owner 对员工/代理/分包违规负责（shopify.com/legal/terms，官方）；联盟推广须按 FTC 16 CFR 255.5 披露（ecfr.gov，官方）。广告亏损量化数据未找到。
+- 获客：CCBEC 深圳跨境电商展 2026 展馆 8 万㎡、近 1,500 展商、到场 71,454 人次（ccbecexpo.com，主办方口径）；Shopify 官方 Hire a Partner / Partners 为服务承接入口（shopify.com/partners）。小红书/知乎/社群转化数据无来源。
+- 案例：Shopify 官方称 2025 年向 partners 支付 $13 亿、10 万+ partners、affiliate 每合格推荐最高 $150（shopify.com/partners、/affiliates，官方）；恩斯自称 18 年建站、6,000+ 客户（esmy.cn，厂商口径）；具名个人/公司营收数字未找到。
+
+## 中小企业营销物料一次性外包（boring-marketing-skills，2026-12-29 首次调研）
+
+- 能力边界：32 skills、MIT、`npx skills add boringmarketer/boring-marketing-skills`；产出调研/定位/文案/服务地区页/SEO 文章/站点技术审计/单文件 HTML 落地页/lead magnet/邮件序列；find-local-clients 按行业×城镇取 40–120 家商家排队但不代发，pitch-the-fix 只写邮件草稿；落地页默认单文件 HTML，仅当装了 Vercel CLI 时才可选预览部署，生产发布仍是人工；meta-ads 只建 PAUSED 广告，开户、付款、点开启都要人做（仓库 README 与 skills/*/SKILL.md，官方）。
+- 挂牌价：猪八戒 落地单页 ¥800、五页展示 ¥2,500、企业官网 ¥4,500（含源码与 2 次修改，域名服务器另计）、专题页 ¥900/个；AI 文案 ¥100/800 字、¥300/2,000 字、¥500/3 篇（百度摘要转平台标价，2026-12）；海外 SEO 完整审计 $500–$7,500（seoproposalaudit.com，从业者/工具站口径）；WebFX SEO 项目制 $500–$5,000、月费 $1,000–$5,000、建站 $1,000–$30,000、文案 $60–$300/页（webfx.com，厂商口径）。「落地页+文案+邮件」打包一次性报价未找到。
+- 成本：Claude Pro $20/月（年付 $17）、Max $100、Ultra $200（claude.com/pricing，官方）；Cloudflare Pages/Workers Free $0、Paid $5/月起（官方）；Firecrawl 免费 1,000 credits/月（项目文档）。
+- 风险：Google 垃圾政策 scaled content abuse 把「生成式 AI 批量产出无增益页面」列为违规，可降权或消失（developers.google.com/search/docs/essentials/spam-policies，官方）；AI 内容幻觉需人工核查；返工常见（猪八戒问答菜单文案 2,000 元改到 3,500 元，从业者轶事）；低价模板化外包打价格战（自媒体称猪八戒营收下滑，未独立核实）。
+- 案例：直接靠该 skill 接单并带收入数字的具名个人/机构未找到；相邻 SEO 代运营：GR0 2021 预计约 $18M、Hennessey Digital $20M 年营收 run rate（starterstory.com/ideas/seo-agency，访谈整理口径）；作者 James Dickerson 另有付费社群与 boringfunnels，无营收数字（README，厂商口径）。
+
 ## 未调研（下期遇到再查）
 
 - 冷邮件之外的获客渠道实测（SEO 目录、社区发帖、合作伙伴）在 2026 的有效性。
@@ -221,3 +247,6 @@
 - YouTube 审计的国内成交价与复购率。
 - AI 短视频在国内本地商家中的复购率与交付时长。
 - 小游戏出海（opengame 类）的分成数据与国内资质代办行情。
+- 微信私域：细分冷启动成交率与回复率基准、猪八戒微信代运营实际报价、2026 年企微会话存档官方价目页、具名个人案例。
+- 跨境独立站：Upwork/Fiverr/猪八戒站内实时价、广告 ROAS 与亏损量化数据、小红书/知乎/社群转化率。
+- 营销物料：落地页+文案+邮件打包一次性报价、本地商家冷触达回复率、英文挂单价。

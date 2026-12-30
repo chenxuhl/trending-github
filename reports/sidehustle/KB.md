@@ -78,6 +78,8 @@
 - TubeLab 联盟：20% 佣金、首 12 次付款、30 天结算 (tubelab.net/blog/affiliates-program，官方)。TubeLab 自身营收无来源；官网页脚有「10,000+ creators」「$500/Day」等证言（厂商口径）。
 - 平台政策：YouTube 2025-07-15 把「重复性内容」更名为「不实内容」，写明通用或非原创模板生成的 AI 内容不符合创收条件 (support.google.com/youtube/answer/1311392，官方)。
 - 获客可见打法：免费 teardown 引流再升月费、免费审计清单、MCP 目录分发。冷私信/评论区/社群获客无来源。
+- 2026-12-30 复核：TubeLab MCP 文档称频道、视频、字幕和评论读取免费，搜索与细分市场分析消耗 1-5 credits (tubelab.net/docs/api/mcp-server，官方)。当前 pricing 页面可见 Starter/Pro/Team 分别为 200 credits × $0.15、400/1,000 credits × $0.10，页面抽取未显示月费；KB 中 $29/$39/$100 月费是旧核查值，不应当作当前报价 (tubelab.net/pricing)。
+- 2026-12-30 补充：Mark Studios 创始人页面自述一人经营并有 $1M+ Fiverr orders、8,000+ delivered projects (markstudios.com/about，卖家自述)。金额是其全部 Fiverr 服务订单，不拆分 YouTube 审计收入，也没有独立审计，不能当作 YouTube Research Skills 的直接营收案例。
 
 ## AI 搜索可见性（2026-12-16 补第 1 期缺口）
 
@@ -145,6 +147,7 @@
 - 合规：等保 2.0 (GB/T 22239-2019，openstd.samr.gov.cn，官方)、网络安全法要求网络日志留存不少于六个月、《数据安全法》《个人信息保护法》委托处理义务 (cac.gov.cn，官方)。
 - 成本：SiliconFlow DeepSeek-V4.1-Flash 输入 ¥2 / 输出 ¥8 每百万 tokens (siliconflow.cn/pricing，官方)。
 - 失败模式：20+ 客户复盘——文档噪声、分块不当、纯向量检索、无溯源用户不敢用、无权限隔离、无成本归因、上线后无持续优化 (cloud.tencent.com/developer/article/2655268，从业者自述)。
+- 2026-12-30 补充：Agentic Giants 报称 GraphRAG pilot 通常 $150,000-$400,000，多季度项目 $500,000+/年，discovery 1-2 周、production pilot 4-6 周 (agenticgiants.com/graphrag-consulting，厂商报价与日历周期，不是成交或个人收入证据)。Lettria 称银行合作项目处理 45 份报告、15,000+ 页、共同建设 4 个月 (lettria.com/case-study/graphrag-for-complex-financial-esg-reports，厂商案例，指标未独立审计)。本期仍未找到具名个人/小团队同类收入数据。
 
 ## AI 求职辅导（简历优化 / 面试辅导，2026-12-20 首次调研）
 
@@ -178,6 +181,7 @@
 - 信任逆风：Windmill Growth 首屏「Without the AI accent」列 AI slop 破绽（厂商口径）；Underdog 称 2026 年通用 AI 内容价格已崩（厂商口径）；Expandi 称 AI 超个性化消息接受率比人工模板低 12%（厂商口径）；Velora 零案例就挂价，说明赛道门槛低（平台标价）。可核实营收数字未找到（Justin Welsh 8 位数自述，无明细）。
 - 成本：Claude Pro $20/月（年付 $17）、ChatGPT Plus SGD 30/月（官方）；Taplio $39/$69 月，Expandi Solo $99/月（平台标价）；LinkedIn Premium Business 约 $59.99/月（第三方转引，官方页需登录）。
 - 中国团队收款/网络链路无来源，待验证。
+- 2026-12-30 补充：LinkedIn Services 官方页称服务商可免费创建 Service Page，买家可提交需求并收到最多 5 份提案；LinkedIn 内部数据称 82% 的服务采购者认为职业网络推荐是找服务商的最佳方式 (linkedin.com/services)。页面未披露该统计样本与方法；82% 不是回复率或成交率。Velora 标价 $650/月含 8 帖、$1,150/月含 12 帖、$2,200/月含 16 帖，且称首批客户结果将后续发布 (veloracontent.com，卖家挂牌价，无公开案例)。LinkedIn Skills 默认起草、由客户审核后发布，可选 Publora 集成；README 不证明自动发布合规或不会触发账号限制 (github.com/sergebulaev/linkedin-skills)。
 
 ## 自托管跨境 ERP 部署与实施（2026-12-28 首次调研）
 

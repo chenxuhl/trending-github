@@ -207,10 +207,9 @@ function isScamware(r) {
   const SPAM_TOPIC = /-(pc|pro|desktop|portable|review|tutorial|windows|windows-11|guide|download)$/;
   if (r.forks <= 1 && /\bwindows\b/i.test(r.desc || '') && r.topics
       && r.topics.filter(t => SPAM_TOPIC.test(t)).length >= 3) return true;
-  // 无源码的产品推广仓库（2026-12-28 实测：superdesk-one/superdesk 8 天 2051 星、1 fork、无语言无 license，
-  // 仓库只有 README 和截图，全指向自家 closed beta 站点与定价页）。判定：Search API 来源 + 无语言 + fork<=1
-  // + 无 license + 星 >= 100 + 新建 60 天内。
-  if (r.size !== undefined && !r.lang && r.forks <= 1 && !r.license && r.stars >= 100
+  // 无源码的产品推广仓库（2026-12-30 复核 superdesk-one/superdesk：README、说明文档和截图，未发布可运行源码；站点本身可用，属闭源产品推广页，不等同恶意软件）。
+  // Search API 来源 + 无语言 + fork<=1 + 无 SPDX license（NOASSERTION 也视同无）+ 星 >= 100 + 新建 60 天内。
+  if (r.size !== undefined && !r.lang && r.forks <= 1 && (!r.license || r.license === 'NOASSERTION') && r.stars >= 100
       && r.created && Date.now() - new Date(r.created) < 60 * 864e5) return true;
   // 无 fork 的 HTML 安装器壳（2026-12-13 实测：busygktrider92-lab/job-search-bot，纯 HTML 仓库 414KB、
   // 0 fork、163 星，README 是「PowerShell 一键安装」大按钮指向自家 github.io 安装页，
@@ -602,9 +601,9 @@ if (args.selftest) {
   console.assert(isScamware({ repo: 'Bozkurt2002/hedge', desc: 'Hedge; file integrity and backup tool for Windows desktop', lang: 'Rust', size: 697, forks: 0, license: 'NOASSERTION', stars: 621, topics: farmTopics('hedge') }), 'fake commercial software farm: hedge');
   console.assert(isScamware({ repo: 'L3iborisov07/goose-ai', desc: 'Goose AI provides a local agent for Windows developers', lang: 'Rust', size: 1311, forks: 0, license: 'NOASSERTION', stars: 430, topics: farmTopics('goose-ai') }), 'fake commercial software farm: goose-ai');
   console.assert(!isScamware({ repo: 'acme/win-tool', desc: 'A Windows tray tool for clipboard history.', lang: 'C#', size: 400, forks: 20, license: 'MIT', topics: ['windows', 'clipboard', 'tray'] }), 'real Windows tool with forks not flagged');
-  // 2026-12-28：无源码产品推广仓（superdesk 真实元数据）
-  console.assert(isScamware({ repo: 'superdesk-one/superdesk', desc: 'AI analytic desk + Hybrid terminal for tokenized stocks, RWA, IPOs and crypto. MCP server for AI agents + Telegram alerts', lang: null, size: 3134, forks: 1, license: null, stars: 2051, created: new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10) }), 'no-code promo repo for a closed-beta site');
-  console.assert(!isScamware({ repo: 'acme/awesome-data', desc: 'Curated datasets for retail demand forecasting', lang: null, size: 600, forks: 12, license: null, stars: 900, created: new Date(Date.now() - 20 * 864e5).toISOString().slice(0, 10) }), 'dataset list with real forks not flagged');
+  // 2026-12-30：无源码产品推广仓（superdesk 真实元数据与完整 topics；NOASSERTION 被视同无 SPDX license）
+  console.assert(isScamware({ repo: 'superdesk-one/superdesk', desc: 'Tokenized stocks next to the real share price, and 22 market radars for crypto and stocks. Runs in the browser, with an MCP server for AI agents.', lang: null, size: 9546, forks: 1, license: 'NOASSERTION', stars: 2050, created: '2026-12-20', topics: ['ai-agents', 'claude-skills', 'crypto', 'crypto-screener', 'funding-rates', 'hyperliquid', 'market-data', 'mcp-server', 'pre-ipo', 'real-world-assets', 'rwa', 'tokenized-stocks', 'trading', 'trading-terminal', 'xstocks'] }), 'no-code product promo repo with NOASSERTION and full topics');
+  console.assert(!isScamware({ repo: 'acme/awesome-data', desc: 'Curated datasets for retail demand forecasting', lang: null, size: 600, forks: 12, license: 'NOASSERTION', stars: 900, created: new Date(Date.now() - 20 * 864e5).toISOString().slice(0, 10), topics: ['data', 'retail', 'demand-forecasting', 'datasets'] }), 'recent data list with real forks not flagged');
   console.assert(!isScamware({ repo: 'simonro/edge-scanner', desc: 'Real-time intraday stock scanner for US equities with a browser dashboard', lang: 'Python', size: 3975, forks: 65, license: 'MIT', topics: ['alpaca', 'day-trading', 'finance'] }), 'real repo with code not flagged');
   console.assert(!isScamware({ repo: 'sherotree/free-backlink-sources', desc: 'Free backlink sources for SEO', lang: 'TypeScript', size: 40, forks: 0, license: null, topics: ['seo', 'backlinks'] }), 'small repo with a language not flagged');
   // 反例：正常项目不得误杀

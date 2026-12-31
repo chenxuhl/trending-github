@@ -254,3 +254,28 @@
 - 微信私域：细分冷启动成交率与回复率基准、猪八戒微信代运营实际报价、2026 年企微会话存档官方价目页、具名个人案例。
 - 跨境独立站：Upwork/Fiverr/猪八戒站内实时价、广告 ROAS 与亏损量化数据、小红书/知乎/社群转化率。
 - 营销物料：落地页+文案+邮件打包一次性报价、本地商家冷触达回复率、英文挂单价。
+
+## 电商商品图与 A+ 详情页设计（2026-12-31 首次调研）
+
+- 海外挂牌价（工作室/厂商自报）：F5 Design Studio 单图 $65（1–2 张）、$55（3–5 张）、$35（6–9 张）、$30（10+），5 张套 $295、7 张套 $365，A+ 模块 $45/个、7 模块 $245，项目下限 $295，加急 +25%/+50%（f5designstudio.com/pricing，厂商 rate card）。Evolve Media 汇总（页面自述也卖该服务）：Fiverr 一个 gig $20/1 张、$50/3 张、$120/7 张，Upwork $35–120/小时，7 张全套 $120–900，代理 $225–2,500+/ASIN（evolveamz.com/amazon-listing-image-design-cost-2026，2026-10 抓价，二手汇总）。Cueball 对比表：自由职业者 $50–1,000+/listing，其自家订阅 Starter $449/月、Growth $799/月、Scale $1,199/月（cueballcreatives.com/blog/best-amazon-listing-design-services，厂商口径）。
+- 国内挂牌（百度结果摘要可见，猪八戒原页 2026-12-31 被安全验证拦截）：「网店装修/亚马逊主图 A+ 详情页设计」¥10/个（销量 121，疑为引流价）、「详情页+精修+主图全套」¥32.5 起、某店 A+ 主图 ¥98/张起、标准版 ¥388；淘宝服务市场依赖 JS 未取到价。
+- 收入案例：未找到可核实的具名个人/小团队营收。F5 官网自述 3,000 条 Fiverr 评价、400+ 品牌，Fiverr 403 无法核实；所有价格与排名来自厂商或利益相关方。
+- 平台规则（亚马逊 Seller Central 官方页需登录未直抓，以下为中文二手转述）：主图纯白 RGB(255,255,255)、产品占画面约 85%、主图不得含文字/Logo/水印/边框，最长边 ≥500px；2026 年有「上传即时合规检查、不通过阻断发布」说法（雨果跨境，未核官方原文）。Cueball 自述有人花 $300 做的套图因规格违规被拒。
+- 工具成本：稿定设计官方页智能图像 2K 3 豆/次（AI 创作会员 300 豆/月，1 豆 0.09 元）≈0.27 元/张，AI 作品不在「正版内容保障永久商用授权」内（gaoding.com/pricing，厂商页）。ecommerce-product-image-skill 本身 MIT、Python 3.9+、离线只出分镜和提示词，出图需另接图像工具（README）。
+- 来源限制：Fiverr/Upwork/Canva/Adobe/知乎 403 或 Cloudflare，猪八戒验证码，亚马逊官方规则页需登录。
+
+## 国内 GEO / AI 搜索可见度服务（2026-12-31 补国内报价与处罚案例）
+
+- 国内厂商口径：互橙 3 万–15 万元/年（基础 3–5 万、标准 5–10 万、深度 10–15 万+）（givegroup.cn/knowledge/ai-optimization-guide/geo-optimization-pricing-guide/，厂商博客）；森辰 GEO 5000–5 万/年、3000–15,000 元/月、1.5 万–5 万/月、20 万–100 万+/年（senchengeo.cn/sc/news/189.html，厂商博客）。猪八戒 GEO 代理招募基础版 ¥19,800、标准版 ¥39,800、高级版 ¥59,800（百度摘要转述，原页拦截；代理加盟价非终端客户价）。
+- 处罚案例：深圳分晰牛科技宝安分公司因 GEO 服务帮助虚假宣传，认定收费 43,994.94 元（服务 4 个品牌）、罚 5 万元，2026-12-01 深圳商报·读创报道（news.163.com/dy/article/LEUU2PAK0552N10P.html，转述）；北京百付科技买假牌匾、虚构「综合评分 99.6/市占率 49%」罚 5 万元（2026-07，百家号转述）。事件证明有客户付费，也证明虚假宣传会被处罚。
+- 行业数字（厂商/媒体口径）：智推时代 ARR 超 1 亿元、约 160 人（2026-06，二手）；盖立克思 1000 万美元天使轮、300+ 企业客户、续费率约 97%（企业自述）；虎博科技 500+ 客户（媒体转引「公开资料」）。未找到具名个人/小团队可核实营收。
+- 标准与验收：T/CAAAD 047-2026 要求 ≥3 个时间窗、单指标 ≥30 次观测，046 列不得承诺首位/见效时效（研究报告转述，未直抓标准全文）。国内 AI 搜索入口：2026-06 MAU 豆包 3.82 亿、通义 1.67 亿、DeepSeek 1.30 亿、元宝 4984 万、Kimi 729 万（QuestMobile 经地方媒体转引，二手）。
+- robots：doubao.com Disallow /thread/、/bot/、/article/；yuanbao.tencent.com Disallow /chat/、/s/；chat.baidu.com 全站 Disallow /（2026-12-31 抓取，官方）。DeepSeek Search API、Fetch API 均 5 元/1000 次，deepseek-flash 高峰输入 2 元/百万 tokens、输出 8 元/百万，空闲半价（api-docs.deepseek.com，官方）。
+- 仓库核实：Albert-Weasker/awesome-geo-benchmarks 是 NiubiGEO 自发布的基准与工具对比（README 标题即「NiubiGEO Open AI Visibility Benchmark Dataset」，带 utm_source=github，工具表把 NiubiGEO 排第一；LICENSE 为 Apache-2.0、Copyright NiubiGEO）。属厂商营销物料，不作独立研究或中性基准。
+
+## 中小企业 SEO 审计与网页文案（2026-12-31 补充价格）
+
+- 机构挂牌价：Loganix SEO 审计 Mini $500、Full $750，10 天交付（loganix.com/seo-audits/）；The HOTH Web Copy $30/页起、内容刷新 $40/页、博客 $50/篇、Pro $80/篇（thehoth.com/content-services/）。
+- 厂商博客/调研：WebFX 调研 250 家美国企业，43% 审计支出在 $101–750，大型综合审计 $12,001–15,000（webfx.com/seo/pricing/how-much-does-seo-audit-cost/）；SEO Sherpa 称常见 SEO 月费 $1,500–5,000/月、企业级 $20,000+/月（seosherpa.com/seo-pricing/）。
+- 工具官方价：Ahrefs Lite $129/月、Standard $249/月、Advanced $449/月（ahrefs.com/pricing）；Semrush SEO $139/月（年付 $117.33/月）、Starter $199/月（年付 $165.17/月）（semrush.com/pricing）。
+- 机构收入均为自报：WebFX 称累计 $14.6B+ 收入、750+ 专家；The HOTH 称 100,000+ 客户；SplitBase 称 10,000+ A/B 测试及客户证言；SEO Sherpa 列 +908% 转化率案例。未找到可核实的个人/小团队营收，Upwork/Fiverr 403。
